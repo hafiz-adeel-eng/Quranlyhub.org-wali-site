@@ -29,10 +29,16 @@ Title (about 44 chars), meta description, H1, hero lead, community, a city-speci
 ## Please re-verify before publishing (copied from your live site, not re-checked by me)
 Census counts and shares for each city; mosque names, street names and founding years (Jami Mosque 1969, Islamic Foundation of Toronto 1969, ISNA 1982, London Muslim Mosque 1964, Ottawa Mosque 1975, Al Rashid 1938/1982, Pioneer Mosque 1975, Winnipeg Central 2004, Manitoba Grand 2007, Windsor Mosque 1993, Khadijah Masjid 2002, Al-Masjid Al-Jamia 1965, and the others); Akram Jomaa "largest Islamic centre in Western Canada" and "more than 25,000 Muslims"; Khadijah "more than 1,000 worshippers". Sunrise/sunset are computed approximations for 21 Dec 2026 and 21 Jun 2027 and the pages say "about".
 
+## Other fixes (second pass, in `rewritten/`, built by `tools/fix_pages.py`)
+- `/female-quran-teacher-canada/`: the button was `href="{WA}"` with a `{WA_ICON}` placeholder; both now use the same WhatsApp link and icon as the other pages. The link to the non-existent `/online-quran-classes-st-johns/` is removed (text stays, no page is invented). Meta description cut from 179 to 151 characters.
+- Stale time-zone claims fixed on the home, female-teacher and kids pages: Winnipeg (10 hours all year), Calgary and Edmonton (11 hours all year, Alberta Time), Vancouver and Surrey (12 hours all year), plus the "daylight saving" paragraphs. The kids page also said BC stopped changing clocks while its table still showed 13/12 hours; now consistent.
+- Titles over 60 characters shortened on 11 pages (home, about-us, contact, pricing, free-trial, three course pages, two free-resources pages, Ontario hub). Each change touches only `<title>`, `og:title` and the JSON-LD name (6 changed lines per page). The home title is now "Quran Classes Near Me in Canada | QuranlyHub"; "Online Quran Classes" stays in the H1.
+
 ## Not done / for you to decide
-- `{WA}` broken button and the St. John's 404 on `/female-quran-teacher-canada/` are not fixed here (separate page).
-- Titles on the other pages (26 over 60 characters) are not changed.
+- Pages still listing "Mountain" or "Central" as zone names in running text (course pages, hifz-for-adults, home) are not wrong enough to change, but Alberta Time and Manitoba Time are the correct names now.
+- I confirmed the clock rules for Ontario, Quebec and Nova Scotia only. New Brunswick, PEI and Newfoundland are not checked, so the pages name only the three confirmed provinces.
+- `/online-quran-classes-st-johns/` does not exist. Build it only if you have real local facts for it.
 - Internal linking from a province hub is not added yet; the four weakest city pages still need more inbound links.
-- I could not load pages in a browser, so the new table and headings use the site's existing CSS; check the look on one page first.
-- The Ontario hub page still carries the old shared text and the Ontario-wide census paragraph.
+- I could not load pages in a browser, so check the new table and headings on one page first.
+- The Ontario hub page body still carries the old shared text and the Ontario-wide census paragraph.
 - `quranlyhub.org` (apex) returned 502 through my network; I used `www`. Confirm the apex works.
