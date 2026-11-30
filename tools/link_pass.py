@@ -6,6 +6,25 @@ def out_path(name):
     return f'{OUT}/index.html' if name=='home' else f'{OUT}/'+name.replace('__','/')+'/index.html'
 FOOT_OLD='<a href="/quran-classes-for-new-muslims/">Quran Classes for New Muslims</a>'
 FOOT_NEW=FOOT_OLD+'\n      <a href="/online-quran-classes-canada/">Quran Classes by City</a>'
+HUBOF={'toronto':'ontario','scarborough':'ontario','mississauga':'ontario','brampton':'ontario','ottawa':'ontario','london':'ontario','windsor':'ontario','kitchener-waterloo':'ontario',
+ 'calgary':'alberta','edmonton':'alberta','vancouver':'british-columbia','surrey':'british-columbia'}
+HUBNAME={'ontario':'Ontario','alberta':'Alberta','british-columbia':'British Columbia'}
+BASE='https://quranlyhub.org'
+def crumbs(name,s):
+    m=re.search(r'online-quran-classes-([a-z-]+)$',name)
+    if not m or m.group(1)=='canada':return s
+    slug=m.group(1)
+    cur=re.search(r'<span aria-current="page">(.*?)</span>',s).group(1)
+    trail=[('Home','/'),('Quran Classes in Canada','/online-quran-classes-canada/')]
+    if slug in HUBNAME:pass
+    elif slug in HUBOF:trail.append((HUBNAME[HUBOF[slug]],f'/online-quran-classes-{HUBOF[slug]}/'))
+    trail.append((cur,f'/online-quran-classes-{slug}/'))
+    nav='<a href="/">Home</a>'+''.join(f'<span aria-hidden="true">/</span><a href="{u}">{t}</a>' for t,u in trail[1:-1])+f'<span aria-hidden="true">/</span><span aria-current="page">{cur}</span>'
+    s=re.sub(r'<a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">.*?</span>',lambda _:nav,s,count=1) if '<span aria-hidden="true">/</span><a href="/online-quran-classes-canada/">' not in s else s
+    items=','.join('{"@type": "ListItem", "position": %d, "name": "%s", "item": "%s"}'%(i,t.replace('&amp;','&').replace('"','\\"'),BASE+u) for i,(t,u) in enumerate(trail,1))
+    s,k=re.subn(r'("@type": "BreadcrumbList",\s*"itemListElement": )\[.*?\n\s*\]',lambda m:m.group(1)+'['+items+']',s,count=1,flags=re.S)
+    assert k==1,name
+    return s
 n=0
 for f in sorted(glob.glob(f'{SRC}/*.html')):
     name=os.path.basename(f)[:-5]
@@ -30,6 +49,7 @@ for f in sorted(glob.glob(f'{SRC}/*.html')):
             i=s.find('Your slot stays the same in your time. We handle the rest.</p>');assert i>0
             j=i+len('Your slot stays the same in your time. We handle the rest.</p>')
             s=s[:j]+'\n      '+add+s[j:]
+    s=crumbs(name,s)
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8').write(s);n+=1
 print('pages written',n)
 # sitemap

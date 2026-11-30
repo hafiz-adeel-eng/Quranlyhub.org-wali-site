@@ -52,8 +52,14 @@ Rules from the `site-architecture` skill (read this time): hub-and-spoke, no orp
 - Home page: city names in the time-zone table are now links, plus a "Find your city" line to the index and the three hubs.
 - `sitemap.xml` in `rewritten/` adds the three new URLs and sets lastmod 2026-11-30 on the city pages.
 - Inbound internal links per city page went from 1-2 (weakest) to 3 or more (Winnipeg, Halifax lowest at 3; most are 43 because of the footer). No orphan pages across the 44 pages. Link check: no broken internal links (the six `quranlyhub.com` article links on one page are external).
-- Breadcrumbs stay Home > page, because your URLs are flat (`/online-quran-classes-toronto/`). The site-architecture skill wants breadcrumbs to mirror the URL, so a 3-level breadcrumb (Home > Ontario > Toronto) needs URLs like `/online-quran-classes/ontario/toronto/` with 301 redirects. That is a bigger change and is not done; say if you want it.
+- Breadcrumbs now show the hierarchy (Home > Quran Classes in Canada > Ontario > Toronto) in both the visible trail and the BreadcrumbList JSON-LD, while the URLs stay flat. The site-architecture skill prefers breadcrumbs that mirror the URL path, but moving 15 indexed URLs to `/online-quran-classes/ontario/toronto/` needs 301s and risks ranking and backlink loss for a small gain, so I left the URLs alone. Google reads breadcrumb markup independently of the URL.
 - FAQ markup: the `schema` skill says Google stopped FAQ rich results in May 2026 (I did not verify that independently). The FAQPage JSON-LD on city pages is harmless but earns no rich result. The hubs have no FAQ markup.
+
+## Second read of the repo guidelines (what it changed)
+After a fuller read of `programmatic-seo`, `local-seo.md` and `schema` I made these changes: removed "near me" from the city H2s (the business is online-only, and the local-seo reference says not to imply a branch; the pages say lessons are on Zoom); added `areaServed: Canada` to the hub Organization markup; added the missing checks below.
+- programmatic-seo "over-generation / no search demand": I have no search-volume data for the 15 cities. After indexing, check Search Console impressions per city page for 4 to 8 weeks. Merge or noindex any city page with no impressions and no clicks, instead of keeping it for completeness.
+- Keyword cannibalization: each hub targets the province, each city page its city, so queries do not overlap. Watch Search Console for a hub and a city page swapping places on the same query.
+- Not read: `ai-seo`, `content-strategy`, `copy-editing`, `copywriting/references/copy-frameworks.md`. The copy was not run through `copy-editing`.
 
 ## Not done / for you to decide
 - Pages still listing "Mountain" or "Central" as zone names in running text (course pages, hifz-for-adults, home) are not wrong enough to change, but Alberta Time and Manitoba Time are the correct names now.

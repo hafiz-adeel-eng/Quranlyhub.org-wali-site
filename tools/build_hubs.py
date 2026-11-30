@@ -10,7 +10,7 @@ esc = lambda t: html.escape(t, quote=False)
 attr = lambda t: html.escape(t, quote=True)
 NAMES = {k: v['name'] for k, v in CITIES.items()}
 BASE = 'https://quranlyhub.org'
-ORG = {"@type": "Organization", "name": "QuranlyHub", "url": BASE + "/", "email": "info@quranlyhub.com", "logo": BASE + "/images/logo-mark.webp"}
+ORG = {"@type": "Organization", "name": "QuranlyHub", "url": BASE + "/", "email": "info@quranlyhub.com", "logo": BASE + "/images/logo-mark.webp", "areaServed": {"@type": "Country", "name": "Canada"}}
 
 def link_ph(t):
     def r(m):
