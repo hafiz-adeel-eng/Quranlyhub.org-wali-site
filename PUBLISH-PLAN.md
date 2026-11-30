@@ -53,3 +53,14 @@ Testimonials or a teacher bio on city pages, a Canadian phone number or address 
 Not captured, because a crawl cannot see them: Cloudflare Pages `_headers` and `_redirects` files (the live site returned 404 for both, so none appear to exist), and any file on the live deployment that no page links to. Rolling back is safe: Cloudflare Pages keeps the previous deployment (Workers & Pages > quranlyhub-org > Deployments > pick the old one > Rollback).
 
 Deploy from the dashboard: Workers & Pages > quranlyhub-org > Create deployment (or Upload assets) > upload `quranlyhub-site-full.zip` > Deploy to Production.
+
+## Deployed (30 Nov 2026)
+The Cloudflare Pages project `quranlyhub-org` is connected to this GitHub repo with automatic deployments. Production branch is `main`, and the build serves the repo root with no build command. I staged the bundle on the branch `site-preview` (preview URL `https://site-preview.quranlyhub-org.pages.dev/`), checked 44 pages and the key assets, then pushed the same commit to `main`. Live result on `https://www.quranlyhub.org`: `tools/post_deploy_check.py` passes 44 of 44, 289 page and asset URLs return 200, `robots.txt` and `sitemap.xml` use www, and the apex redirects to www.
+
+How to publish future changes:
+1. Edit and build on the working branch (`ccr-b4a4ceca-6fegwn`): `tools/build_all.sh` then copy into `site/`.
+2. `main` holds only the files of `site/` at its root, so internal docs and tools are not served. Push the new site files to `main`; Pages deploys in about a minute.
+3. Run `python3 -I tools/post_deploy_check.py https://www.quranlyhub.org`.
+
+Rollback: Workers & Pages > quranlyhub-org > Deployments > the earlier Production deployment (`8e0171de`, 7 days old before this change) > Rollback.
+The branch `site-preview` can be deleted on GitHub once you are happy; each branch push also creates a preview deployment on pages.dev.
