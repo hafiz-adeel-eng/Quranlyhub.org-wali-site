@@ -29,6 +29,15 @@ def gap_sentence(slug, c):
     return (f"Pakistan is {d} hours ahead of {c['name']} in winter and {j} hours ahead in summer, so 5 pm here is {t1} {d1.strip()} in Pakistan in December and {t2} {d2.strip()} in June, "
             "which helps when you plan a call with family back home.").replace('  ', ' ')
 
+GOV = {
+ 'alberta': '<a href="https://www.alberta.ca/albertas-new-time-system">Government of Alberta, Alberta\'s new time system</a>',
+ 'bc': '<a href="https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time">Government of British Columbia, daylight saving time</a>',
+ 'mb': '<a href="https://gov.mb.ca/timechange/index.html">Government of Manitoba, time change</a>',
+}
+DEFAULT_SOURCE = 'Sources: population counts from Statistics Canada, 2021 Census; sunrise and sunset calculated for the city and rounded to the minute. Last updated 30 November 2026.'
+def _src(g): return f'Sources: population counts from Statistics Canada, 2021 Census; clock rules from {GOV[g]}; sunrise and sunset calculated for the city and rounded to the minute. Last updated 30 November 2026.'
+SOURCES = {'calgary': _src('alberta'), 'edmonton': _src('alberta'), 'vancouver': _src('bc'), 'surrey': _src('bc'), 'winnipeg': _src('mb')}
+
 def build_sections(slug, c):
     s = SUN[slug]
     n = c['name']
@@ -39,7 +48,8 @@ def build_sections(slug, c):
       {''.join(p(t) for t in c['community'])}
     </div>
   </section>''')
-    out.append(f'''  <section class="section section-tint" aria-labelledby="h-near">
+    if c['near']:
+        out.append(f'''  <section class="section section-tint" aria-labelledby="h-near">
     <div class="container narrow">
       <h2 id="h-near">{esc(c['near_h2'])}</h2>
       {''.join(p(t) for t in c['near'])}
@@ -65,20 +75,12 @@ def build_sections(slug, c):
       </table>
     </div>
   </section>''')
-    out.append(f'''  <section class="section section-tint" aria-labelledby="h-families">
-    <div class="container narrow">
-      <h2 id="h-families">For children, adults and sisters in {esc(n)}</h2>
-      <h3>Children</h3>
-      {p(c['kids'])}
-      <h3>Adults</h3>
-      {p(c['adults'])}
-      <p>For a female teacher in {esc(n)}, see our <a href="/female-quran-teacher-canada/">female Quran teacher page</a> and ask for her when you book. The trial class is then with her.</p>
-    </div>
-  </section>''')
     out.append(f'''  <section class="section" aria-labelledby="h-related">
     <div class="container narrow">
       <h2 id="h-related">Nearby cities</h2>
       <p>{RELATED[slug]}</p>
+      <p>For a female teacher in {esc(n)}, see our <a href="/female-quran-teacher-canada/">female Quran teacher page</a> and ask for her when you book. The trial class is then with her.</p>
+      <p class="table-note">{SOURCES.get(slug, DEFAULT_SOURCE)}</p>
     </div>
   </section>''')
     return '\n\n'.join(out)

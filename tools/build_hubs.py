@@ -42,6 +42,7 @@ def hub_body(h):
       </table></div>''', True, hid='h-compare'))
     for i, (hd, ps) in enumerate(h['after_table']):
         out.append(sec(f'      <h2 id="h-a{i}">{esc(hd)}</h2>\n      {paras(ps)}', i % 2 == 1, hid=f'h-a{i}'))
+    out.append(sec('      <p class="table-note">Sources: population counts from Statistics Canada, 2021 Census; clock rules from the provincial governments (<a href="https://www.alberta.ca/albertas-new-time-system">Alberta</a>, <a href="https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time">British Columbia</a>, <a href="https://gov.mb.ca/timechange/index.html">Manitoba</a>). Last updated 30 November 2026.</p>', False))
     return '\n\n'.join(out)
 
 def index_body(x):
@@ -59,6 +60,7 @@ def index_body(x):
         head = f'<a href="{hub}">{esc(prov)}</a>' if hub else esc(prov)
         lis = ''.join(f'<li><a href="/online-quran-classes-{k}/">{esc(n)}</a>: {esc(t)}</li>' for k, n, t in cities)
         out.append(sec(f'      <h2 id="h-p{i}">{head}</h2>\n      <p>{esc(blurb)}</p>\n      <ul>{lis}</ul>', i % 2 == 1, hid=f'h-p{i}'))
+    out.append(sec('      <p class="table-note">Sources: population counts from Statistics Canada, 2021 Census; clock rules from the provincial governments (<a href="https://www.alberta.ca/albertas-new-time-system">Alberta</a>, <a href="https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time">British Columbia</a>, <a href="https://gov.mb.ca/timechange/index.html">Manitoba</a>). Last updated 30 November 2026.</p>', False))
     return '\n\n'.join(out)
 
 def itemlist(cities):

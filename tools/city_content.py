@@ -15,7 +15,7 @@ add('toronto', name='Toronto',
     lead='Toronto has the largest Muslim community in Canada, but getting a child to a weekend class across the city can eat a whole Saturday. Our teachers come to your kitchen table on Zoom instead, for a 30-minute lesson that fits between school pickup and dinner. The first class is free.',
     community=[
         'The 2021 Census counted 626,010 Muslims in the Toronto census metropolitan area, and the City of Toronto itself is 9.6% Muslim. With a community that size, almost every family knows someone who has waited weeks for a seat in a masjid class.',
-        'The Jami Mosque on Boustead Avenue, opened in 1969, is the oldest mosque in the Greater Toronto Area, and the Islamic Foundation of Toronto on Nugget Avenue in Scarborough was the first purpose-built Islamic centre in the city. Our lessons run beside them: one teacher for one student, on the days the masjid class does not meet.']
+        'The Jami Mosque on Boustead Avenue, opened in 1969, is the oldest mosque in the Greater Toronto Area, and the Islamic Foundation of Toronto on Nugget Avenue in Scarborough was the first purpose-built Islamic centre in the city. Our lessons run beside them, with one teacher for one student on the days the masjid class does not meet.']
     ,near_h2='Online Quran classes for families in Toronto: from Etobicoke to Scarborough',
     near=['Toronto is long. A family in Etobicoke and a family in Scarborough can be an hour apart by transit, and a lesson that needs a car or a bus pass is a lesson that gets skipped in February. Online, the distance is zero. A student in North York and a student in the Beaches see the same teacher, the same shared screen and the same page.',
           'Many Toronto homes speak Urdu, Punjabi, Gujarati or Arabic before English. Lessons here are in English, and where a rule is easier to grasp in Urdu the teacher explains it in Urdu first, then the child practises it in Arabic.'],
@@ -80,7 +80,7 @@ add('brampton', name='Brampton',
     h1='Online Quran Classes in Brampton, From Your Own Living Room',
     lead='Brampton families who want a Quran teacher often find the nearest class is full, or an awkward drive on Highway 410 or Airport Road away. Our live one-to-one lessons on Zoom come to Bramalea, Heart Lake, Castlemore and every other corner of Brampton. The first class is free.',
     community=[
-        'The 2021 Census counted 59,445 Muslims in Brampton, 9.1% of the city, served by 25 masjids and musallahs. With that many places of worship, the community is well served for prayer, yet a Quran class needs more than a prayer hall: it needs a teacher with time for each child.',
+        'The 2021 Census counted 59,445 Muslims in Brampton, 9.1% of the city, served by 25 masjids and musallahs. With that many places of worship, the community is well served for prayer, yet a Quran class needs more than a prayer hall. It needs a teacher with time for each child.',
         'Many Brampton homes use Punjabi, Urdu or Gujarati alongside English. Lessons here are in English, and the teacher can explain a rule in Urdu if that helps your child grasp it.'],
     near_h2='Online Quran classes for families in Brampton: Bramalea, Heart Lake, Castlemore',
     near=['Bramalea, Heart Lake and Castlemore are separate worlds on a school morning, and a class that is close to one is far from another. Online, a student in Castlemore and a student in Bramalea get the same one-to-one lesson, with the same Zoom link every week.',
@@ -237,7 +237,7 @@ add('edmonton', name='Edmonton',
         'The 2021 Census counted about 68,000 Muslims in the City of Edmonton, about 6.7% of the city. The Al Rashid Mosque on 113 Street NW was the first mosque built in Canada, opened in 1938, and the current building opened in 1982.',
         'Markaz-Ul-Islam on 36 Avenue NW in Mill Woods has served Muslims in Mill Woods and on the south side since the 1980s.'],
     near_h2='Online Quran classes for families in Edmonton: Mill Woods, South Side, West End',
-    near=['Edmonton winters make any trip to a weekly class a bigger effort than the class itself. Lessons on Zoom cost no fuel, no scraping a windshield, and no waiting for a bus at minus thirty.',
+    near=['Edmonton winters make any trip to a weekly class a bigger effort than the class itself. A Zoom lesson happens at your own table, so the trip never starts.',
           'Alberta moved to Alberta Time (ABT, UTC-6) all year from November 1, 2026. Your lesson time stays the same all year.'],
     kids='Edmonton children usually book after school or on weekends. If your child attends Markaz-Ul-Islam or another local class, tell us the page and the online lesson will follow it.',
     adults='Adults in Edmonton can book around shift work and university timetables. Early-morning and late-evening times are available.',
@@ -337,3 +337,7 @@ add('winnipeg', name='Winnipeg',
           ('When does the sun set in Winnipeg in December?',
            'On December 21 the sun sets in Winnipeg at about 5:29 pm and rises at about 9:24 am on the new year-round time.')],
     )
+
+for _k in ('surrey','halifax','winnipeg'):
+    CITIES[_k]['near_h2']=None
+    CITIES[_k]['near']=[]

@@ -7,7 +7,7 @@ FAQS = {
  'scarborough': [
   ('Can my child continue a masjid class on Lawrence Avenue and also take online lessons?','Yes. Tell us the page the masjid class is on and the online teacher will rehearse it during the week.'),
   ('Does it matter that we live far from the masjids on Lawrence Avenue East?','No. A child in Malvern or near the Rouge has the same teacher and the same Zoom link as a child a few streets from Jaame Masjid Scarborough.'),
-  ('Is there a trial class for adults in Scarborough?','Yes. The first class is free for adults and children: one full 30-minute lesson with a real teacher, and no card is needed to book it.')],
+  ('Is there a trial class for adults in Scarborough?','Yes. The first class is free for adults and children. It is one full 30-minute lesson with a real teacher.')],
  'mississauga': [
   ('Can online lessons run alongside weekend classes at the Islamic Centre of Canada?','Yes. Tell the teacher the page your child is on at the weekend class and the weekday lesson will practise it.'),
   ('Can two siblings in Mississauga learn at different levels?','Yes. Each child has their own teacher and their own level, and a second child gets 10% off. One can be on Noorani Qaida while the other revises Hifz.'),
@@ -27,7 +27,7 @@ FAQS = {
  'windsor': [
   ('What if my shifts change in Windsor?','Tell us your shift pattern when you book and the teacher will suggest a regular slot. A lesson the student misses is not made up, so pick a time you can keep; the rules are on the pricing page.'),
   ('Do lessons in Windsor follow Eastern Time?','Yes. Windsor is on Eastern Time, EST in winter and EDT in summer, and the lesson time is your local time.'),
-  ('My child cannot read Arabic yet. Where do they start?','With Noorani Qaida: the letters, their sounds and the joining, one step at a time. The first lesson is a level check, and a four-year-old moves slowly, with repetition.')],
+  ('My child cannot read Arabic yet. Where do they start?','With Noorani Qaida. It covers the letters, their sounds and the joining, one step at a time. The first lesson is a level check, and a four-year-old moves slowly, with repetition.')],
  'kitchener-waterloo': [
   ('Can a student on a co-op term take Quran lessons from another city?','Yes. Lessons run on Zoom from anywhere with a stable connection. Tell the teacher your term dates when you book.'),
   ('Are lessons available for children in Cambridge too?','Yes. The classes are online, so Cambridge, Kitchener and Waterloo families are all served in the same way.'),
@@ -61,3 +61,8 @@ FAQS = {
   ('Can my child take lessons in Winnipeg during a cold snap?','Yes. A Zoom lesson does not depend on roads or buses.'),
   ('What is 5 pm in Winnipeg in Pakistan time?','3 am the next day, all year, since Manitoba stopped changing its clocks on November 1, 2026.')],
 }
+
+FAQS['toronto'].append(('Will my child be taught by the same teacher every week in Toronto?','Yes. You keep the same teacher every week, so the teacher knows which letters or pages your child stopped on. The first lesson is a level check.'))
+FAQS['mississauga'].append(('Do lessons in Mississauga follow Eastern Time?','Yes. Mississauga is on Eastern Time, EST in winter and EDT in summer, and the lesson time is always your local time.'))
+FAQS['montreal'].append(('Can an adult in Montreal who learned some Arabic as a child restart with Tajweed?','Yes. The teacher listens to you read in the trial class, finds the gaps and fixes them one at a time, usually starting with the Tajweed course.'))
+FAQS['winnipeg']=FAQS['winnipeg'][:1]+FAQS['winnipeg'][2:]

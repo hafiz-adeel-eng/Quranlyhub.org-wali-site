@@ -28,7 +28,7 @@ Rules taken from `copywriting` + `ai-tells.md`, `ai-writing-detection.md`, `prog
 - Still weak against the rules: "Adults/children can book early or late" style lines are close to identical in several cities (a swap-test miss); about 15% of sentences repeat on 2 or more pages. The intro "decompose and lock" and "read aloud" steps were done by me alone, not by a native reader. Have someone read two pages aloud before publishing.
 
 ## What changed on each page
-Title (about 44 chars), meta description, H1, hero lead, community, a city-specific section, lesson times with computed sunrise/sunset and the gap to Pakistan, children/adults/female-teacher blocks, three city-specific FAQs (with matching FAQPage JSON-LD), and a short courses paragraph. The old shared "cost" and "adults" sections are replaced by a pointer to `/pricing/` so the refund/cancellation terms live in one place.
+Title (about 44 chars), meta description, H1, hero lead, community, one or two city-specific sections, lesson times with computed sunrise/sunset and the gap to Pakistan, nearby-city links with a sources line, a short courses paragraph, and two to four city-specific FAQs (with matching FAQPage JSON-LD). The old shared "cost" and "adults" sections are replaced by a pointer to `/pricing/` so the refund/cancellation terms live in one place.
 
 ## Caught while verifying
 - The live Winnipeg page said Winnipeg uses CST/CDT and Pakistan is 10 or 11 hours ahead. Manitoba moved to MBT (UTC-5) all year from 1 Nov 2026 (gov.mb.ca/timechange), so Pakistan is 10 hours ahead all year. The rewritten page says this.
@@ -60,6 +60,19 @@ After a fuller read of `programmatic-seo`, `local-seo.md` and `schema` I made th
 - programmatic-seo "over-generation / no search demand": I have no search-volume data for the 15 cities. After indexing, check Search Console impressions per city page for 4 to 8 weeks. Merge or noindex any city page with no impressions and no clicks, instead of keeping it for completeness.
 - Keyword cannibalization: each hub targets the province, each city page its city, so queries do not overlap. Watch Search Console for a hub and a city page swapping places on the same query.
 - Not read: `ai-seo`, `content-strategy`, `copy-editing`, `copywriting/references/copy-frameworks.md`. The copy was not run through `copy-editing`.
+
+## Full pass against the repository (fourth pass)
+Read in full this time: `seo-audit` (+ ai-writing-detection, local-seo, local-pages), `copywriting` (+ ai-tells), `copy-editing`, `programmatic-seo` (+ playbooks, Locations), `site-architecture`, `schema`, `ai-seo` (structure and authority pillars, "What NOT to Do"), `content-strategy`. Skimmed only: `natural-transitions.md` (marketing pages should start with the content, which they do), `copy-frameworks.md`, `ai-seo/references/*`. There is no `.agents/product-marketing.md` in your repo, so no product context file was available.
+
+What the repo rules changed in the pages:
+- Swap test (copywriting, copy-editing Specificity sweep): removed the "For children, adults and sisters" block from every city page. Its sentences were the same on every page with only the masjid names changed. The masjid-pairing idea stays where it is city-specific, inside each city's FAQ. A short pointer to the female-teacher page stays.
+- Uneven density (ai-tells "perfect balance"): city pages no longer share one skeleton. Surrey, Halifax and Winnipeg have no "near me"-style section (their extra section carries the local content); Winnipeg has 2 FAQs, Toronto, Mississauga and Montreal have 4, the rest 3.
+- ai-tells fixes: colon reveals, a negation list ("no fuel, no scraping a windshield, and no waiting for a bus") and contrast reveals rewritten; label colons in headings and "Sources:" lines kept on purpose. 0 em or en dashes, 0 stock vocabulary in page copy.
+- ai-seo authority pillar: every city page, hub and the Canada index now ends with a sources line naming Statistics Canada (2021 Census) and, where clocks changed, the Alberta, BC and Manitoba government pages as links, plus "Last updated 30 November 2026". No quotes or testimonials were invented (the pillar suggests quotes; I have none from you).
+- ai-seo "What NOT to Do": copy is for people, not chopped into fragments for AI; no separate "AI version" exists.
+- Locations playbook value requirements (real local data, local providers, location-specific regulation): met by masjid names and streets, census counts, and each province's clock rules. Not met: map integration and pricing per location (your fees are national).
+- content-strategy output: `KEYWORD-MAP.md` lists one primary keyword and stage per page, with the cannibalization rule. It has no volume data.
+- Not done: a `copy-editing` Seven Sweeps pass by a second reader, and any "Prove It" evidence such as testimonials or a teacher bio on city pages, which needs real material from you (`[NEED: proof]`).
 
 ## Not done / for you to decide
 - Pages still listing "Mountain" or "Central" as zone names in running text (course pages, hifz-for-adults, home) are not wrong enough to change, but Alberta Time and Manitoba Time are the correct names now.
