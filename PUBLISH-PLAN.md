@@ -8,7 +8,13 @@ I could not publish it myself. The site's source is not in any GitHub repo I can
 
 ## Before you publish
 1. **Back up the live site.** Download the current files or note the current Cloudflare Pages deployment so you can roll back.
-2. **www is now the canonical host.** You told me the site opens on `www`, and the apex returned 502 from my network, so every canonical, `og:url`, JSON-LD URL, the sitemap and `robots.txt` in `rewritten/` now use `https://www.quranlyhub.org/`. In Cloudflare add a Redirect Rule so `quranlyhub.org/*` redirects (301) to `https://www.quranlyhub.org/$1`, and add the apex to Search Console as a domain property so you see both. If the apex DOES open for visitors without a redirect, tell me and I will decide again, because two live hosts split signals.
+2. **Fix the apex (`quranlyhub.org`).** Confirmed from outside my network (link check, 30 Nov 2026): `https://quranlyhub.org/` and `http://quranlyhub.org/` fail with a DNS error for everyone, while `https://www.quranlyhub.org/` returns 200. The domain was registered on 13 Nov 2026 and the apex has no certificate yet. So the apex has no DNS record. Anyone who types `quranlyhub.org` without www gets nothing, and every link you share without www is dead. The pages in `rewritten/` already use `https://www.quranlyhub.org/` as canonical host, in `og:url`, JSON-LD, the sitemap and `robots.txt`.
+   Fix in Cloudflare (the site is served by Cloudflare, so the zone is most likely there; check the nameservers at your registrar if the zone is missing):
+   1. DNS > Records > Add record: Type `A`, Name `@`, IPv4 `192.0.2.1`, Proxy status **Proxied** (orange cloud). The address is a placeholder, traffic never reaches it because the redirect below answers first.
+   2. Rules > Redirect Rules > Create rule. When: Hostname equals `quranlyhub.org`. Then: Dynamic redirect, expression `concat("https://www.quranlyhub.org", http.request.uri.path)`, status 301, tick **Preserve query string**.
+   3. Wait a few minutes. Test: `curl -I https://quranlyhub.org/online-quran-classes-toronto/` must answer `301` with `location: https://www.quranlyhub.org/online-quran-classes-toronto/`.
+   4. Search Console: add `quranlyhub.org` as a Domain property so you see both hosts.
+   Until step 1 to 3 are done, do not use the non-www address anywhere (profiles, social links, ads).
 3. **Re-verify the facts** listed in `CITY-REWRITE-NOTES.md` ("Please re-verify before publishing"): census counts, masjid names, founding years. The pages state them as fact.
 4. **Decide on contact details.** The site shows only a Pakistan number (+92 343 9486140) for a Canadian audience. Not changed here.
 
