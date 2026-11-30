@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from city_content import CITIES
 from suntimes import out as SUN
 from city_extra import EXTRA
+from city_faqs import FAQS
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 esc = lambda t: html.escape(t, quote=False)
@@ -70,8 +71,7 @@ def build_sections(slug, c):
       {p(c['kids'])}
       <h3>Adults</h3>
       {p(c['adults'])}
-      <h3>Female teacher</h3>
-      {p(c['female'])}
+      <p>For a female teacher in {esc(n)}, see our <a href="/female-quran-teacher-canada/">female Quran teacher page</a> and ask for her when you book. The trial class is then with her.</p>
     </div>
   </section>''')
     return '\n\n'.join(out)
@@ -93,6 +93,7 @@ def faq_jsonld(faqs):
         indent=2, ensure_ascii=False)
 
 def rebuild(slug, c):
+    c = dict(c, faqs=FAQS[slug])
     src = open(f'{SRC}/online-quran-classes-{slug}.html', encoding='utf8').read()
     s = src
     old_title = re.search(r'<title>(.*?)</title>', s, re.S).group(1)

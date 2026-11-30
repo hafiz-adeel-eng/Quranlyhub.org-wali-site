@@ -16,7 +16,16 @@ The remaining shared text is the pricing grid, hero perks, the one-paragraph cou
 - Page copy in English only; replies to you in Roman Urdu.
 - No invented facts: only facts already on your live site, official provincial time pages, or values I computed (sunrise/sunset). Nothing is marked `[NEED]` on the pages; things I could not confirm were left out and are listed below.
 - I measured duplication and checked claims before reporting; promises your site does not make were removed.
-- Skills used from `hafiz-adeel-eng/SEO-Skills-`: `seo-audit` (incl. International SEO and Local SEO references), `programmatic-seo` (unique value per location page, thin/duplicate content rules), `schema` (FAQPage kept in sync with visible FAQs), `site-architecture`.
+- Skills: I first read only `seo-audit` (for the audit). I read `copywriting`, its `references/ai-tells.md`, `programmatic-seo`, and `seo-audit/references/ai-writing-detection.md` and `local-seo-pages-and-measurement.md` only AFTER the first rewrite, and corrected the pages against them (see next section). `schema` and `site-architecture` were not read; the FAQPage JSON-LD was kept in sync with the visible FAQs by the build script, not by following the `schema` skill.
+
+## Checked against the repo's writing guidelines (second pass)
+Rules taken from `copywriting` + `ai-tells.md`, `ai-writing-detection.md`, `programmatic-seo`, and the local-pages reference.
+- No em or en dashes in the page copy (0 found). No "robust/seamless/leverage/unlock/delve" type vocabulary (0). No "Whether you are X, Y or Z" openers (0; one "whether you want a male or female teacher" remains in the kept trial section from the live site).
+- Fixed contrast reveals ("not X, Y") that I had written: Toronto (2), Calgary (1), Ottawa (1), and filler "very" (5), plus stock phrases ("spoilt for places", "heart of the community").
+- Swap test: the same "when does the sun set" FAQ sat on most pages, and the same "female teacher available" sentence on four. Replaced with 45 distinct FAQs (3 per city, none repeated) and one pointer sentence linking to `/female-quran-teacher-canada/`, which also gives that page 15 inbound links.
+- Claims must be supportable: removed promises your site does not make (moving or pausing lessons). Facts not on your site were not added; unverified items are listed below.
+- Local-pages rule (no fake branches, state it is a service area): copy says lessons are online on Zoom and never implies an office or staffed branch.
+- Still weak against the rules: "Adults/children can book early or late" style lines are close to identical in several cities (a swap-test miss); about 15% of sentences repeat on 2 or more pages. The intro "decompose and lock" and "read aloud" steps were done by me alone, not by a native reader. Have someone read two pages aloud before publishing.
 
 ## What changed on each page
 Title (about 44 chars), meta description, H1, hero lead, community, a city-specific section, lesson times with computed sunrise/sunset and the gap to Pakistan, children/adults/female-teacher blocks, three city-specific FAQs (with matching FAQPage JSON-LD), and a short courses paragraph. The old shared "cost" and "adults" sections are replaced by a pointer to `/pricing/` so the refund/cancellation terms live in one place.

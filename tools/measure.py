@@ -6,7 +6,7 @@ def parts(f):
     m=re.sub(r'<(script|style)[^>]*>.*?</\1>','',m,flags=re.S)
     return raw,' '.join(html.unescape(re.sub(r'<[^>]+>',' ',m)).split())
 P={};R={}
-for f in sorted(glob.glob(D+'/*/index.html')):
+for f in sorted([x for x in glob.glob(D+'/online-quran-classes-*/index.html') if not x.endswith('ontario/index.html')]):
     k=f.split('classes-')[1].split('/')[0];R[k],P[k]=parts(f)
 N=['kitchener-waterloo','kitchener','waterloo','toronto','scarborough','mississauga','brampton','ottawa','london','windsor','montreal','calgary','edmonton','vancouver','surrey','halifax','winnipeg']
 def mask(t):
