@@ -38,7 +38,7 @@ The main risk is content: 15 city pages are mostly one template.
 
 ### 5. Medium: schema is thin
 - Present: FAQPage, WebPage, BreadcrumbList (non-home), Course + Offer on course pages, Organization (name, url, email, logo only).
-- Missing: Organization `sameAs`, contact point, `areaServed`; no `Person`/teacher markup; no `Article` on guides. FAQ rich results are largely restricted by Google now, so FAQPage mainly helps AI/answer engines.
+- Missing: Organization `sameAs`, contact point, `areaServed`; no `Person`/teacher markup; no `Article` on guides. Per the `schema` skill, Google stopped showing FAQ rich results in May 2026 (not verified independently), so FAQPage mainly describes visible content for other consumers.
 - Fix: enrich Organization (EducationalOrganization, `areaServed` Canada, `sameAs`, `contactPoint`), add `Article` + author on free-resources guides, validate in Rich Results Test.
 - Note: this static site puts JSON-LD in the HTML, so the crawl does see it.
 

@@ -8,6 +8,7 @@ from city_content import CITIES
 from suntimes import out as SUN
 from city_extra import EXTRA
 from city_faqs import FAQS
+from city_links import RELATED
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 esc = lambda t: html.escape(t, quote=False)
@@ -72,6 +73,12 @@ def build_sections(slug, c):
       <h3>Adults</h3>
       {p(c['adults'])}
       <p>For a female teacher in {esc(n)}, see our <a href="/female-quran-teacher-canada/">female Quran teacher page</a> and ask for her when you book. The trial class is then with her.</p>
+    </div>
+  </section>''')
+    out.append(f'''  <section class="section" aria-labelledby="h-related">
+    <div class="container narrow">
+      <h2 id="h-related">Nearby cities</h2>
+      <p>{RELATED[slug]}</p>
     </div>
   </section>''')
     return '\n\n'.join(out)

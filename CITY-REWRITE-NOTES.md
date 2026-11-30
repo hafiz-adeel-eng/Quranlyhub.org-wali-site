@@ -43,11 +43,22 @@ Census counts and shares for each city; mosque names, street names and founding 
 - Stale time-zone claims fixed on the home, female-teacher and kids pages: Winnipeg (10 hours all year), Calgary and Edmonton (11 hours all year, Alberta Time), Vancouver and Surrey (12 hours all year), plus the "daylight saving" paragraphs. The kids page also said BC stopped changing clocks while its table still showed 13/12 hours; now consistent.
 - Titles over 60 characters shortened on 11 pages (home, about-us, contact, pricing, free-trial, three course pages, two free-resources pages, Ontario hub). Each change touches only `<title>`, `og:title` and the JSON-LD name (6 changed lines per page). The home title is now "Quran Classes Near Me in Canada | QuranlyHub"; "Online Quran Classes" stays in the H1.
 
+## Province hubs and internal links (third pass; `tools/build_hubs.py`, `tools/link_pass.py`, rebuild all with `tools/build_all.sh`)
+Rules from the `site-architecture` skill (read this time): hub-and-spoke, no orphans, descriptive anchors, breadcrumbs, 3-click rule.
+- New `/online-quran-classes-canada/`: location index. Province, city pages, clock and Pakistan gap in one table, then a short list per province. Linked from the footer "Learners" column of all 41 pages, so every city page is two clicks from any page.
+- New `/online-quran-classes-alberta/` and `/online-quran-classes-british-columbia/` (two cities each) and a rewritten `/online-quran-classes-ontario/` (eight cities, comparison table by census share and masjid). Each hub has its own facts and a compared-cities table; similarity to any city page is 0.14-0.19.
+- No hub for Quebec, Manitoba or Nova Scotia: one city each, so a hub would only repeat the city page (the programmatic-seo and local-pages references say consolidate when a variant adds nothing). Those cities link to the Canada page instead.
+- Each city page has a "Nearby cities" paragraph with a link up to its hub (or the Canada page) and sideways to real neighbours.
+- Home page: city names in the time-zone table are now links, plus a "Find your city" line to the index and the three hubs.
+- `sitemap.xml` in `rewritten/` adds the three new URLs and sets lastmod 2026-11-30 on the city pages.
+- Inbound internal links per city page went from 1-2 (weakest) to 3 or more (Winnipeg, Halifax lowest at 3; most are 43 because of the footer). No orphan pages across the 44 pages. Link check: no broken internal links (the six `quranlyhub.com` article links on one page are external).
+- Breadcrumbs stay Home > page, because your URLs are flat (`/online-quran-classes-toronto/`). The site-architecture skill wants breadcrumbs to mirror the URL, so a 3-level breadcrumb (Home > Ontario > Toronto) needs URLs like `/online-quran-classes/ontario/toronto/` with 301 redirects. That is a bigger change and is not done; say if you want it.
+- FAQ markup: the `schema` skill says Google stopped FAQ rich results in May 2026 (I did not verify that independently). The FAQPage JSON-LD on city pages is harmless but earns no rich result. The hubs have no FAQ markup.
+
 ## Not done / for you to decide
 - Pages still listing "Mountain" or "Central" as zone names in running text (course pages, hifz-for-adults, home) are not wrong enough to change, but Alberta Time and Manitoba Time are the correct names now.
 - I confirmed the clock rules for Ontario, Quebec and Nova Scotia only. New Brunswick, PEI and Newfoundland are not checked, so the pages name only the three confirmed provinces.
 - `/online-quran-classes-st-johns/` does not exist. Build it only if you have real local facts for it.
-- Internal linking from a province hub is not added yet; the four weakest city pages still need more inbound links.
 - I could not load pages in a browser, so check the new table and headings on one page first.
 - The Ontario hub page body still carries the old shared text and the Ontario-wide census paragraph.
 - `quranlyhub.org` (apex) returned 502 through my network; I used `www`. Confirm the apex works.
