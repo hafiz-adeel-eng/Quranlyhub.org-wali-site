@@ -1,10 +1,10 @@
 """Check the live site after publishing. Usage: python3 -I tools/post_deploy_check.py https://www.quranlyhub.org [sitemap_path]
 Reads URL paths from rewritten/sitemap.xml and checks each live page: HTTP 200, one H1, title <= 60 chars, canonical on
-https://quranlyhub.org/, no {WA} placeholder, valid JSON-LD, and no 'near me' in city/hub headings. Prints a table and exits 1 on any failure."""
+https://www.quranlyhub.org/, no {WA} placeholder, valid JSON-LD, and no 'near me' in city/hub headings. Prints a table and exits 1 on any failure."""
 import sys, re, json, html, urllib.request
 BASE = sys.argv[1].rstrip('/')
 SM = sys.argv[2] if len(sys.argv) > 2 else 'rewritten/sitemap.xml'
-paths = [re.sub(r'https://quranlyhub\.org', '', u) for u in re.findall(r'<loc>([^<]+)</loc>', open(SM, encoding='utf8').read())]
+paths = [re.sub(r'https://(www\.)?quranlyhub\.org', '', u) for u in re.findall(r'<loc>([^<]+)</loc>', open(SM, encoding='utf8').read())]
 bad = 0
 for p in paths:
     try:
@@ -19,7 +19,7 @@ for p in paths:
         if s.count('<h1') != 1: issues.append(f'{s.count("<h1")} H1')
         if len(t) > 60: issues.append(f'title {len(t)} chars')
         c = re.search(r'rel="canonical" href="([^"]+)"', s)
-        if not c or c.group(1) != 'https://quranlyhub.org' + p: issues.append('canonical')
+        if not c or c.group(1) != 'https://www.quranlyhub.org' + p: issues.append('canonical')
         if '{WA' in s: issues.append('{WA} placeholder')
         for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try: json.loads(x)
