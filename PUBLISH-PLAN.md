@@ -46,3 +46,10 @@ Redeploy the backup from step 1. Nothing here deletes a URL, so rolling back doe
 
 ## Still needs material from you
 Testimonials or a teacher bio on city pages, a Canadian phone number or address if you have one, and real local facts if you want a St. John's page. I did not invent any of these.
+
+## Full deployable bundle (`site/`)
+`site/` is the complete site: the 44 rewritten pages, `sitemap.xml` and `robots.txt`, plus every asset crawled from the live site on 30 Nov 2026 (`styles-v3.css`, 45 images, 196 Qaida audio files, the kids-games scripts, favicons, `404.html`, `palettes.html`). 296 files, 6.8 MB. Every link, image and script reference in the HTML resolves inside the bundle, and all 44 pages pass `tools/post_deploy_check.py` when served locally. `quranlyhub-site-full.zip` (not committed) holds the same files with `index.html` at the zip root.
+
+Not captured, because a crawl cannot see them: Cloudflare Pages `_headers` and `_redirects` files (the live site returned 404 for both, so none appear to exist), and any file on the live deployment that no page links to. Rolling back is safe: Cloudflare Pages keeps the previous deployment (Workers & Pages > quranlyhub-org > Deployments > pick the old one > Rollback).
+
+Deploy from the dashboard: Workers & Pages > quranlyhub-org > Create deployment (or Upload assets) > upload `quranlyhub-site-full.zip` > Deploy to Production.
