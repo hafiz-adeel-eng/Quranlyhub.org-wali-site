@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.quranlyhub.org/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -249,4 +249,10 @@
   <url><loc>https://www.quranlyhub.org/online-quran-classes-canada/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.quranlyhub.org/online-quran-classes-alberta/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.quranlyhub.org/online-quran-classes-british-columbia/</loc><lastmod>2026-11-30</lastmod></url>
+  <url>
+    <loc>https://www.quranlyhub.org/online-quran-classes-australia/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
