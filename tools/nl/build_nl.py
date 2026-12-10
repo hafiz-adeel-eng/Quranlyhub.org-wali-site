@@ -66,7 +66,7 @@ FOOTER = src[src.find('<footer'):src.find('</footer>') + 9]
 TAIL = src[src.find('</footer>') + 9:src.find('</body>')]
 TAIL = TAIL.replace('free%20Quran%20trial%20class%20in%20Canada', 'free%20Quran%20trial%20class%20in%20the%20Netherlands')
 TAIL = TAIL.replace('aria-label="Book a free trial"', 'aria-label="Gratis proefles boeken"').replace('Book Free Trial Class', 'Gratis proefles').replace('href="/#courses">Our Courses</a>', 'href="/nl/gebedstijden/">Gebedstijden</a>').replace('Contact us ↓', 'Vragen? App ons')
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/styles-v3.css?v=49">\n<link rel="stylesheet" href="/nl/gebedstijden.css?v=2">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/styles-v3.css?v=50">\n<link rel="stylesheet" href="/nl/gebedstijden.css?v=2">'
 ICON = src[src.find('<link rel="icon"'):src.find('>', src.find('<link rel="icon"')) + 1]
 CHEV = '<svg class="icon faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
 
