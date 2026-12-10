@@ -724,3 +724,12 @@ tbody tr:nth-child(even) { background: #F8FAFC; }
 .step-card ul{margin:0 0 16px;padding-left:22px}
 .step-card ul li{margin:0 0 6px}
 @media(max-width:640px){.step-flex{flex-direction:column}.step-img{flex:none;width:100%}}
+
+/* 1025-1240px: header was wider than the viewport (CTA cut off); tighten it */
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .brand-tag { display: none; }
+  .header-inner { gap: 12px; }
+  .site-nav { gap: 0; }
+  .site-nav > a, .nav-drop-toggle { padding-left: 9px; padding-right: 9px; font-size: .95rem; }
+  .header-actions .btn-small { padding: 8px 12px; white-space: nowrap; }
+}

@@ -13,7 +13,7 @@ def insert_before_section(path, label_id, block):
 pricing = f'''  <section class="section section-tint" aria-labelledby="h-aud">
     <div class="container narrow">
       <h2 id="h-aud">Prices for Australia – in Australian Dollars</h2>
-      <p>Families in Australia pay in AUD, not CAD. The lesson is the same: 30 minutes, live and one-to-one on Zoom.</p>
+      <p>Families in Australia pay in AUD, not CAD. The lesson is the same: 30 minutes, live and one-to-one on Zoom. Each plan is 16 classes a month, four a week.</p>
       <div class="table-wrap"><table aria-label="Australian prices">
         <thead><tr><th scope="col">Course</th><th scope="col">Price a month</th></tr></thead>
         <tbody>
@@ -33,7 +33,7 @@ PRICES = {'noorani-qaida': ('Noorani Qaida', 'AUD 50 a month'), 'quran-reading-t
           'quran-memorization-hifz': ('Hifz', 'AUD 60 a month'), 'quran-tafseer': ('Tafseer', 'AUD 80 a month'),
           'islamic-studies': ('Islamic Studies', 'AUD 50 a month for basic Islamic Studies'), 'quranic-arabic': ('Quranic Arabic', None)}
 for slug, (name, price) in PRICES.items():
-    txt = (f'Learning {name} in Australia? The fee is <strong>{price}</strong>, in Australian dollars, with the same 30-minute one-to-one lessons on Zoom.'
+    txt = (f'Learning {name} in Australia? The fee is <strong>{price}</strong>, in Australian dollars, for 16 classes a month (four a week) of 30-minute one-to-one lessons on Zoom.'
            if price else f'Learning {name} in Australia? Fees in Australia are in Australian dollars; ask us for the {name} price when you book.')
     block = f'''  <section class="section" aria-labelledby="h-aud">
     <div class="container narrow">

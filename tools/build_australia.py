@@ -2,6 +2,8 @@
 Usage (repo root): python3 -I tools/build_australia.py site
 Writes <dir>/online-quran-classes-australia/index.html"""
 import sys, re, os, json, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from au_blocks import course_cards, price_cards
 
 OUT = sys.argv[1]
 SHELL = open(f'{OUT}/online-quran-classes-toronto/index.html', encoding='utf8').read()
@@ -110,12 +112,12 @@ S.append('''  <section class="hero hero--course">
   </section>''')
 
 S.append(sec('      <h2 id="h-answer">Online Quran classes in Australia: the short answer</h2>\n' + P(
-    '<strong>QuranlyHub offers live one-to-one online Quran classes in Australia, taught on Zoom by Ijazah-certified teachers. Lessons last 30 minutes and are booked in your own Australian time zone. Fees are AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz and AUD 80 for Tafseer. The first lesson is free.</strong>',
+    '<strong>QuranlyHub offers live one-to-one online Quran classes in Australia, taught on Zoom by Ijazah-certified teachers. Lessons last 30 minutes and are booked in your own Australian time zone. Fees are AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz and AUD 80 for Tafseer, each for 16 classes a month (four a week). The first lesson is free.</strong>',
     'The table below is the same answer in a form you can scan. Everything in it is explained further down the page, with the reasons behind it.') + '\n' +
     table(['Question', 'Answer'], [
         ['What is taught', 'Noorani Qaida, Quran reading with Tajweed, Hifz (memorisation), Tafseer and basic Islamic Studies'],
         ['Format', 'Live, one-to-one, on Zoom. One teacher, one student, every lesson. No group classes and no recorded videos'],
-        ['Lesson length', '30 minutes'],
+        ['Lesson length', '30 minutes, 16 classes a month (four a week)'],
         ['Price (AUD, per month)', 'AUD 50 for Qaida, Tajweed and basic Islamic Studies; AUD 60 for Hifz; AUD 80 for Tafseer'],
         ['Trial', 'One free 30-minute lesson, no card needed'],
         ['Languages', 'English, Arabic and Urdu support'],
@@ -146,65 +148,19 @@ S.append(sec('      <h2 id="h-times">Lesson times: your Australian clock against
     'After-school slots between 4 and 7:30 pm and daytime weekend slots are the easiest to arrange. Evening lessons for working adults are easy to arrange: 8 pm in Melbourne in summer is 2 pm in Pakistan. Very early morning lessons, before school, depend on a teacher being available and need to be agreed at the trial. We will tell you honestly if the time you ask for is not possible.',
     '<span class="table-note">Offsets calculated from UTC for the dates shown. Check your state&rsquo;s clock change dates each year; the daylight saving rules are set by each state and territory.</span>'), True, 'h-times'))
 
-S.append('''  <section class="section" id="pricing" aria-labelledby="pricing-label">
-    <div class="container">
-      <p class="section-label" id="pricing-label">Pricing in Australian dollars</p>
-      <h2 id="h-price" style="text-align:center">How much do online Quran classes cost in Australia?</h2>
-      <p style="text-align:center;max-width:46rem;margin:0 auto 1.5rem">The price on this page is the price you pay. There is no joining fee, no hidden charge, and no charge for the trial class.</p>
-      <div class="price-grid">
-        <article class="price-card">
-          <p class="price-name">Foundations</p>
-          <p class="price-amount">AUD 50</p>
-          <p class="price-per">a month</p>
-          <ul class="price-features">
-            <li>''' + TICK + '''Noorani Qaida</li>
-            <li>''' + TICK + '''Quran reading with Tajweed</li>
-            <li>''' + TICK + '''Basic Islamic Studies</li>
-            <li>''' + TICK + '''30-minute one-to-one lessons on Zoom</li>
-          </ul>
-          <a class="btn btn-gold btn-block" href="''' + WA + '''">Book Free Trial</a>
-        </article>
-        <article class="price-card price-featured">
-          <p class="price-badge">Most requested</p>
-          <p class="price-name">Hifz</p>
-          <p class="price-amount">AUD 60</p>
-          <p class="price-per">a month</p>
-          <ul class="price-features">
-            <li>''' + TICK + '''Memorisation with sabaq, sabqi and manzil</li>
-            <li>''' + TICK + '''Kids and adults, at a pace that fits school or work</li>
-            <li>''' + TICK + '''30-minute one-to-one lessons on Zoom</li>
-          </ul>
-          <a class="btn btn-gold btn-block" href="''' + WA + '''">Book Free Trial</a>
-        </article>
-        <article class="price-card">
-          <p class="price-name">Tafseer</p>
-          <p class="price-amount">AUD 80</p>
-          <p class="price-per">a month</p>
-          <ul class="price-features">
-            <li>''' + TICK + '''Meaning, context and lessons of each passage</li>
-            <li>''' + TICK + '''For students who can already read the Quran</li>
-            <li>''' + TICK + '''One-to-one lessons on Zoom</li>
-          </ul>
-          <a class="btn btn-gold btn-block" href="''' + WA + '''">Book Free Trial</a>
-        </article>
-      </div>
-    </div>
-    <div class="container narrow">''' + '\n' + P(
-    'A second child in the same family gets 10% off. Fees are paid in advance, for the month ahead, by bank transfer; we send the details on WhatsApp once you decide to continue, and we confirm the exact amount in Australian dollars before you pay, so there are no surprises from exchange rates. You can cancel at any time. If your teacher misses a lesson, you get a makeup class. If your child misses a lesson, there is no makeup class. There is no refund if a student leaves on their own, but if a teacher cannot continue for a personal reason, we refund the rest of that month&rsquo;s fee.',
-    'If you are searching for free Quran classes in Australia, here is the honest answer: the first lesson is free, with no card and no obligation, and after that it is AUD 50 a month for Qaida or Tajweed. Quranic Arabic is also taught; ask us for the Australian price when you book. The full terms are on the <a href="/pricing/">pricing page</a>.') + '''
-    </div>
-  </section>''')
+S.append(sec('      <h2 id="h-cities">Quran classes in Sydney, Melbourne and Brisbane</h2>\n' + P(
+    'Three cities hold most of the Australian families we hear from, and each has its own page with local figures, school-term dates, daylight times and an example weekly timetable.') + '\n' +
+    table(['City', 'Muslims, 2021 Census', 'Pakistan-born, 2021 Census', 'Clock'], [
+        ['<a href="/online-quran-classes-sydney/">Sydney</a>', '329,566 (6.3%)', '31,025', 'AEDT in summer, AEST in winter'],
+        ['<a href="/online-quran-classes-melbourne/">Melbourne</a>', '258,250 (5.3%)', '29,067', 'AEDT in summer, AEST in winter'],
+        ['<a href="/online-quran-classes-brisbane/">Brisbane</a>', '46,604 (1.8%)', '4,897', 'AEST all year'],
+    ], 'Sydney, Melbourne and Brisbane compared') + '\n' + P(
+    'Figures are for the Greater Capital City area, from <a href="' + ABS_PK.rsplit('_',1)[0] + '_1GSYD">ABS QuickStats</a>. Families in Perth, Adelaide, Canberra, Hobart, Darwin and elsewhere are welcome too; the clock table above shows your time.'), False, 'h-cities'))
 
-S.append(sec('      <h2 id="h-courses">What your child or you can learn</h2>\n' + P(
-    'Every course is taught one-to-one. The path is the same for children and adults; only the pace changes.') + '''
-      <dl class="course-list">
-        <div><dt><a href="/courses/noorani-qaida/">Noorani Qaida.</a></dt><dd>The starting point for anyone who cannot yet read Arabic letters. Letters, sounds, joining, harakat and tanween, in small steps, until the student reads the Quran alone. Children from age 4 and adults starting from zero begin here.</dd></div>
-        <div><dt><a href="/courses/quran-reading-tajweed/">Quran reading with Tajweed.</a></dt><dd>Reading the whole Quran from the mushaf with the rules of pronunciation: Noon Sakinah and Tanween, Meem Sakinah, Qalqalah, Madd, Ghunnah, Waqf and the makharij, the places in the mouth where each letter is formed. A letter from the wrong place can change a word, which is why Tajweed is taught and not skipped.</dd></div>
-        <div><dt><a href="/courses/quran-memorization-hifz/">Hifz.</a></dt><dd>Memorisation with sabaq (new lesson), sabqi (recent revision) and manzil (old revision), for children alongside school and for adults alongside work.</dd></div>
-        <div><dt><a href="/courses/quran-tafseer/">Tafseer.</a></dt><dd>Understanding what you recite: word-by-word meaning, the context of each passage and its lessons, including Tafsir Ibn Kathir in English. It suits students who can already read.</dd></div>
-        <div><dt><a href="/courses/quranic-arabic/">Quranic Arabic.</a></dt><dd>The core vocabulary and grammar of the Quran, Nahw and Sarf, so you can follow the Arabic directly.</dd></div>
-        <div><dt><a href="/courses/islamic-studies/">Basic Islamic Studies.</a></dt><dd>Salah, Wudu, daily duas, Seerah, Fiqh basics and Akhlaq. Our free guides on <a href="/free-resources/how-to-pray-salah/">how to pray</a> and <a href="/free-resources/how-to-make-wudu/">how to make wudu</a> are a good place to start.</dd></div>
-      </dl>''', True, 'h-courses'))
+S.append(price_cards())
+
+HOME = open(f'{OUT}/index.html', encoding='utf8').read()
+S.append(course_cards(HOME))
 
 S.append(sec('      <h2 id="h-kids">Quran classes for kids in Australia: fitting a school year that starts in summer</h2>\n' + P(
     'The Australian school year runs on four terms, starting in late January or early February and ending in mid-December, with the long holiday in the Australian summer. That is the opposite of the Northern Hemisphere calendar, and it changes how a Quran plan should be built. Term 1 is the best time to start a new routine, because the habit forms before sport, exams and winter illness arrive. The December and January holidays are a natural moment for an intensive block: daily lessons for a few weeks, then back to two or three a week when school starts.',
@@ -256,7 +212,7 @@ S.append(sec('      <h2 id="h-start">How to start in three steps</h2>\n' + '''  
       </div>''', False, 'h-start'))
 
 FAQ = [
-    ('How much do online Quran classes cost in Australia?', 'Noorani Qaida, Quran reading with Tajweed and basic Islamic Studies cost AUD 50 a month. Hifz costs AUD 60 a month and Tafseer costs AUD 80 a month. Each lesson is 30 minutes, one-to-one on Zoom. A second child gets 10% off and the trial lesson is free.'),
+    ('How much do online Quran classes cost in Australia?', 'Noorani Qaida, Quran reading with Tajweed and basic Islamic Studies cost AUD 50 a month. Hifz costs AUD 60 a month and Tafseer costs AUD 80 a month. Each plan is 16 classes a month, four a week, and each lesson is 30 minutes, one-to-one on Zoom. A second child gets 10% off and the trial lesson is free.'),
     ('Are the classes live and one-to-one?', 'Yes. Every lesson is live on Zoom with one teacher and one student. There are no group classes and no pre-recorded videos. You keep the same teacher each week.'),
     ('Do you work with Australian time zones?', 'Yes. Lessons are booked in Sydney, Melbourne, Brisbane, Adelaide, Darwin, Perth and Canberra time, and the slot stays fixed in your time when daylight saving starts or ends. A 4:30 pm lesson in Sydney is 10:30 am in Pakistan in summer and 11:30 am in winter.'),
     ('What age can my child start?', 'From age 4. Young children begin with Noorani Qaida in 30-minute lessons that stay short, patient and repetitive.'),
@@ -304,9 +260,9 @@ ld = {"@context": "https://schema.org", "@graph": [
      "areaServed": {"@type": "Country", "name": "Australia"},
      "audience": {"@type": "Audience", "audienceType": "Children and adults learning the Quran"},
      "offers": [
-        {"@type": "Offer", "name": "Noorani Qaida, Quran reading with Tajweed, basic Islamic Studies", "price": "50", "priceCurrency": "AUD", "description": "Per month, 30-minute one-to-one lessons"},
-        {"@type": "Offer", "name": "Hifz (Quran memorisation)", "price": "60", "priceCurrency": "AUD", "description": "Per month, 30-minute one-to-one lessons"},
-        {"@type": "Offer", "name": "Tafseer", "price": "80", "priceCurrency": "AUD", "description": "Per month, one-to-one lessons"}]},
+        {"@type": "Offer", "name": "Noorani Qaida, Quran reading with Tajweed, basic Islamic Studies", "price": "50", "priceCurrency": "AUD", "description": "Per month, 16 classes (four a week), 30-minute one-to-one lessons"},
+        {"@type": "Offer", "name": "Hifz (Quran memorisation)", "price": "60", "priceCurrency": "AUD", "description": "Per month, 16 classes (four a week), 30-minute one-to-one lessons"},
+        {"@type": "Offer", "name": "Tafseer", "price": "80", "priceCurrency": "AUD", "description": "Per month, 16 classes (four a week), one-to-one lessons"}]},
     faq_ld]}
 LD = '<script type="application/ld+json">\n' + json.dumps(ld, indent=2, ensure_ascii=False) + '\n</script>\n'
 
