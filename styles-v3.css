@@ -733,3 +733,8 @@ tbody tr:nth-child(even) { background: #F8FAFC; }
   .site-nav > a, .nav-drop-toggle { padding-left: 9px; padding-right: 9px; font-size: .95rem; }
   .header-actions .btn-small { padding: 8px 12px; white-space: nowrap; }
 }
+/* Mobile menu fix: the header is a stacking context (sticky, z-index 50), so the
+   drawer's own z-index 60 was trapped inside it and the page backdrop (z-index 55)
+   painted over the drawer, making the menu look faded and unclickable.
+   Lifting the header above the backdrop puts the drawer on top. */
+.site-header { z-index: 65; }
