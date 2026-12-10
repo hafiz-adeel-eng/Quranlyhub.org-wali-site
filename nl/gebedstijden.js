@@ -37,7 +37,8 @@
     return out;
   }
   var fmt = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/Amsterdam' });
-  var fmtDay = new Intl.DateTimeFormat('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Amsterdam' });
+  var MAB = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'], WD = ['zo','ma','di','wo','do','vr','za'];
+  var fmtDay = { format: function (d) { return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MAB[d.getUTCMonth()]; } };
   function hm(dt) { return fmt.format(dt); }
   function todayParts() {
     var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
@@ -65,7 +66,8 @@
         tool.querySelectorAll('.pt-cell').forEach(function (c) { c.classList.remove('is-next'); });
         if (next) {
           var mins = Math.round((t[next] - now) / 60000);
-          nEl.textContent = 'Volgende gebed: ' + NAMES[next] + ' om ' + hm(t[next]) + ' (over ' + Math.floor(mins / 60) + ' u ' + (mins % 60) + ' min)';
+          var h = Math.floor(mins / 60), mm = mins % 60;
+          nEl.textContent = 'Volgende gebed: ' + NAMES[next] + ' om ' + hm(t[next]) + ' (over ' + (h ? h + ' u ' : '') + mm + ' min)';
           var c = tool.querySelector('[data-k="' + next + '"]'); if (c) c.parentNode.classList.add('is-next');
         } else nEl.textContent = 'Alle gebeden van vandaag zijn voorbij. Morgen begint Fajr weer vroeg in de ochtend.';
       }
