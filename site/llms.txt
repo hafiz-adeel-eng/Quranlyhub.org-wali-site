@@ -1,0 +1,20 @@
+# QuranlyHub
+
+> QuranlyHub is an online Quran academy. Every lesson is live and one-to-one on Zoom with an Ijazah-certified teacher, for children (from age 4) and adults. The first 30-minute lesson is free. Most students are in Canada and Australia; students in other countries are welcome.
+
+## Key facts
+- Courses: Noorani Qaida, Quran reading with Tajweed, Hifz (memorisation), Tafseer, Quranic Arabic, Islamic Studies
+- Format: live, one-to-one, 30-minute lessons on Zoom; no group classes, no recorded videos
+- Languages: English, Arabic, Urdu support
+- Canada fees: CAD 42.72 a month (8 classes) or CAD 56.95 (16 classes); Tafseer CAD 100 (12 classes)
+- Australia fees: AUD 50 a month (Noorani Qaida, Tajweed, basic Islamic Studies), AUD 60 (Hifz), AUD 80 (Tafseer)
+- Second child: 10% off. Payment: bank transfer, monthly in advance. Female teachers available on request at no extra cost.
+
+## Pages
+- [Home](https://www.quranlyhub.org/): overview of courses, pricing, time zones
+- [Online Quran classes in Australia](https://www.quranlyhub.org/online-quran-classes-australia/): AUD pricing, Australian time zones against Pakistan time, school terms
+- [Online Quran classes in Canada](https://www.quranlyhub.org/online-quran-classes-canada/): provinces, cities, time zones
+- [Pricing](https://www.quranlyhub.org/pricing/)
+- [Our teachers](https://www.quranlyhub.org/our-teachers/)
+- [Child safeguarding](https://www.quranlyhub.org/child-safeguarding/)
+- [Free resources](https://www.quranlyhub.org/free-resources/): how to pray, how to make wudu, memorising the Quran at home
