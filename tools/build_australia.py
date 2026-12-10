@@ -13,9 +13,9 @@ URL = f'{BASE}/{SLUG}/'
 UPDATED = '10 December 2026'
 WA = 'https://wa.me/923439486140?text=Assalamu%20alaikum%2C%20I%20want%20to%20book%20a%20free%20Quran%20trial%20class%20in%20Australia.'
 
-TITLE = 'Online Quran Classes in Australia: One-to-One | QuranlyHub'
-DESC = ('Live one-to-one online Quran classes in Australia for kids and adults. Ijazah-certified teachers, your time zone, from AUD 50 a month. Free trial.')
-H1 = 'Online Quran Classes in Australia: Live One-to-One Lessons for Kids and Adults'
+TITLE = 'Online Quran Classes in Australia | Quran Lessons Online'
+DESC = ('Quran lessons online in Australia: live one-to-one classes for kids and adults, Ijazah-certified teachers, your time zone, AUD 50 a month. Free trial.')
+H1 = 'Online Quran Classes in Australia: Live One-to-One Quran Lessons for Kids and Adults'
 
 esc = lambda t: html.escape(t, quote=False)
 ARROW = re.search(r'<a class="btn btn-ghost" href="/#courses">\s*Explore Our Courses\s*(<svg.*?</svg>)', SHELL, re.S).group(1)
@@ -125,7 +125,7 @@ S.append(sec('      <h2 id="h-answer">Online Quran classes in Australia: the sho
         ['Female teacher', 'Available on request for girls and women, at no extra cost'],
     ], 'Online Quran classes in Australia at a glance'), False, 'h-answer'))
 
-S.append(sec('      <h2 id="h-why">Why Australian families are choosing online Quran lessons</h2>\n' + P(
+S.append(sec('      <h2 id="h-why">Quran classes near me in Australia: why families choose online Quran lessons</h2>\n' + P(
     f'Australia is a country of long distances and busy weeks. The 2021 Census counted <strong>813,392 Muslims, 3.2% of the population</strong>, and Islam is a larger religion than Hinduism (684,002 people, 2.7%) ({"<a href=" + chr(34) + ABS_REL + chr(34) + ">Australian Bureau of Statistics</a>"}). That is a large community, but it is spread over a continent. A family in outer Western Sydney may have a mosque and a weekend school ten minutes away. A family in Canberra, Hobart, Darwin, Cairns or a regional town in Victoria may have neither.',
     'Even where a weekend school exists, a class is usually one hour a week shared with other children, which leaves little time for each child to read aloud, and sport, homework and travel take the rest of the weekend. A 30-minute lesson at the kitchen table on a Tuesday afternoon, with a teacher who listens to your child alone, fits the week better and gets more reading done per minute.',
     'It also suits adults. Many adults, whatever their background, work long hours and never learned to read the Quran properly. Others are reverts who want to read it for themselves. An evening lesson at home, with no one watching except the teacher, removes the embarrassment that keeps many adults from starting.') + '\n' +
@@ -220,6 +220,9 @@ FAQ = [
     ('Do you teach in Urdu?', 'Lessons are taught in English, with Arabic for recitation and Urdu support where it helps a child or parent follow a rule. Tell us your preference when you book.'),
     ('Can I sit in on my child&rsquo;s lessons?', 'Yes. You can sit in on any lesson, and lessons can be recorded. Your teacher&rsquo;s contact is shared with your family.'),
     ('How do I pay from Australia?', 'Fees are paid in advance for the month, by bank transfer. We confirm the amount in Australian dollars before you pay and send the bank details on WhatsApp.'),
+    ('What is Noorani Qaida, and why does my child start with it?', 'Noorani Qaida is a beginner primer that teaches Arabic letters, their sounds, how they join and the short vowel marks. Children from age 4 and adult beginners start with it so they can read the Quran without help, before moving on to Tajweed or Hifz.'),
+    ('Can adults learn the Quran online in Australia from zero?', 'Yes. Adults and new Muslims start with Noorani Qaida, then move to Tajweed, Hifz or Tafseer. Lessons are one-to-one, in the evening or at the weekend, with no beginners&rsquo; class to feel embarrassed in.'),
+    ('Is QuranlyHub an online Quran academy for beginners?', 'Yes. QuranlyHub is an online Quran academy with live one-to-one lessons in Noorani Qaida, Tajweed, Hifz, Tafseer, Quranic Arabic and Islamic Studies, for beginners and advanced students, with Ijazah-certified teachers.'),
     ('Is there a free trial?', 'Yes. The first lesson is free, no card is needed, and you are under no obligation to continue.'),
 ]
 faq_html = ''
@@ -251,7 +254,7 @@ faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": URL + '#webpage', "url": URL, "name": TITLE, "description": DESC, "inLanguage": "en-AU",
      "dateModified": "2026-12-10", "isPartOf": {"@type": "WebSite", "name": "QuranlyHub", "url": BASE + '/'},
-     "breadcrumb": {"@id": URL + '#breadcrumb'}, "about": {"@id": URL + '#service'}},
+     "breadcrumb": {"@id": URL + '#breadcrumb'}, "about": [{"@id": URL + '#service'}, {"@type": "Thing", "name": "Quran", "sameAs": "https://en.wikipedia.org/wiki/Quran"}, {"@type": "Thing", "name": "Tajweed", "sameAs": "https://en.wikipedia.org/wiki/Tajwid"}, {"@type": "Thing", "name": "Tafsir", "sameAs": "https://en.wikipedia.org/wiki/Tafsir"}, {"@type": "Thing", "name": "Ijazah", "sameAs": "https://en.wikipedia.org/wiki/Ijazah"}]},
     {"@type": "BreadcrumbList", "@id": URL + '#breadcrumb', "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + '/'},
         {"@type": "ListItem", "position": 2, "name": "Online Quran Classes in Australia", "item": URL}]},

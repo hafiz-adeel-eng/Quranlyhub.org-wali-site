@@ -39,7 +39,7 @@ CITIES = {}
 # ======================================================================= SYDNEY
 CITIES['sydney'] = dict(
     name='Sydney', state='New South Wales',
-    title='Online Quran Classes in Sydney | QuranlyHub',
+    title='Online Quran Classes in Sydney | Quran Lessons Online',
     desc='Live one-to-one online Quran classes for Sydney kids and adults. Ijazah-certified teachers, AEST and AEDT times, AUD 50 a month for 16 classes. Free trial.',
     h1='Online Quran Classes in Sydney: One Teacher, One Student, on Sydney Time',
     lead='Sydney has the largest Muslim community in Australia, spread over one of the widest cities in the country. A drive to a weekend class can take a Saturday morning. Our teachers join your lesson on Zoom instead, in Sydney time, for 30 minutes that fit between school pickup and dinner. The first class is free.',
@@ -94,7 +94,7 @@ CITIES['sydney'] = dict(
 # ======================================================================= MELBOURNE
 CITIES['melbourne'] = dict(
     name='Melbourne', state='Victoria',
-    title='Online Quran Classes in Melbourne | QuranlyHub',
+    title='Online Quran Classes in Melbourne | Quran Lessons Online',
     desc='Live one-to-one online Quran classes for Melbourne kids and adults. Ijazah-certified teachers, Melbourne time, AUD 50 a month for 16 classes. Free trial.',
     h1='Online Quran Classes in Melbourne: Live Lessons for Cold Afternoons and Busy Weeks',
     lead='Melbourne&rsquo;s winter afternoons get dark early, its suburbs spread in every direction, and its Muslim community is one of the largest in the country. A lesson at home on Zoom means no wet drive after school and no waiting for a turn in a crowded class. Your child and a teacher, 30 minutes, in Melbourne time. The first class is free.',
@@ -147,7 +147,7 @@ CITIES['melbourne'] = dict(
 # ======================================================================= BRISBANE
 CITIES['brisbane'] = dict(
     name='Brisbane', state='Queensland',
-    title='Online Quran Classes in Brisbane | QuranlyHub',
+    title='Online Quran Classes in Brisbane | Quran Lessons Online',
     desc='Live one-to-one online Quran classes in Brisbane. Ijazah-certified teachers, Queensland time all year, AUD 50 a month for 16 classes. Free trial class.',
     h1='Online Quran Classes in Brisbane: A Teacher at Home When the Nearest Class Is Far Away',
     lead='Brisbane&rsquo;s Muslim community is smaller than Sydney&rsquo;s or Melbourne&rsquo;s and spread across a very large metropolitan area, so for many families the nearest Quran class is a long drive away. Our teachers come to you on Zoom, on Queensland time, for 30 minutes at a time that does not move when other states change their clocks. The first class is free.',
@@ -240,6 +240,10 @@ def build(slug, c):
     for hid, h2, tint, items in c['after_table']:
         inner = H2(hid, h2) + '\n'.join(i if i.lstrip().startswith(('<div', '<table', '<figure', '      <figure', '      <div')) else (f'      <p>{i}</p>' if not i.startswith('<') or i.startswith('<span') or i.startswith('<strong') or i.startswith('<a') else i) for i in items)
         S.append(sec(inner, tint, hid))
+    S.append(sec(H2('h-near', f'Quran classes near me in {name}: online Quran lessons at home') + P(
+        f'If you search for <strong>Quran classes near me</strong> in {name}, you will find mosque classes and weekend schools, which are worth keeping for community. An online Quran teacher adds something a group class cannot: a full 30 minutes on your own recitation, at a time you choose, without travel in {name}.',
+        'Beginners start with <a href="/courses/noorani-qaida/">Noorani Qaida</a>, which teaches the Arabic letters and short vowels. Next comes <a href="/courses/quran-reading-tajweed/">Tajweed</a>, the rules of correct recitation, then <a href="/courses/quran-memorization-hifz/">Hifz</a> (memorising the Quran) or <a href="/courses/quran-tafseer/">Tafseer</a> (meaning and explanation). Adults and ladies can learn with a <a href="/female-quran-teacher-canada/">female Quran teacher</a>; kids start from age 4 (<a href="/quran-classes-for-kids/">Quran classes for kids</a>, <a href="/quran-classes-for-adults-in-canada/">adults</a>).',
+        'Every teacher is Ijazah-certified, meaning they hold a chain of authorisation to teach the Quran back to the Prophet. See the <a href="/#terms">glossary of Quran learning terms</a> for Qaida, Tajweed, Hifz, Tafseer and Ijazah explained.'), True, 'h-near'))
     S.append(course_cards(HOME, heading=f'Courses you can take in {name}', sub=f'Six courses, one teacher at a time, taught live and one-to-one on Zoom. Fees are in Australian dollars.'))
     S.append(price_cards(intro_h2=f'How much do online Quran classes cost in {name}?', where=f'      <p>{c["price_note"]} See the <a href="/online-quran-classes-australia/#h-times">Australia page</a> for every Australian time zone.</p>\n'))
     fq = ''
