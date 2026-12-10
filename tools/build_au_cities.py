@@ -85,7 +85,7 @@ CITIES['sydney'] = dict(
         ('What happens to our lesson when daylight saving ends on 4 April 2027?', 'Nothing changes for you. Your lesson stays at the same time in Sydney. Only the teacher&rsquo;s clock in Pakistan moves by an hour, and we adjust it.'),
         ('Can my child keep going to weekend Islamic school as well?', 'Yes. Tell the teacher which page the weekend class has reached. The online lesson fills the gaps and prepares the next lesson.'),
         ('How do 16 classes a month work?', 'You get four 30-minute lessons a week. For example, Monday, Tuesday, Thursday and Saturday. You agree the days with your teacher at the trial and can change them with notice.'),
-        ('How much does it cost in Sydney?', 'AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies and Hifz are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). A second child gets 10% off and the first lesson is free.'),
+        ('How much does it cost in Sydney?', 'AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies, Hifz and Quranic Arabic are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). A second child gets 10% off and the first lesson is free.'),
     ],
     price_note='Sydney families pay in Australian dollars. We confirm the amount before you pay.',
     related=['melbourne', 'brisbane'],
@@ -137,7 +137,7 @@ CITIES['melbourne'] = dict(
         ('Is Melbourne time different from Sydney time?', 'No. Both are on AEDT in summer and AEST in winter, and both change on the same dates. A 5 pm lesson is 5 pm in either city. Brisbane does not change its clocks, so it is one hour behind Melbourne in summer.'),
         ('Can online lessons help if my child is in a school Hifz program?', 'Yes. Tell the teacher what the school covers and the online lesson can support revision, Tajweed and pronunciation. If your child is not in a program, you can start Hifz online.'),
         ('What is the best time for lessons in a Melbourne winter?', 'Right after school, between 4 and 5 pm, finishes before dark. Others choose a later slot after Maghrib. Your teacher will agree a time that suits the family.'),
-        ('How much does it cost in Melbourne?', 'AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies and Hifz are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). A second child gets 10% off and the trial is free.'),
+        ('How much does it cost in Melbourne?', 'AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies, Hifz and Quranic Arabic are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). A second child gets 10% off and the trial is free.'),
         ('Are the lessons really one-to-one?', 'Yes. One teacher and one student on Zoom, every lesson, with the same teacher each week. There are no group classes and no recorded videos.'),
     ],
     price_note='Melbourne families pay in Australian dollars. We confirm the amount before you pay.',
@@ -190,7 +190,7 @@ CITIES['brisbane'] = dict(
         ('Does Brisbane change its clocks?', 'No. Queensland stays on AEST all year, so the gap to Pakistan is always five hours. A 4:30 pm lesson in Brisbane is 11:30 am in Pakistan in every month.'),
         ('We have family in Sydney. Why is their time different in summer?', 'Sydney and Melbourne move to daylight saving time on the first Sunday in October and back on the first Sunday in April, so they are an hour ahead of Brisbane in summer. Brisbane stays the same.'),
         ('Is there a Quran class near me in Brisbane?', 'There are mosques and community classes in several parts of Brisbane, such as Holland Park, Kuraby and Algester. If none is convenient, or you want one-to-one time with a teacher, an online lesson on Zoom is an option.'),
-        ('How much does it cost in Brisbane?', 'AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies and Hifz are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). A second child gets 10% off and the first lesson is free.'),
+        ('How much does it cost in Brisbane?', 'AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies, Hifz and Quranic Arabic are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). A second child gets 10% off and the first lesson is free.'),
         ('Can my daughter learn with a female teacher?', 'Yes. Ask for a female teacher when you book and we match your daughter with a female Hafiza or Alima at no extra cost.'),
     ],
     price_note='Brisbane families pay in Australian dollars. We confirm the amount before you pay.',
@@ -230,7 +230,7 @@ def build(slug, c):
     </div>
   </section>''')
     S.append(sec('      <h2 id="h-answer">Online Quran classes in %s: the short answer</h2>\n' % name + P(
-        f'<strong>QuranlyHub teaches live one-to-one online Quran classes to children and adults in {name}, {c["state"]}, on Zoom. Most lessons are 30 minutes, four a week (16 a month), in {name} time. Fees are AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies and Hifz are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). The first lesson is free.</strong>',
+        f'<strong>QuranlyHub teaches live one-to-one online Quran classes to children and adults in {name}, {c["state"]}, on Zoom. Most lessons are 30 minutes, four a week (16 a month), in {name} time. Fees are AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies, Hifz and Quranic Arabic are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). The first lesson is free.</strong>',
         f'Read on for the local detail: the size of the {name} community, how {name} time lines up with Pakistan, what the school year means for a lesson plan, and an example weekly timetable.'), False, 'h-answer'))
     for hid, h2, tint, items in c['sections']:
         inner = H2(hid, h2) + '\n'.join(i if i.lstrip().startswith(('<div', '<table', '<figure', '      <figure', '      <div')) else (f'      <p>{i}</p>' if not i.startswith('<') or i.startswith('<span') or i.startswith('<strong') or i.startswith('<a') else i) for i in items)

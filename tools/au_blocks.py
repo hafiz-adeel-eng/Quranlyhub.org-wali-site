@@ -8,7 +8,7 @@ AUD_META = ['AUD 50 a month &middot; 16 classes, 4 a week &middot; 30-minute les
             'AUD 50 a month &middot; 16 classes, 4 a week &middot; 30-minute lessons',
             'AUD 60 a month &middot; 16 classes, 4 a week &middot; 30-minute lessons',
             'AUD 80 a month &middot; 12 classes, 3 a week &middot; lessons longer than 30 minutes',
-            'AUD 90 a month &middot; one-to-one on Zoom',
+            'AUD 90 a month &middot; 16 classes, 4 a week &middot; 30-minute lessons',
             'AUD 50 a month for basic Islamic Studies &middot; 16 classes, 4 a week']
 
 def course_cards(home_html, heading='Online Quran courses you can take in Australia', sub='Six courses, one teacher at a time. Every course is taught live, one-to-one, on Zoom, with fees in Australian dollars.'):

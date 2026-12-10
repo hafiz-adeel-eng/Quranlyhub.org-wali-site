@@ -112,7 +112,7 @@ S.append('''  <section class="hero hero--course">
   </section>''')
 
 S.append(sec('      <h2 id="h-answer">Online Quran classes in Australia: the short answer</h2>\n' + P(
-    '<strong>QuranlyHub offers live one-to-one online Quran classes in Australia, taught on Zoom by Ijazah-certified teachers. Most lessons last 30 minutes (Tafseer runs longer) and are booked in your own Australian time zone. Fees are AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies and Hifz are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). The first lesson is free.</strong>',
+    '<strong>QuranlyHub offers live one-to-one online Quran classes in Australia, taught on Zoom by Ijazah-certified teachers. Most lessons last 30 minutes (Tafseer runs longer) and are booked in your own Australian time zone. Fees are AUD 50 a month for Noorani Qaida, Tajweed and basic Islamic Studies, AUD 60 for Hifz, AUD 80 for Tafseer and AUD 90 for Quranic Arabic. Noorani Qaida, Tajweed, Islamic Studies, Hifz and Quranic Arabic are 16 classes a month (four a week), and Tafseer is 12 a month (three a week). The first lesson is free.</strong>',
     'The table below is the same answer in a form you can scan. Everything in it is explained further down the page, with the reasons behind it.') + '\n' +
     table(['Question', 'Answer'], [
         ['What is taught', 'Noorani Qaida, Quran reading with Tajweed, Hifz (memorisation), Tafseer and basic Islamic Studies'],
@@ -212,7 +212,7 @@ S.append(sec('      <h2 id="h-start">How to start in three steps</h2>\n' + '''  
       </div>''', False, 'h-start'))
 
 FAQ = [
-    ('How much do online Quran classes cost in Australia?', 'Noorani Qaida, Quran reading with Tajweed and basic Islamic Studies cost AUD 50 a month. Hifz costs AUD 60 a month, Tafseer costs AUD 80 a month and Quranic Arabic costs AUD 90 a month. Noorani Qaida, Tajweed, Islamic Studies and Hifz are 16 classes a month, four a week; Tafseer is 12 classes a month, three a week. Lessons are one-to-one on Zoom. A second child gets 10% off and the trial lesson is free.'),
+    ('How much do online Quran classes cost in Australia?', 'Noorani Qaida, Quran reading with Tajweed and basic Islamic Studies cost AUD 50 a month. Hifz costs AUD 60 a month, Tafseer costs AUD 80 a month and Quranic Arabic costs AUD 90 a month. Noorani Qaida, Tajweed, Islamic Studies, Hifz and Quranic Arabic are 16 classes a month, four a week; Tafseer is 12 classes a month, three a week. Lessons are one-to-one on Zoom. A second child gets 10% off and the trial lesson is free.'),
     ('Are the classes live and one-to-one?', 'Yes. Every lesson is live on Zoom with one teacher and one student. There are no group classes and no pre-recorded videos. You keep the same teacher each week.'),
     ('Do you work with Australian time zones?', 'Yes. Lessons are booked in Sydney, Melbourne, Brisbane, Adelaide, Darwin, Perth and Canberra time, and the slot stays fixed in your time when daylight saving starts or ends. A 4:30 pm lesson in Sydney is 10:30 am in Pakistan in summer and 11:30 am in winter.'),
     ('What age can my child start?', 'From age 4. Young children begin with Noorani Qaida in 30-minute lessons that stay short, patient and repetitive.'),
