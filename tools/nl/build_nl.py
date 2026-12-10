@@ -41,7 +41,8 @@ RAMADAN_CITIES = ['amsterdam', 'rotterdam', 'den-haag', 'utrecht', 'breda', 'ame
 MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december']
 DAYS = ['ma','di','wo','do','vr','za','zo']
 def nl_date(d, wd=False): return (['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'][d.weekday()] + ' ' if wd else '') + f'{d.day} {MONTHS[d.month-1]} {d.year}'
-def short(d): return f'{DAYS[d.weekday()]} {d.day} {MONTHS[d.month-1][:3]}'
+MABBR = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec']
+def short(d): return f'{DAYS[d.weekday()]} {d.day} {MABBR[d.month-1]}'
 def dur(a, b):
     m = round((b - a).total_seconds() / 60); return f'{m//60} uur en {m%60} minuten', m
 def esc(s): return html.escape(s, quote=True)
@@ -63,7 +64,9 @@ HEADER = src[src.find('<a class="skip-link"'):_he]
 HEADER = HEADER.replace('free%20Quran%20trial%20class%20in%20Canada', 'free%20Quran%20trial%20class%20in%20the%20Netherlands').replace('Skip to content', 'Naar inhoud')
 FOOTER = src[src.find('<footer'):src.find('</footer>') + 9]
 TAIL = src[src.find('</footer>') + 9:src.find('</body>')]
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/styles-v3.css?v=49">\n<link rel="stylesheet" href="/nl/gebedstijden.css?v=1">'
+TAIL = TAIL.replace('free%20Quran%20trial%20class%20in%20Canada', 'free%20Quran%20trial%20class%20in%20the%20Netherlands')
+TAIL = TAIL.replace('aria-label="Book a free trial"', 'aria-label="Gratis proefles boeken"').replace('Book Free Trial Class', 'Gratis proefles').replace('href="/#courses">Our Courses</a>', 'href="/nl/gebedstijden/">Gebedstijden</a>').replace('Contact us ↓', 'Vragen? App ons')
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/styles-v3.css?v=49">\n<link rel="stylesheet" href="/nl/gebedstijden.css?v=2">'
 ICON = src[src.find('<link rel="icon"'):src.find('>', src.find('<link rel="icon"')) + 1]
 CHEV = '<svg class="icon faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
 
@@ -123,7 +126,7 @@ def page(path, title, desc, h1_block, body, crumbs, faqs, extra_schema=None):
 </div></div></section>
 </main>
 {FOOTER}
-<script src="/nl/gebedstijden.js?v=1" defer></script>
+<script src="/nl/gebedstijden.js?v=2" defer></script>
 {TAIL}
 </body>
 </html>
@@ -153,11 +156,11 @@ def city_facts(slug):
     jun = P.times(dt.date(2027, 6, 21), lat, lon); jun12 = P.times(dt.date(2027, 6, 21), lat, lon, 'uoif'); dec = P.times(dt.date(2026, 12, 21), lat, lon)
     near = sorted((hav((lat, lon), (c[1], c[2])), s) for s, c in CITIES.items() if s != slug)[:3]
     return dict(name=n, lat=lat, lon=lon, vol=vol, prov=prov, no_isha=no_isha, no_fajr=no_fajr, earliest=earliest, latest_isha=latest_isha,
-                r1=r1, rl=rl, jun=jun, jun12=jun12, dec=dec, near=near, qibla=round(bearing((lat, lon), KAABA)), mecca=round(hav((lat, lon), KAABA)))
+                r1=r1, rl=rl, jun=jun, jun12=jun12, dec=dec, near=near, qibla=round(bearing((lat, lon), KAABA)), mecca=round(hav((lat, lon), KAABA)), mecca_nl=f'{round(hav((lat, lon), KAABA)):,}'.replace(',', '.'))
 
 def today_card(lat, lon, note_date=True):
     t = P.times(BUILD, lat, lon)
-    cells = ''.join(f'<div class="pt-cell"><span>{LABEL[k]}</span><b data-k="{k}">{P.hm(t[k])}</b></div>' for k in KEYS)
+    cells = ''.join(f'<div class="pt-cell pt-c-{k}"><span>{LABEL[k]}</span><b data-k="{k}">{P.hm(t[k])}</b></div>' for k in KEYS)
     return t, f'<div class="pt-today">{cells}</div>'
 
 def month_table(lat, lon, y, m):
@@ -166,7 +169,7 @@ def month_table(lat, lon, y, m):
         t = P.times(d, lat, lon)
         rows += f'<tr{" class=\"is-today\"" if d == BUILD else ""}><th scope="row">{short(d)}</th>' + ''.join(f'<td>{P.hm(t[k])}</td>' for k in KEYS) + '</tr>'
         d += dt.timedelta(days=1)
-    head = '<tr><th scope="col">Datum</th>' + ''.join(f'<th scope="col">{LABEL[k]}</th>' for k in KEYS) + '</tr>'
+    head = '<tr><th scope="col">Datum</th>' + ''.join(f'<th scope="col" class="pt-h-{k}">{LABEL[k]}</th>' for k in KEYS) + '</tr>'
     return f'<div class="pt-table-wrap"><table class="pt-table"><caption class="pt-month-cap">{MONTHS[m-1]} {y}</caption><thead>{head}</thead><tbody class="pt-month-body">{rows}</tbody></table></div>'
 
 def range_txt(ds):
@@ -193,7 +196,7 @@ for slug in CITIES:
 {card}
 <p class="pt-next" aria-live="polite"></p>
 <h2 id="h-maand">Gebedstijden {n} deze maand</h2>
-<label class="pt-noprint" style="display:inline-flex;gap:8px;align-items:center;margin:0 0 10px">Kies een maand <input type="month" class="pt-month" value="{BUILD.year}-{BUILD.month:02d}" min="2026-01" max="2028-12"></label>
+<label class="pt-month-pick pt-noprint">Kies een maand <input type="month" class="pt-month" value="{BUILD.year}-{BUILD.month:02d}" min="2026-01" max="2028-12"></label>
 {month_table(lat, lon, BUILD.year, BUILD.month)}
 </div>'''
     summer = (f'In {n} zakt de zon {noisha} 2027 nooit 17° onder de horizon. Isha volgens de strikte hoek bestaat dan niet; deze pagina gebruikt daarom de hoek-gebaseerde regel, die Isha op een vast deel van de nacht na zonsondergang zet. ' if noisha else '') + \
@@ -206,17 +209,18 @@ for slug in CITIES:
 </div></section>
 <section class="section" aria-labelledby="h-vasten"><div class="container narrow">
 <h2 id="h-vasten">Hoe lang vast je in {n}?</h2>
-<table class="pt-table"><thead><tr><th scope="col">Dag</th><th scope="col">Fajr (einde sahur)</th><th scope="col">Maghrib (iftar)</th><th scope="col">Vastenduur</th></tr></thead><tbody>
+<div class="pt-table-wrap"><table class="pt-table pt-info"><thead><tr><th scope="col">Dag</th><th scope="col">Fajr (einde sahur)</th><th scope="col">Maghrib (iftar)</th><th scope="col">Vastenduur</th></tr></thead><tbody>
 <tr><th scope="row">1e Ramadan, {short(RAM_START)} 2027</th><td>{P.hm(f["r1"]["fajr"])}</td><td>{P.hm(f["r1"]["maghrib"])}</td><td>{r1len}</td></tr>
 <tr><th scope="row">Laatste vastendag, {short(RAM_START + dt.timedelta(days=RAM_DAYS-1))} 2027</th><td>{P.hm(f["rl"]["fajr"])}</td><td>{P.hm(f["rl"]["maghrib"])}</td><td>{rllen}</td></tr>
 <tr><th scope="row">Kortste dag, 21 dec 2026</th><td>{P.hm(f["dec"]["fajr"])}</td><td>{P.hm(f["dec"]["maghrib"])}</td><td>{declen}</td></tr>
 <tr><th scope="row">Langste dag, 21 jun 2027</th><td>{P.hm(f["jun"]["fajr"])}</td><td>{P.hm(f["jun"]["maghrib"])}</td><td>{junlen}</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p class="table-note">Ramadan 2027 begint naar verwachting op maandag 8 februari 2027 (Diyanet-kalender). Moskeeën die de maan zelf willen zien, beginnen soms een dag later. {ram_link}.</p>
 </div></section>
 <section class="section section-tint" aria-labelledby="h-qibla"><div class="container narrow">
 <h2 id="h-qibla">Qibla-richting in {n}</h2>
-<p>De Qibla ligt vanuit {n} op <strong>{f["qibla"]}° vanaf het noorden</strong>, met de klok mee: ongeveer zuidoost. De Kaaba in Mekka ligt hemelsbreed {f["mecca"]:,} km verderop. Leg je telefoon plat met het kompas aan en draai tot de pijl op {f["qibla"]}° staat.</p>
+<div class="pt-qibla"><svg viewBox="0 0 120 120" class="pt-compass" role="img" aria-label="Kompas: Qibla op {f["qibla"]}° vanaf het noorden"><circle cx="60" cy="60" r="54" fill="#fff" stroke="#CCFBF1" stroke-width="6"/><text x="60" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#134E4A">N</text><text x="104" y="64" text-anchor="middle" font-size="11" fill="#64748B">O</text><text x="60" y="110" text-anchor="middle" font-size="11" fill="#64748B">Z</text><text x="16" y="64" text-anchor="middle" font-size="11" fill="#64748B">W</text><g transform="rotate({f["qibla"]} 60 60)"><path d="M60 22 L67 60 L60 54 L53 60 Z" fill="#F4B900"/><path d="M60 98 L67 60 L60 66 L53 60 Z" fill="#CBD5E1"/></g><circle cx="60" cy="60" r="5" fill="#134E4A"/></svg><div class="pt-qibla-num"><b>{f["qibla"]}°</b><span>vanaf het noorden</span></div></div>
+<p>De Qibla ligt vanuit {n} op <strong>{f["qibla"]}° vanaf het noorden</strong>, met de klok mee: ongeveer zuidoost. De Kaaba in Mekka ligt hemelsbreed {f["mecca_nl"]} km verderop. Leg je telefoon plat met het kompas aan en draai tot de pijl op {f["qibla"]}° staat.</p>
 </div></section>
 <section class="section" aria-labelledby="h-methode"><div class="container narrow">
 <h2 id="h-methode">Welke rekenmethode volgt jouw moskee in {n}?</h2>
@@ -237,7 +241,7 @@ for slug in CITIES:
         (f'Waarom verschillen deze gebedstijden van mijn moskee in {n}?', f'Moskeeën gebruiken verschillende hoeken voor Fajr en Isha (18°, 15° of 12°) en soms vaste marges. Kies op deze pagina de methode van je moskee. Voor het gezamenlijk gebed volg je altijd het rooster van je eigen moskee.'),
         (f'Hoe laat is Isha in {n} in de zomer?', f'Rond eind juni valt Isha in {n} rond {P.hm(f["jun"]["isha"])} met 17°, en rond {P.hm(f["jun12"]["isha"])} met 12°. ' + (f'Omdat de zon {noisha} niet 17° zakt, gebruikt deze pagina dan de hoek-gebaseerde regel.' if noisha else '')),
         (f'Wanneer begint de Ramadan 2027 in {n}?', f'Volgens de Diyanet-kalender is de eerste vastendag maandag 8 februari 2027. In {n} eindigt de sahur die dag om {P.hm(f["r1"]["fajr"])} en is de iftar om {P.hm(f["r1"]["maghrib"])}. Moskeeën die de maan zelf willen zien, kunnen een dag later beginnen.'),
-        (f'Wat is de Qibla-richting in {n}?', f'De Qibla ligt vanuit {n} op {f["qibla"]}° vanaf het noorden (zuidoost). De afstand tot de Kaaba in Mekka is ongeveer {f["mecca"]:,} km.'),
+        (f'Wat is de Qibla-richting in {n}?', f'De Qibla ligt vanuit {n} op {f["qibla"]}° vanaf het noorden (zuidoost). De afstand tot de Kaaba in Mekka is ongeveer {f["mecca_nl"]} km.'),
     ]
     crumbs = [('Home', '/'), ('Gebedstijden Nederland', '/nl/gebedstijden/'), (f'Gebedstijden {n}', f'/nl/gebedstijden/{slug}/')]
     built.append(page(f'/nl/gebedstijden/{slug}/', title, desc, h1, body, crumbs, faqs))
@@ -253,17 +257,17 @@ h1 = f'''<h1>Gebedstijden Nederland vandaag</h1>
 <div class="pt-card pt-hub">
 <div class="pt-controls">{method_select()}</div>
 <p><strong>Vandaag, <span class="pt-date">{nl_date(BUILD, True)}</span></strong></p>
-<div class="pt-table-wrap"><table class="pt-table"><thead><tr><th scope="col">Stad</th>{''.join(f'<th scope="col">{LABEL[k]}</th>' for k in KEYS)}</tr></thead><tbody>{rows}</tbody></table></div>
+<div class="pt-table-wrap"><table class="pt-table"><thead><tr><th scope="col">Stad</th>{''.join(f'<th scope="col" class="pt-h-{k}">{LABEL[k]}</th>' for k in KEYS)}</tr></thead><tbody>{rows}</tbody></table></div>
 </div>'''
 body = f'''
 <section class="section section-tint" aria-labelledby="h-methodes"><div class="container narrow">
 <h2 id="h-methodes">Rekenmethodes voor gebedstijden in Nederland</h2>
 <p>Dhuhr, Asr en Maghrib liggen vast door de stand van de zon. Fajr en Isha hangen af van de hoek die je kiest, en in Nederland is dat verschil groot omdat het hier in de zomer nooit helemaal donker wordt.</p>
-<table class="pt-table"><thead><tr><th scope="col">Methode</th><th scope="col">Fajr</th><th scope="col">Isha</th><th scope="col">Wie gebruikt het</th></tr></thead><tbody>
+<div class="pt-table-wrap"><table class="pt-table pt-info"><thead><tr><th scope="col">Methode</th><th scope="col">Fajr</th><th scope="col">Isha</th><th scope="col">Wie gebruikt het</th></tr></thead><tbody>
 <tr><th scope="row">18° / 17°</th><td>18°</td><td>17°</td><td>Muslim World League; dezelfde hoeken als Diyanet (Turkse moskeeën)</td></tr>
 <tr><th scope="row">15° / 15°</th><td>15°</td><td>15°</td><td>ISNA (Noord-Amerika), soms gebruikt in Europa</td></tr>
 <tr><th scope="row">12° / 12°</th><td>12°</td><td>12°</td><td>UOIF (Frankrijk); veel Europese moskeeën in de zomer</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Als de zon in de zomer niet diep genoeg zakt, gebruikt deze site de hoek-gebaseerde regel: Fajr en Isha liggen dan op een vast deel van de nacht. In Amsterdam bestaat Isha op 17° in 2027 {range_txt(ams["no_isha"])} niet.</p>
 </div></section>
 <section class="section" aria-labelledby="h-steden"><div class="container narrow">
@@ -294,11 +298,11 @@ h1 = f'''<h1>Ramadan 2027 in Nederland: begin, einde en vastentijden</h1>
 body = f'''
 <section class="section section-tint" aria-labelledby="h-data"><div class="container narrow">
 <h2 id="h-data">Belangrijke data Ramadan 2027</h2>
-<table class="pt-table"><tbody>
+<div class="pt-table-wrap"><table class="pt-table pt-info pt-keyval"><tbody>
 <tr><th scope="row">Eerste vastendag</th><td>maandag 8 februari 2027 (verwacht)</td></tr>
 <tr><th scope="row">Laatste vastendag</th><td>maandag 8 maart 2027 (29 dagen)</td></tr>
 <tr><th scope="row">Suikerfeest (Eid al-Fitr)</th><td>dinsdag 9 maart 2027</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Deze data volgen de kalender van Diyanet, die veel Turkse moskeeën in Nederland gebruiken. Moskeeën die wachten op het zien van de maan, kunnen een dag later beginnen of eindigen. Kijk voor de definitieve datum bij je eigen moskee.</p>
 </div></section>
 <section class="section" aria-labelledby="h-steden"><div class="container narrow">
