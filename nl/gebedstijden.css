@@ -9,7 +9,7 @@
 .pt-cell b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
 .pt-cell.is-next{background:#0F766E;color:#fff;border-color:#0F766E}.pt-cell.is-next span{color:#e6fffa}
 .pt-next{font-weight:600;margin:14px 0 0}
-.pt-date{text-transform:capitalize}
+.pt-tool h2{margin-top:28px}
 .pt-table-wrap{overflow-x:auto}
 .pt-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
 .pt-table th,.pt-table td{padding:8px 10px;border-bottom:1px solid var(--line,#e5e7eb);text-align:left;white-space:nowrap}
