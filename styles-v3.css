@@ -747,3 +747,14 @@ tbody tr:nth-child(even) { background: #F8FAFC; }
   .nav-item:hover .chev { transform: none; }
   .nav-item.open .chev { transform: rotate(180deg); }
 }
+
+/* Header fit with the Prayer Times menu (ADEEL 2026-12-10): wider header, tighter items on desktop */
+@media (min-width: 1025px) {
+  .site-header .container { max-width: 1320px; }
+  .header-inner { gap: 14px; }
+  .site-nav { gap: 0; }
+  .site-nav > a, .nav-drop-toggle { padding: 8px 9px; font-size: .94rem; }
+  .header-actions .btn-small { white-space: nowrap; }
+}
+@media (min-width: 1025px) and (max-width: 1400px) { .brand-tag { display: none; } }
+@media (min-width: 1025px) and (max-width: 1180px) { .site-nav > a, .nav-drop-toggle { padding: 8px 6px; font-size: .88rem; } }
