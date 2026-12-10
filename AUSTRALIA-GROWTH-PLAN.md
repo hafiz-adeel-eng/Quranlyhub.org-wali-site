@@ -58,3 +58,11 @@ AI prompts to track: "online Quran classes Australia", "Quran teacher for kids S
 ## 6. Verified and not verified
 Verified from sources: 813,392 Muslims (3.2%), 684,002 Hindus (2.7%) (ABS release); 89,633 Pakistan-born, 92.2% Islam (ABS QuickStats); Urdu speakers more than 111,000, up more than 60% (SBS, second-hand); all clock offsets computed from UTC; page passes the checker (45 of 45), renders without script errors at desktop and 390 px width.
 Not verified: Ramadan 2027 timing (I wrote only "Term 1"); school-term start and end dates beyond "late January or early February to mid-December"; competitors' current prices; your AUD plan details (item 1); the statement that WWCC is state-issued (general knowledge, check a state page before relying on it).
+
+## 7. Re-verification pass (10 Dec 2026)
+Tool: `tools/audit_site.py site` (titles, descriptions, H1, canonical, JSON-LD, every internal link and anchor, images, duplicate titles and descriptions, FAQ schema against visible FAQ, sitemap against disk). Result: 45 of 45 pages clean after fixes.
+Fixed:
+- Six pages (about, contact, free trial, pricing, safeguarding, our teachers) had a menu link to `#pricing` with no such anchor; it now goes to `/pricing/`.
+- Removed statements on the Australia and home pages that I could not support: a quoted "many parents tell us" remark, "most of our students in Australia are 4 to 14", "most families book 4 to 7:30 pm", "most of our families are in Canada and Australia", and generalisations about migrants and competitors. The "largest non-Christian religion" claim is now "larger than Hinduism (684,002, 2.7%)", which the ABS release states.
+- Pricing page and the six course pages now carry the AUD fees; they stay Canada-targeted on purpose, because they hold the Canada rankings and the Hifz impressions.
+Checked against sources: Canada 1,775,715 Muslims, 4.9% (Statistics Canada). Not checked against Statistics Canada: city counts such as Toronto 626,010 and Montreal 365,675 (found only in a secondary source); mosque names and founding years on city pages; competitor prices quoted on the home page (Ihsan, Jamia Fatima Tu Zahra, Noor Ul Quran, OQTutor); the 10% second-child discount and refund rules (taken from your existing pages).

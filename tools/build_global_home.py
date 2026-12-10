@@ -33,7 +33,7 @@ rep('QuranlyHub teaches online Quran classes in Canada, live and one-to-one, for
 # ---- intro (global) + country chooser
 rep('<h2 id="h-intro">Why Canadian Muslim Families Search for Quran Classes Near Me</h2>',
     '<h2 id="h-intro">Why Muslim Families Search for Quran Classes Near Me</h2>')
-rep('<p>Canada counted 1,775,715 Muslims', '<p>QuranlyHub is an online Quran academy. Every lesson is live and one-to-one on Zoom, so where you live does not decide who teaches you. Most of our families are in Canada and Australia, and students from other countries are welcome too.</p>\n      <p>In Canada, the 2021 Census counted 1,775,715 Muslims')
+rep('<p>Canada counted 1,775,715 Muslims', '<p>QuranlyHub is an online Quran academy. Every lesson is live and one-to-one on Zoom, so where you live does not decide who teaches you. We teach families in Canada and Australia, and students from other countries are welcome too.</p>\n      <p>In Canada, the 2021 Census counted 1,775,715 Muslims')
 rep('Add Mississauga, Brampton and Scarborough, and you have most of the country&rsquo;s Muslim families within one metropolitan area.</p>',
     'Add Mississauga, Brampton and Scarborough, and you have most of the country&rsquo;s Muslim families within one metropolitan area.</p>\n      <p>In Australia, the 2021 Census counted 813,392 Muslims, 3.2% of the population (<a href="https://www.abs.gov.au/media-centre/media-releases/2021-census-shows-changes-australias-religious-diversity">Australian Bureau of Statistics</a>), across a continent where the nearest mosque or weekend school can be a long drive away.</p>')
 rep('No drive through snow.', 'No long drive, in snow or in summer heat.')
@@ -71,7 +71,7 @@ rep('  <!-- Courses -->\n', CHOOSER + '  <!-- Courses -->\n')
 rep('Online Quran Courses in Canada – Noorani Qaida, Tajweed, Hifz, Tafseer and More', 'Online Quran Courses – Noorani Qaida, Tajweed, Hifz, Tafseer and More')
 rep('Who Learns Quran with Us in Canada – Kids, Adults, Sisters and New Muslims', 'Who Learns Quran with Us – Kids, Adults, Sisters and New Muslims')
 rep('Most of our Canadian students are between 4 and 14. They come after school, usually between 5 and 7:30 pm in their own time zone, or on Saturday and Sunday mornings.',
-    'Most of our students are between 4 and 14. They come after school, usually between 4 and 7:30 pm in their own time zone, or on weekends.', 2)
+    'Children can start from age 4. Many come after school in their own time zone, or on weekends.', 2)
 rep('Why Canadian Families Choose QuranlyHub', 'Why Families Choose QuranlyHub')
 rep('Affordable Canadian prices', 'Clear prices in your currency')
 rep('From CAD 42.72 a month for 8 classes, with a 10% discount for a second child. No joining fee, no hidden charges.',
