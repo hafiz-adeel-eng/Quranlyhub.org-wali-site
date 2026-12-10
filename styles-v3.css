@@ -738,3 +738,12 @@ tbody tr:nth-child(even) { background: #F8FAFC; }
    painted over the drawer, making the menu look faded and unclickable.
    Lifting the header above the backdrop puts the drawer on top. */
 .site-header { z-index: 65; }
+/* Mobile drawer: sub-menus open and close only by tapping the toggle. The desktop
+   hover/focus-within rules kept the list open after a second tap (the button stays
+   focused, and touch "hover" sticks), so they are switched off here. */
+@media (max-width: 860px) {
+  .nav-item:hover .nav-drop, .nav-item:focus-within .nav-drop { display: none; }
+  .nav-item.open .nav-drop { display: block; }
+  .nav-item:hover .chev { transform: none; }
+  .nav-item.open .chev { transform: rotate(180deg); }
+}
