@@ -56,7 +56,10 @@ def bearing(a, b):
 
 # ---- shared chrome from an existing page ----
 src = open(os.path.join(SITE, 'online-quran-classes-toronto', 'index.html'), encoding='utf-8').read()
-HEADER = src[src.find('<a class="skip-link"'):src.find('</header>') + 9]
+_he = src.find('</header>') + 9
+_bd = src.find('<div class="nav-backdrop"', _he)
+if _bd != -1 and _bd - _he < 200: _he = src.find('</div>', _bd) + 6
+HEADER = src[src.find('<a class="skip-link"'):_he]
 HEADER = HEADER.replace('free%20Quran%20trial%20class%20in%20Canada', 'free%20Quran%20trial%20class%20in%20the%20Netherlands').replace('Skip to content', 'Naar inhoud')
 FOOTER = src[src.find('<footer'):src.find('</footer>') + 9]
 TAIL = src[src.find('</footer>') + 9:src.find('</body>')]
