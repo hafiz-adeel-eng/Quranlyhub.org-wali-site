@@ -7,8 +7,8 @@ TICK = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 AUD_META = ['AUD 50 a month &middot; 16 classes, 4 a week &middot; 30-minute lessons',
             'AUD 50 a month &middot; 16 classes, 4 a week &middot; 30-minute lessons',
             'AUD 60 a month &middot; 16 classes, 4 a week &middot; 30-minute lessons',
-            'AUD 80 a month &middot; 16 classes, 4 a week &middot; 30-minute lessons',
-            'Australian price on request &middot; 30-minute lessons',
+            'AUD 80 a month &middot; 12 classes, 3 a week &middot; lessons longer than 30 minutes',
+            'AUD 90 a month &middot; one-to-one on Zoom',
             'AUD 50 a month for basic Islamic Studies &middot; 16 classes, 4 a week']
 
 def course_cards(home_html, heading='Online Quran courses you can take in Australia', sub='Six courses, one teacher at a time. Every course is taught live, one-to-one, on Zoom, with fees in Australian dollars.'):
@@ -28,7 +28,7 @@ def price_cards(intro_h2='How much do online Quran classes cost in Australia?', 
     cards = [
         ('Foundations', None, 'AUD 50', ['Noorani Qaida', 'Quran reading with Tajweed', 'Basic Islamic Studies', '16 classes a month, 4 a week', 'About AUD 3.13 a class', '30-minute lessons on Zoom'], ''),
         ('Hifz', 'Most requested', 'AUD 60', ['Memorisation with sabaq, sabqi and manzil', 'Kids and adults, at a pace that fits school or work', '16 classes a month, 4 a week', 'About AUD 3.75 a class', '30-minute lessons on Zoom'], ' price-featured'),
-        ('Tafseer', None, 'AUD 80', ['Meaning, context and lessons of each passage', 'For students who can already read the Quran', '16 classes a month, 4 a week', 'About AUD 5 a class'], ''),
+        ('Tafseer', None, 'AUD 80', ['Meaning, context and lessons of each passage', 'For students who can already read the Quran', '12 classes a month, 3 a week', 'About AUD 6.67 a class', 'Lessons run longer than 30 minutes'], ''),
     ]
     h = ''
     for name, badge, amt, feats, cls in cards:
@@ -39,5 +39,5 @@ def price_cards(intro_h2='How much do online Quran classes cost in Australia?', 
             f'      <h2 id="h-price" style="text-align:center">{intro_h2}</h2>\n'
             '      <p style="text-align:center;max-width:46rem;margin:0 auto 1.5rem">The price on this page is the price you pay. There is no joining fee, no hidden charge, and no charge for the trial class.</p>\n'
             '      <div class="price-grid">\n' + h + '      </div>\n    </div>\n'
-            '    <div class="container narrow">\n      <p>A second child in the same family gets 10% off. Fees are paid in advance, for the month ahead, by bank transfer; we send the details on WhatsApp once you decide to continue, and we confirm the exact amount in Australian dollars before you pay. You can cancel at any time. If your teacher misses a lesson, you get a makeup class. If your child misses a lesson, there is no makeup class. There is no refund if a student leaves on their own, but if a teacher cannot continue for a personal reason, we refund the rest of that month&rsquo;s fee. Quranic Arabic is also taught; ask us for the Australian price when you book. The full terms are on the <a href="/pricing/">pricing page</a>.</p>\n'
+            '    <div class="container narrow">\n      <p>A second child in the same family gets 10% off. Fees are paid in advance, for the month ahead, by bank transfer; we send the details on WhatsApp once you decide to continue, and we confirm the exact amount in Australian dollars before you pay. You can cancel at any time. If your teacher misses a lesson, you get a makeup class. If your child misses a lesson, there is no makeup class. There is no refund if a student leaves on their own, but if a teacher cannot continue for a personal reason, we refund the rest of that month&rsquo;s fee. Quranic Arabic costs AUD 90 a month in Australia. The full terms are on the <a href="/pricing/">pricing page</a>.</p>\n'
             + where + '    </div>\n  </section>')

@@ -26,7 +26,7 @@ COMPARE = '''  <!-- Which course -->
           <tr><th scope="row"><a href="/courses/islamic-studies/">Islamic Studies</a></th><td>None</td><td>Salah, Wudu, daily duas, Seerah, Fiqh and Akhlaq</td><td>CAD 42.72 &middot; AUD 50</td></tr>
         </tbody>
       </table></div>
-      <p class="table-note">Canadian fees are for 8 or 16 classes a month (Tafseer 12). Australian fees are for 16 classes a month, four a week. Each lesson is 30 minutes, live and one-to-one. Full terms on the <a href="/pricing/">pricing page</a>.</p>
+      <p class="table-note">Canadian fees are for 8 or 16 classes a month (Tafseer 12). Australian fees: Qaida, Tajweed, Islamic Studies and Hifz are 16 classes a month, four a week; Tafseer is 12 a month, three a week. Each lesson is 30 minutes, live and one-to-one. Full terms on the <a href="/pricing/">pricing page</a>.</p>
     </div>
   </section>
 
