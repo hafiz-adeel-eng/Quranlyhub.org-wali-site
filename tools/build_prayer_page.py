@@ -168,6 +168,14 @@ ld = {"@context": "https://schema.org", "@graph": [
 def dec(h): return hm(h)
 dst_note = (f"In New York on 21 December Maghrib is at {dec(NY_D['maghrib'])}. On 21 June, with clocks one hour ahead, it is at {dec(NY_J['maghrib'])}.")
 
+CITY_PAGES = [('houston', 'Houston'), ('chicago', 'Chicago'), ('philadelphia', 'Philadelphia'), ('new-york', 'New York City'), ('los-angeles', 'Los Angeles'), ('dallas', 'Dallas')]
+CITY_PAGES = [(a, b) for a, b in CITY_PAGES if os.path.exists(os.path.join(SITE, 'prayer-times', 'usa', a, 'index.html'))]
+city_section = ''
+if CITY_PAGES:
+    city_section = ('<section class="section" aria-labelledby="h-cities"><div class="container narrow"><h2 id="h-cities">Prayer times by city</h2>'
+                    '<p>Each of these pages has its own timetable for the month, the Qibla direction and local notes for Ramadan 2027. Every other US city in the list is available in the calculator above.</p>'
+                    '<ul class="pt-citylinks">' + ''.join(f'<li><a href="/prayer-times/usa/{a}/">{esc(b)}</a></li>' for a, b in CITY_PAGES) + '</ul></div></section>')
+
 BODY = f'''
 <main id="main" class="pt-page">
   <section class="pt-hero" aria-labelledby="pt-h1">
@@ -248,6 +256,7 @@ BODY = f'''
     </div>
   </section>
 
+  {city_section}
   <section class="section" aria-labelledby="h-what">
     <div class="container narrow">
       <h2 id="h-what">What are the times for Islamic prayers?</h2>
@@ -347,7 +356,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:image" content="https://www.quranlyhub.org/images/hero-com-v2.webp">
 <meta name="theme-color" content="#0F1B3D">
 {head_fonts}
-<link rel="stylesheet" href="/prayer-times/assets/prayer-tool.css?v=1">
+<link rel="stylesheet" href="/prayer-times/assets/prayer-tool.css?v=2">
 <script type="application/ld+json">
 {json.dumps(ld, indent=2, ensure_ascii=False)}
 </script>

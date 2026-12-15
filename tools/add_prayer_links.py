@@ -52,6 +52,10 @@ f = f'{SITE}/sitemap.xml'; s = open(f, encoding='utf8').read()
 for loc, pr in (('https://www.quranlyhub.org/prayer-times/', '0.8'), ('https://www.quranlyhub.org/prayer-times/usa/', '0.9')):
     if loc not in s:
         s = s.replace('</urlset>', f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>2026-12-15</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n</urlset>')
+for cs in sorted(glob.glob(f'{SITE}/prayer-times/usa/*/index.html')):
+    loc = 'https://www.quranlyhub.org/prayer-times/usa/' + cs.split('/prayer-times/usa/')[1].split('/')[0] + '/'
+    if loc not in s:
+        s = s.replace('</urlset>', f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>2026-12-15</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>')
 for loc in ('https://www.quranlyhub.org/free-resources/', 'https://www.quranlyhub.org/free-resources/how-to-pray-salah/'):
     s = re.sub(r'(<loc>' + re.escape(loc) + r'</loc>\s*<lastmod>)[^<]*', r'\g<1>2026-12-15', s)
 open(f, 'w', encoding='utf8').write(s); print('sitemap urls:', s.count('<loc>'))
