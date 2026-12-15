@@ -22,7 +22,13 @@ for f in glob.glob(f'{SITE}/**/*.html', recursive=True):
     s = open(f, encoding='utf8').read()
     if HEAD_OLD in s and '<a href="/prayer-times/usa/">United States</a>' not in s:
         open(f, 'w', encoding='utf8').write(s.replace(HEAD_OLD, HEAD_NEW, 1)); h += 1
-print('header dropdowns updated:', h)
+UKL = '          <a href="/prayer-times/usa/">United States</a>\n'
+u = 0
+for f in glob.glob(f'{SITE}/**/*.html', recursive=True):
+    s_ = open(f, encoding='utf8').read()
+    if UKL in s_ and '<a href="/prayer-times/uk/">United Kingdom</a>' not in s_:
+        open(f, 'w', encoding='utf8').write(s_.replace(UKL, UKL + '          <a href="/prayer-times/uk/">United Kingdom</a>\n', 1)); u += 1
+print('header dropdowns updated:', h, '| UK link added:', u)
 
 ARROW = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>'
 CARD = f'''        <article class="card">
@@ -52,8 +58,9 @@ f = f'{SITE}/sitemap.xml'; s = open(f, encoding='utf8').read()
 for loc, pr in (('https://www.quranlyhub.org/prayer-times/', '0.8'), ('https://www.quranlyhub.org/prayer-times/usa/', '0.9')):
     if loc not in s:
         s = s.replace('</urlset>', f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>2026-12-15</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n</urlset>')
-for cs in sorted(glob.glob(f'{SITE}/prayer-times/usa/*/index.html')):
-    loc = 'https://www.quranlyhub.org/prayer-times/usa/' + cs.split('/prayer-times/usa/')[1].split('/')[0] + '/'
+for cs in sorted(glob.glob(f'{SITE}/prayer-times/usa/*/index.html')) + sorted(glob.glob(f'{SITE}/prayer-times/uk/index.html')) + sorted(glob.glob(f'{SITE}/prayer-times/uk/*/index.html')) + sorted(glob.glob(f'{SITE}/prayer-times/*-time/index.html')) + sorted(glob.glob(f'{SITE}/prayer-times/ramadan-*/index.html')):
+    rel = cs.split('/prayer-times/')[1][:-len('index.html')]
+    loc = 'https://www.quranlyhub.org/prayer-times/' + rel
     if loc not in s:
         s = s.replace('</urlset>', f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>2026-12-15</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>')
 for loc in ('https://www.quranlyhub.org/free-resources/', 'https://www.quranlyhub.org/free-resources/how-to-pray-salah/'):

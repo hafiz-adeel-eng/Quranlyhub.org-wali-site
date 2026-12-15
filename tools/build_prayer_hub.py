@@ -18,6 +18,8 @@ attr = lambda t: html.escape(t, quote=True)
 js = open(os.path.join(ASSETS, 'us-cities.js'), encoding='utf8').read()
 CITIES = {c[0]: c for c in json.loads(js[js.index('window.PT_CITIES = ') + len('window.PT_CITIES = '):].rstrip().rstrip(';'))}
 N_US = len(CITIES)
+_uk = open(os.path.join(ASSETS, 'uk-cities.js'), encoding='utf8').read()
+N_UK = len(json.loads(_uk[_uk.index('window.PT_CITIES = ') + len('window.PT_CITIES = '):].rstrip().rstrip(';')))
 NL_DIR = os.path.join(SITE, 'nl', 'gebedstijden')
 N_NL = len([d for d in os.listdir(NL_DIR) if os.path.isdir(os.path.join(NL_DIR, d))]) if os.path.isdir(NL_DIR) else 0
 assert N_NL > 0, 'Dutch section not found in site dir; build the hub against the current main tree'
@@ -62,7 +64,7 @@ WA = 'https://wa.me/923439486140?text=Assalamu%20alaikum%2C%20' + WA_NEW
 
 FAQ = [
  ("Which countries have prayer times on this site?",
-  f"The United States has a calculator with {N_US} cities, in English. The Netherlands has {N_NL} city pages in Dutch, under Gebedstijden Nederland. Other countries are not available yet."),
+  f"The United States has a calculator with {N_US} cities and the United Kingdom has one with {N_UK} cities, both in English. The Netherlands has {N_NL} city pages in Dutch, under Gebedstijden Nederland. Other countries are not available yet."),
  ("Why do two apps show different prayer times for the same city?",
   f"They use different settings. The calculation method sets the Fajr and Isha angles, and Asr has two readings of the shadow rule. Some apps also add safety minutes. In Dallas on 21 December, Fajr runs from {hm(fajr['isna'])} to {hm(fajr['mwl'])} to {hm(fajr['egypt'])} across just three methods."),
  ("Is a calculator as reliable as my masjid's timetable?",
@@ -83,7 +85,7 @@ def faq_html():
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "CollectionPage", "name": TITLE, "url": URL, "description": DESC, "inLanguage": "en", "dateModified": "2026-12-15",
      "isPartOf": {"@type": "Organization", "name": "QuranlyHub", "url": "https://www.quranlyhub.org/"}},
-    {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prayer times in the USA", "url": USA_URL}]},
+    {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prayer times in the USA", "url": USA_URL}, {"@type": "ListItem", "position": 2, "name": "Prayer times in the United Kingdom", "url": "https://www.quranlyhub.org/prayer-times/uk/"}]},
     {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.quranlyhub.org/"},
         {"@type": "ListItem", "position": 2, "name": "Prayer Times", "item": URL}]},
@@ -104,12 +106,17 @@ BODY = f'''
           <a class="btn btn-primary" href="/prayer-times/usa/">Open USA prayer times</a>
         </li>
         <li class="pt-country">
+          <h2 class="pt-country-name"><a href="/prayer-times/uk/">United Kingdom</a></h2>
+          <p>{N_UK} cities, from London and Birmingham to Glasgow. Shows Standard and Hanafi Asr side by side, applies a summer rule for Fajr and Isha, and follows GMT and British Summer Time.</p>
+          <a class="btn btn-primary" href="/prayer-times/uk/">Open UK prayer times</a>
+        </li>
+        <li class="pt-country">
           <h2 class="pt-country-name"><a href="/nl/gebedstijden/" hreflang="nl">Netherlands</a></h2>
           <p>{N_NL} city pages in Dutch, from Amsterdam and Rotterdam to Den Haag and Utrecht, with a Qibla compass and a choice of 18°, 15° or 12° methods.</p>
           <a class="btn btn-primary" href="/nl/gebedstijden/" hreflang="nl" lang="nl">Gebedstijden Nederland</a>
         </li>
       </ul>
-      <p class="pt-hint">The United Kingdom and other countries are not on this site yet.</p>
+      <p class="pt-hint">More countries will follow.</p>
     </div>
   </section>
 

@@ -408,7 +408,7 @@ def build(slug, cid, name, state):
 <meta property="og:image" content="https://www.quranlyhub.org/images/hero-com-v2.webp">
 <meta name="theme-color" content="#0F1B3D">
 {head_fonts}
-<link rel="stylesheet" href="/prayer-times/assets/prayer-tool.css?v=2">
+<link rel="stylesheet" href="/prayer-times/assets/prayer-tool.css?v=3">
 <script type="application/ld+json">
 {json.dumps(ld, indent=2, ensure_ascii=False)}
 </script>

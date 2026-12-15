@@ -240,6 +240,18 @@ BODY = f'''
           <p class="pt-foot" id="pt-foot"></p>
         </div>
 
+        <div class="pt-card pt-qibla" id="pt-qibla">
+          <h3 class="pt-q-title">Qibla direction</h3>
+          <div class="pt-q-body">
+            <div class="pt-compass" id="pt-compass" aria-hidden="true"><div class="pt-dial" id="pt-dial"><i class="n">N</i><i class="e">E</i><i class="s">S</i><i class="w">W</i><span class="pt-needle" id="pt-needle"></span></div></div>
+            <div>
+              <p class="pt-q-deg" id="pt-q-deg">--</p>
+              <p class="pt-q-sub" id="pt-q-sub"></p>
+              <button class="pt-locate pt-q-live" id="pt-q-live" type="button" hidden>Use phone compass</button>
+              <p class="pt-q-note" id="pt-q-note">Measured clockwise from true north. The gold marker shows the direction of the Kaaba.</p>
+            </div>
+          </div>
+        </div>
         </div>
         <div class="pt-sr" id="pt-live" aria-live="polite"></div>
       </div>
@@ -356,7 +368,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:image" content="https://www.quranlyhub.org/images/hero-com-v2.webp">
 <meta name="theme-color" content="#0F1B3D">
 {head_fonts}
-<link rel="stylesheet" href="/prayer-times/assets/prayer-tool.css?v=2">
+<link rel="stylesheet" href="/prayer-times/assets/prayer-tool.css?v=3">
 <script type="application/ld+json">
 {json.dumps(ld, indent=2, ensure_ascii=False)}
 </script>

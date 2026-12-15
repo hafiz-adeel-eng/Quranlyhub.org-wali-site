@@ -2,7 +2,8 @@
 import sys, re, json, os
 from html.parser import HTMLParser
 SITE = sys.argv[1]
-PAGES = ['prayer-times/index.html', 'prayer-times/usa/index.html'] + sorted(os.path.relpath(os.path.join(d, 'index.html'), SITE) for d in (os.path.join(SITE, 'prayer-times', 'usa', x) for x in os.listdir(os.path.join(SITE, 'prayer-times', 'usa'))) if os.path.isdir(d))
+import glob
+PAGES = ['prayer-times/index.html'] + sorted(os.path.relpath(f, SITE) for f in glob.glob(SITE + '/prayer-times/**/index.html', recursive=True) if '/assets/' not in f and not f.endswith('/prayer-times/index.html'))
 bad = 0
 def fail(m):
     global bad; bad += 1; print('  FAIL', m)

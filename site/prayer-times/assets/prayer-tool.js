@@ -7,12 +7,15 @@
   if (!E || !CITIES || !root) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  var KEY = 'pt.v1';
+  // Optional page config: {method, dualAsr, chips, defaultCity, key, tz}
+  var CFG = window.PT_CONFIG || {};
+  var KEY = CFG.key || 'pt.v1';
   var PRAYERS = [
     ['fajr', 'Fajr', 'Dawn'], ['sunrise', 'Sunrise', 'Fajr ends'], ['dhuhr', 'Dhuhr', 'Midday'],
     ['asr', 'Asr', 'Afternoon'], ['maghrib', 'Maghrib', 'Sunset'], ['isha', 'Isha', 'Night']
   ];
   var ORDER = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  if (CFG.dualAsr) PRAYERS.splice(4, 0, ['asrh', 'Asr (Hanafi)', 'Later Asr']);
   var NAMES = {}; PRAYERS.forEach(function (p) { NAMES[p[0]] = p[1]; });
   var TZ_DEFAULT = {
     'America/New_York': 'new-york-ny', 'America/Chicago': 'chicago-il', 'America/Denver': 'denver-co',
@@ -20,7 +23,7 @@
     'Pacific/Honolulu': 'honolulu-hi', 'America/Detroit': 'detroit-mi', 'America/Indiana/Indianapolis': 'indianapolis-in',
     'America/Boise': 'boise-id', 'America/Kentucky/Louisville': 'louisville-ky'
   };
-  var CHIPS = ['new-york-ny', 'los-angeles-ca', 'chicago-il', 'houston-tx', 'dallas-tx', 'dearborn-mi', 'philadelphia-pa', 'tampa-fl', 'atlanta-ga'];
+  var CHIPS = CFG.chips || ['new-york-ny', 'los-angeles-ca', 'chicago-il', 'houston-tx', 'dallas-tx', 'dearborn-mi', 'philadelphia-pa', 'tampa-fl', 'atlanta-ga'];
 
   var byId = {}; CITIES.forEach(function (c) { byId[c[0]] = { id: c[0], name: c[1], st: c[2], lat: c[3], lon: c[4], tz: c[5] }; });
 
@@ -31,8 +34,8 @@
 
   var state = {
     place: null,            // {id?, name, lat, lon, tz, near?}
-    method: 'isna', asr: 'standard', h12: true,
-    adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
+    method: CFG.method || 'isna', asr: 'standard', h12: true,
+    adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, asrh: 0, maghrib: 0, isha: 0 },
     dayShift: 0             // days from today at the place
   };
   var timer = null;
@@ -78,9 +81,10 @@
 
   function timesFor(ymd, p) {
     var tz = offsetHours(p.tz, ymd.y, ymd.m, ymd.d);
-    var raw = E.compute(ymd.y, ymd.m, ymd.d, p.lat, p.lon, tz, { method: state.method, asr: state.asr });
+    var raw = E.compute(ymd.y, ymd.m, ymd.d, p.lat, p.lon, tz, { method: state.method, asr: CFG.dualAsr ? 'standard' : state.asr });
+    var rawH = CFG.dualAsr ? E.compute(ymd.y, ymd.m, ymd.d, p.lat, p.lon, tz, { method: state.method, asr: 'hanafi' }) : null;
     var out = {};
-    PRAYERS.forEach(function (x) { var k = x[0]; out[k] = Math.round(raw[k] * 60) + (state.adj[k] || 0); }); // whole minutes after midnight
+    PRAYERS.forEach(function (x) { var k = x[0]; out[k] = Math.round((k === 'asrh' ? rawH.asr : raw[k]) * 60) + (state.adj[k] || 0); }); // whole minutes after midnight
     return out;
   }
   function fmt(min) {
@@ -105,6 +109,59 @@
       return new Intl.DateTimeFormat('en-US', { timeZone: p.tz, timeZoneName: 'short' }).formatToParts(d).filter(function (x) { return x.type === 'timeZoneName'; })[0].value;
     } catch (e) { return ''; }
   }
+
+  /* ---------- qibla ---------- */
+  var KAABA = [21.4225, 39.8262], heading = null, compassOn = false;
+  var NOTE0 = 'Measured clockwise from true north. The gold marker shows the direction of the Kaaba.';
+  function qibla(lat, lon) {
+    var r = Math.PI / 180, la = lat * r, lo = lon * r, kl = KAABA[0] * r, dl = KAABA[1] * r - lo;
+    var b = Math.atan2(Math.sin(dl) * Math.cos(kl), Math.cos(la) * Math.sin(kl) - Math.sin(la) * Math.cos(kl) * Math.cos(dl)) / r;
+    var a = Math.sin((kl - la) / 2), c = Math.sin(dl / 2);
+    var d = 2 * 6371 * Math.asin(Math.sqrt(a * a + Math.cos(la) * Math.cos(kl) * c * c));
+    return { deg: (b + 360) % 360, km: d };
+  }
+  function qName(b) { return ['north', 'north-north-east', 'north-east', 'east-north-east', 'east', 'east-south-east', 'south-east', 'south-south-east', 'south', 'south-south-west', 'south-west', 'west-south-west', 'west', 'west-north-west', 'north-west', 'north-north-west'][Math.round(b / 22.5) % 16]; }
+  function renderQibla() {
+    if (!$('pt-qibla') || !state.place) return;
+    var q = qibla(state.place.lat, state.place.lon);
+    $('pt-q-deg').textContent = q.deg.toFixed(1) + '° ' + qName(q.deg);
+    $('pt-q-sub').textContent = Math.round(q.km / 1.609344).toLocaleString('en-US') + ' miles (' + Math.round(q.km).toLocaleString('en-US') + ' km) to the Kaaba';
+    $('pt-needle').style.transform = 'rotate(' + q.deg.toFixed(1) + 'deg)';
+    $('pt-qibla').setAttribute('data-deg', q.deg.toFixed(1));
+    applyHeading();
+  }
+  function applyHeading() {
+    var dial = $('pt-dial'), comp = $('pt-compass'), note = $('pt-q-note'); if (!dial) return;
+    var q = parseFloat($('pt-qibla').getAttribute('data-deg'));
+    if (heading === null) { dial.style.transform = ''; comp.classList.remove('is-aligned'); return; }
+    dial.style.transform = 'rotate(' + (-heading).toFixed(1) + 'deg)';
+    var diff = Math.abs(((q - heading + 540) % 360) - 180), ok = diff < 5;
+    comp.classList.toggle('is-aligned', ok);
+    note.innerHTML = ok ? '<span class="pt-q-aligned">You are facing the Qibla.</span>' : 'Turn until the gold marker points to the top of the screen. Phone compasses read magnetic north, so confirm with your masjid\'s mihrab.';
+  }
+  function onOrient(e) {
+    var h = null;
+    if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+    else if ((e.absolute || e.type === 'deviceorientationabsolute') && e.alpha !== null) h = (360 - e.alpha) % 360;
+    if (h === null || !isFinite(h)) return;
+    heading = h; applyHeading();
+  }
+  function startCompass() {
+    var btn = $('pt-q-live');
+    var go = function () {
+      compassOn = true; btn.textContent = 'Stop phone compass';
+      window.addEventListener('deviceorientationabsolute', onOrient, true); window.addEventListener('deviceorientation', onOrient, true);
+    };
+    if (compassOn) {
+      compassOn = false; heading = null; btn.textContent = 'Use phone compass';
+      window.removeEventListener('deviceorientationabsolute', onOrient, true); window.removeEventListener('deviceorientation', onOrient, true);
+      $('pt-q-note').textContent = NOTE0; applyHeading(); return;
+    }
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(function (r) { if (r === 'granted') go(); else $('pt-q-note').textContent = 'Compass access was not allowed. The bearing above still works with any compass.'; }).catch(function () {});
+    } else go();
+  }
+  if ($('pt-q-live') && 'DeviceOrientationEvent' in window && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { $('pt-q-live').hidden = false; $('pt-q-live').addEventListener('click', startCompass); }
 
   /* ---------- places ---------- */
   function geoPlace(lat, lon, tz) {
@@ -136,7 +193,7 @@
     }
     var rows = '';
     PRAYERS.forEach(function (x) {
-      var k = x[0], sun = k === 'sunrise', cls = 'pt-row' + (sun ? ' is-sun' : '') + (k === nxt ? ' is-next' : '') + (k === cur && !sun ? ' is-now' : '');
+      var k = x[0], sun = k === 'sunrise' || k === 'asrh', cls = 'pt-row' + (sun ? ' is-sun' : '') + (k === nxt ? ' is-next' : '') + (k === cur && !sun ? ' is-now' : '');
       var tag = k === nxt ? '<span class="pt-tag">Next</span>' : (k === cur && !sun ? '<span class="pt-tag">Now</span>' : '');
       rows += '<li class="' + cls + '"><span class="pt-row-name"><span>' + x[1] + tag + '</span><small>' + x[2] + '</small></span><span class="pt-row-time">' + fmt(t[k]) + '</span></li>';
     });
@@ -169,7 +226,7 @@
     $('pt-today').disabled = isToday;
 
     // footer + settings view
-    $('pt-foot').textContent = E.METHODS[state.method].name + ' · ' + (state.asr === 'hanafi' ? 'Hanafi' : 'Standard') + ' Asr · ' +
+    $('pt-foot').textContent = E.METHODS[state.method].name + ' · ' + (CFG.dualAsr ? 'Standard and Hanafi Asr' : (state.asr === 'hanafi' ? 'Hanafi' : 'Standard') + ' Asr') + ' · ' +
       p.lat.toFixed(2) + '°, ' + p.lon.toFixed(2) + '° · rounded to the minute';
     $('pt-input').value = p.id ? label(p) : p.name;
     $('pt-clear').classList.toggle('show', !!$('pt-input').value);
@@ -178,6 +235,7 @@
     $('pt-h12').setAttribute('aria-pressed', state.h12 ? 'true' : 'false'); $('pt-h24').setAttribute('aria-pressed', state.h12 ? 'false' : 'true');
     PRAYERS.forEach(function (x) { $('pt-adj-' + x[0]).value = state.adj[x[0]]; });
     if ($('pt-month').open) renderMonth();
+    renderQibla();
     $('pt-live').textContent = isToday ? (label(p) + '. Next prayer ' + NAMES[nk] + ' at ' + fmt(nt % 1440)) : '';
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -237,7 +295,8 @@
   function staticMonth(p, y, m) {
     var n = daysIn(y, m), h = '<table class="pt-mtable"><thead><tr><th scope="col">Day</th>' + PRAYERS.map(function (x) { return '<th scope="col">' + x[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
     for (var d = 1; d <= n; d++) {
-      var tz = offsetHours(p.tz, y, m, d), r = E.compute(y, m, d, p.lat, p.lon, tz, { method: 'isna', asr: 'standard' });
+      var tz = offsetHours(p.tz, y, m, d), r = E.compute(y, m, d, p.lat, p.lon, tz, { method: CFG.method || 'isna', asr: 'standard' });
+      if (CFG.dualAsr) r.asrh = E.compute(y, m, d, p.lat, p.lon, tz, { method: CFG.method || 'isna', asr: 'hanafi' }).asr;
       var wd = new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay();
       h += '<tr' + (wd === 5 ? ' class="is-fri"' : '') + '><th scope="row">' + d + ' ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][wd] + '</th>' + PRAYERS.map(function (x) {
         var min = Math.round(r[x[0]] * 60); min = ((min % 1440) + 1440) % 1440; var hh = Math.floor(min / 60), mi = min % 60;
@@ -328,7 +387,7 @@
     if (!navigator.geolocation) { msg.textContent = 'This browser cannot share a location. Search for your city instead.'; msg.classList.add('err'); return; }
     msg.textContent = 'Finding your location…';
     navigator.geolocation.getCurrentPosition(function (pos) {
-      var tz = 'America/New_York'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+      var tz = CFG.tz || 'America/New_York'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
       state.place = geoPlace(pos.coords.latitude, pos.coords.longitude, tz); state.dayShift = 0;
       msg.textContent = 'Using your device location. It stays in your browser.'; save(); setUrl(); render(); startTimer();
     }, function (err) {
@@ -340,6 +399,7 @@
   $('pt-nextday').addEventListener('click', function () { state.dayShift++; render(); });
   $('pt-today').addEventListener('click', function () { state.dayShift = 0; render(); });
   $('pt-method').addEventListener('change', function (e) { state.method = e.target.value; save(); render(); });
+  if (CFG.dualAsr) { var af = $('pt-asr').closest('.pt-field'); if (af) af.hidden = true; }
   $('pt-asr').addEventListener('change', function (e) { state.asr = e.target.value; save(); render(); });
   $('pt-h12').addEventListener('click', function () { state.h12 = true; save(); render(); });
   $('pt-h24').addEventListener('click', function () { state.h12 = false; save(); render(); });
@@ -348,7 +408,7 @@
       var v = parseInt(e.target.value, 10); state.adj[x[0]] = isFinite(v) ? Math.max(-30, Math.min(30, v)) : 0; save(); render();
     });
   });
-  $('pt-reset').addEventListener('click', function () { for (var k in state.adj) state.adj[k] = 0; state.method = 'isna'; state.asr = 'standard'; save(); render(); });
+  $('pt-reset').addEventListener('click', function () { for (var k in state.adj) state.adj[k] = 0; state.method = CFG.method || 'isna'; state.asr = 'standard'; save(); render(); });
   $('pt-month').addEventListener('toggle', function () { if ($('pt-month').open) renderMonth(); });
   $('pt-print-btn').addEventListener('click', printMonth);
 
@@ -359,7 +419,7 @@
   if (FORCE) state.place = byId[FORCE];
   if (!state.place) {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
-    state.place = byId[TZ_DEFAULT[tz] || 'new-york-ny'];
+    state.place = byId[CFG.defaultCity || TZ_DEFAULT[tz] || 'new-york-ny'];
   }
   refreshStatic();
   root.classList.add('ready'); var ns = $('pt-noscript'); if (ns) ns.hidden = true;
