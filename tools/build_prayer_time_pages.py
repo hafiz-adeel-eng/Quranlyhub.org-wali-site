@@ -132,7 +132,7 @@ def shell(title, desc, canon, ld, crumb, body):
   </div>
 </nav>
 {body}
-<script src="/prayer-times/assets/prayer-times.js"></script>
+<script src="/prayer-times/assets/prayer-times.js?v=2"></script>
 <script src="/prayer-times/assets/prayer-today.js"></script>
 {footer}'''
 

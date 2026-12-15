@@ -34,7 +34,7 @@
 
   var state = {
     place: null,            // {id?, name, lat, lon, tz, near?}
-    method: CFG.method || 'isna', asr: 'standard', h12: true,
+    method: CFG.method || 'isna', asr: 'standard', hl: 'angle', h12: true,
     adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, asrh: 0, maghrib: 0, isha: 0 },
     dayShift: 0             // days from today at the place
   };
@@ -46,6 +46,7 @@
       var s = JSON.parse(localStorage.getItem(KEY) || '{}');
       if (s.method && E.METHODS[s.method]) state.method = s.method;
       if (s.asr === 'hanafi' || s.asr === 'standard') state.asr = s.asr;
+      if (s.hl === 'angle' || s.hl === 'seventh') state.hl = s.hl;
       if (typeof s.h12 === 'boolean') state.h12 = s.h12;
       if (s.adj) for (var k in state.adj) { var v = parseInt(s.adj[k], 10); if (isFinite(v)) state.adj[k] = Math.max(-30, Math.min(30, v)); }
       if (s.city && byId[s.city]) state.place = byId[s.city];
@@ -54,7 +55,7 @@
   }
   function save() {
     try {
-      var p = state.place, o = { method: state.method, asr: state.asr, h12: state.h12, adj: state.adj };
+      var p = state.place, o = { method: state.method, asr: state.asr, hl: state.hl, h12: state.h12, adj: state.adj };
       if (FORCE) { var old = JSON.parse(localStorage.getItem(KEY) || '{}'); if (old.city) o.city = old.city; else if (old.geo) o.geo = old.geo; }
       else if (p && p.id) o.city = p.id; else if (p) o.geo = { lat: p.lat, lon: p.lon, tz: p.tz };
       localStorage.setItem(KEY, JSON.stringify(o));
@@ -81,8 +82,8 @@
 
   function timesFor(ymd, p) {
     var tz = offsetHours(p.tz, ymd.y, ymd.m, ymd.d);
-    var raw = E.compute(ymd.y, ymd.m, ymd.d, p.lat, p.lon, tz, { method: state.method, asr: CFG.dualAsr ? 'standard' : state.asr });
-    var rawH = CFG.dualAsr ? E.compute(ymd.y, ymd.m, ymd.d, p.lat, p.lon, tz, { method: state.method, asr: 'hanafi' }) : null;
+    var raw = E.compute(ymd.y, ymd.m, ymd.d, p.lat, p.lon, tz, { method: state.method, asr: CFG.dualAsr ? 'standard' : state.asr, hl: state.hl });
+    var rawH = CFG.dualAsr ? E.compute(ymd.y, ymd.m, ymd.d, p.lat, p.lon, tz, { method: state.method, asr: 'hanafi', hl: state.hl }) : null;
     var out = {};
     PRAYERS.forEach(function (x) { var k = x[0]; out[k] = Math.round((k === 'asrh' ? rawH.asr : raw[k]) * 60) + (state.adj[k] || 0); }); // whole minutes after midnight
     return out;
@@ -226,12 +227,12 @@
     $('pt-today').disabled = isToday;
 
     // footer + settings view
-    $('pt-foot').textContent = E.METHODS[state.method].name + ' · ' + (CFG.dualAsr ? 'Standard and Hanafi Asr' : (state.asr === 'hanafi' ? 'Hanafi' : 'Standard') + ' Asr') + ' · ' +
+    $('pt-foot').textContent = E.METHODS[state.method].name + ' · ' + (CFG.dualAsr ? 'Standard and Hanafi Asr' : (state.asr === 'hanafi' ? 'Hanafi' : 'Standard') + ' Asr') + (state.hl === 'seventh' ? ' · One-seventh night rule' : '') + ' · ' +
       p.lat.toFixed(2) + '°, ' + p.lon.toFixed(2) + '° · rounded to the minute';
     $('pt-input').value = p.id ? label(p) : p.name;
     $('pt-clear').classList.toggle('show', !!$('pt-input').value);
     document.querySelectorAll('.pt-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === p.id ? 'true' : 'false'); });
-    $('pt-method').value = state.method; $('pt-asr').value = state.asr;
+    $('pt-method').value = state.method; $('pt-asr').value = state.asr; $('pt-hl').value = state.hl;
     $('pt-h12').setAttribute('aria-pressed', state.h12 ? 'true' : 'false'); $('pt-h24').setAttribute('aria-pressed', state.h12 ? 'false' : 'true');
     PRAYERS.forEach(function (x) { $('pt-adj-' + x[0]).value = state.adj[x[0]]; });
     if ($('pt-month').open) renderMonth();
@@ -400,6 +401,7 @@
   $('pt-today').addEventListener('click', function () { state.dayShift = 0; render(); });
   $('pt-method').addEventListener('change', function (e) { state.method = e.target.value; save(); render(); });
   if (CFG.dualAsr) { var af = $('pt-asr').closest('.pt-field'); if (af) af.hidden = true; }
+  $('pt-hl').addEventListener('change', function (e) { state.hl = e.target.value; save(); render(); });
   $('pt-asr').addEventListener('change', function (e) { state.asr = e.target.value; save(); render(); });
   $('pt-h12').addEventListener('click', function () { state.h12 = true; save(); render(); });
   $('pt-h24').addEventListener('click', function () { state.h12 = false; save(); render(); });
@@ -408,7 +410,7 @@
       var v = parseInt(e.target.value, 10); state.adj[x[0]] = isFinite(v) ? Math.max(-30, Math.min(30, v)) : 0; save(); render();
     });
   });
-  $('pt-reset').addEventListener('click', function () { for (var k in state.adj) state.adj[k] = 0; state.method = CFG.method || 'isna'; state.asr = 'standard'; save(); render(); });
+  $('pt-reset').addEventListener('click', function () { for (var k in state.adj) state.adj[k] = 0; state.method = CFG.method || 'isna'; state.asr = 'standard'; state.hl = 'angle'; save(); render(); });
   $('pt-month').addEventListener('toggle', function () { if ($('pt-month').open) renderMonth(); });
   $('pt-print-btn').addEventListener('click', printMonth);
 

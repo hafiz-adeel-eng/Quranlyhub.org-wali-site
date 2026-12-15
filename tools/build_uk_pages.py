@@ -23,11 +23,11 @@ CHIPS = ['london', 'birmingham', 'manchester', 'bradford', 'luton', 'leicester',
 
 NODE = r'''
 const E=require(require('path').resolve(process.argv[1]));const rows=JSON.parse(require('fs').readFileSync(0,'utf8'));
-console.log(JSON.stringify(rows.map(r=>{const [y,m,d,lat,lon,tz,method,asr]=r;return E.compute(y,m,d,lat,lon,tz,{method,asr});})));
+console.log(JSON.stringify(rows.map(r=>{const [y,m,d,lat,lon,tz,method,asr,hl]=r;return E.compute(y,m,d,lat,lon,tz,{method,asr,hl});})));
 '''
 def off(y, m, d): return datetime.datetime(y, m, d, 12, tzinfo=TZ).utcoffset().total_seconds() / 3600
-def run(reqs):
-    rows = [[y, m, d, CITIES[c][3], CITIES[c][4], off(y, m, d), meth, asr] for c, (y, m, d), meth, asr in reqs]
+def run(reqs, hl=None):
+    rows = [[y, m, d, CITIES[c][3], CITIES[c][4], off(y, m, d), meth, asr, hl] for c, (y, m, d), meth, asr in reqs]
     out = subprocess.run(['node', '-e', NODE, os.path.join(ASSETS, 'prayer-times.js')], input=json.dumps(rows), capture_output=True, text=True, check=True).stdout
     return json.loads(out)
 def hm(h):
@@ -72,6 +72,9 @@ for cid in FIRST:
     for lst in (fa, ia):   # one continuous summer block expected
         assert lst and all((b - a).days == 1 for a, b in zip(lst, lst[1:])), (cid, 'not one block')
     W[cid] = (fa, ia)
+LS = run([('london', DATES['jun'], 'mwl', 'standard')], 'seventh')[0]
+LA = D['london']['jun']
+assert LS['fajr'] > LA['fajr'] + 0.5 and LS['isha'] < LA['isha'] - 0.5   # 1/7 rule is later Fajr, earlier Isha than the default
 def blk(l): return f"{dstr(l[0])} to {dstr(l[-1])}"
 
 # ---- Qibla ----
@@ -381,9 +384,9 @@ def page_shell(title, desc, canon, ld, crumbs, body, force=None):
 </nav>
 {body}
 <script>{cfg}</script>
-<script src="/prayer-times/assets/prayer-times.js"></script>
+<script src="/prayer-times/assets/prayer-times.js?v=2"></script>
 <script src="/prayer-times/assets/uk-cities.js"></script>
-<script src="/prayer-times/assets/prayer-tool.js"></script>
+<script src="/prayer-times/assets/prayer-tool.js?v=2"></script>
 {footer}'''
 
 HOME, PT, UKC = '<a href="/">Home</a>', '<a href="/prayer-times/">Prayer Times</a>', '<a href="/prayer-times/uk/">United Kingdom</a>'
@@ -529,7 +532,7 @@ def build_hub():
       </table></div>
       <p class="table-note">Birmingham, 15 December 2026, Standard Asr. Maghrib is {hm(MS['mwl']['maghrib'])} under every method.</p>
       <p>Second, Asr. Many UK mosques follow the Hanafi reading, where Asr starts later. In Birmingham on 21 December Standard Asr is {hm(D['birmingham']['dec']['asr'])} and Hanafi Asr is {hm(bi_h['asr'])}. The tool shows both for every day, so you do not have to switch.</p>
-      <p>Third, summer. When the sun does not reach 18° below the horizon, Fajr cannot be measured by angle. In London that happens for Fajr from {blk(W['london'][0])}, and in Glasgow from {blk(W['glasgow'][0])}. This page uses the angle-based night-fraction rule for those days. Mosques often publish a fixed time instead, so treat the summer weeks on any calculator as a guide.</p>
+      <p>Third, summer. When the sun does not reach 18° below the horizon, Fajr cannot be measured by angle. In London that happens for Fajr from {blk(W['london'][0])}, and in Glasgow from {blk(W['glasgow'][0])}. This page uses the angle-based night-fraction rule for those days. The tool's Settings also offer the one-seventh-of-the-night rule, which many UK mosques use: the night from sunset to sunrise is divided by seven, and Fajr and Isha are placed that far from sunrise and sunset. On 21 June in London the default gives Fajr {hm(LA['fajr'])} and Isha {hm(LA['isha'])}, while one-seventh gives Fajr {hm(LS['fajr'])} and Isha {hm(LS['isha'])}. Mosques often publish a fixed time instead, so treat the summer weeks on any calculator as a guide.</p>
     </div>
   </section>
 

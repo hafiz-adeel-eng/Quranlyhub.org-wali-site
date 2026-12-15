@@ -388,9 +388,9 @@ def build(slug, cid, name, state):
   </section>
 </main>
 <script>window.PT_FORCE_CITY="{cid}";window.PT_CITY_PAGES={city_pages_js};</script>
-<script src="/prayer-times/assets/prayer-times.js"></script>
+<script src="/prayer-times/assets/prayer-times.js?v=2"></script>
 <script src="/prayer-times/assets/us-cities.js"></script>
-<script src="/prayer-times/assets/prayer-tool.js"></script>
+<script src="/prayer-times/assets/prayer-tool.js?v=2"></script>
 '''
     page = f'''<!DOCTYPE html>
 <html lang="en-US">
