@@ -24,6 +24,11 @@
 
   var byId = {}; CITIES.forEach(function (c) { byId[c[0]] = { id: c[0], name: c[1], st: c[2], lat: c[3], lon: c[4], tz: c[5] }; });
 
+  // City pages set window.PT_FORCE_CITY (id) and window.PT_CITY_PAGES ({id: url}): the page keeps its own city
+  // and visitors who pick another city with a dedicated page are sent there.
+  var FORCE = window.PT_FORCE_CITY && byId[window.PT_FORCE_CITY] ? window.PT_FORCE_CITY : null;
+  var PAGES = window.PT_CITY_PAGES || {};
+
   var state = {
     place: null,            // {id?, name, lat, lon, tz, near?}
     method: 'isna', asr: 'standard', h12: true,
@@ -47,7 +52,8 @@
   function save() {
     try {
       var p = state.place, o = { method: state.method, asr: state.asr, h12: state.h12, adj: state.adj };
-      if (p && p.id) o.city = p.id; else if (p) o.geo = { lat: p.lat, lon: p.lon, tz: p.tz };
+      if (FORCE) { var old = JSON.parse(localStorage.getItem(KEY) || '{}'); if (old.city) o.city = old.city; else if (old.geo) o.geo = old.geo; }
+      else if (p && p.id) o.city = p.id; else if (p) o.geo = { lat: p.lat, lon: p.lon, tz: p.tz };
       localStorage.setItem(KEY, JSON.stringify(o));
     } catch (e) {}
   }
@@ -225,6 +231,32 @@
     window.addEventListener('afterprint', done); window.print(); setTimeout(function () { if (document.body.classList.contains('pt-printing') && !window.matchMedia('print').matches) done(); }, 1500);
   }
 
+  /* ---------- static timetables on city pages ----------
+     The HTML ships a crawlable timetable for the month it was built. If the visitor's month is later, rebuild it live
+     (ISNA, standard Asr, 12-hour, no adjustments: the same defaults the HTML was built with). */
+  function staticMonth(p, y, m) {
+    var n = daysIn(y, m), h = '<table class="pt-mtable"><thead><tr><th scope="col">Day</th>' + PRAYERS.map(function (x) { return '<th scope="col">' + x[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
+    for (var d = 1; d <= n; d++) {
+      var tz = offsetHours(p.tz, y, m, d), r = E.compute(y, m, d, p.lat, p.lon, tz, { method: 'isna', asr: 'standard' });
+      var wd = new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay();
+      h += '<tr' + (wd === 5 ? ' class="is-fri"' : '') + '><th scope="row">' + d + ' ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][wd] + '</th>' + PRAYERS.map(function (x) {
+        var min = Math.round(r[x[0]] * 60); min = ((min % 1440) + 1440) % 1440; var hh = Math.floor(min / 60), mi = min % 60;
+        return '<td>' + ((hh + 11) % 12 + 1) + ':' + (mi < 10 ? '0' : '') + mi + ' ' + (hh < 12 ? 'AM' : 'PM') + '</td>';
+      }).join('') + '</tr>';
+    }
+    return h + '</tbody></table>';
+  }
+  function refreshStatic() {
+    var a = $('pt-st-a'), b = $('pt-st-b'); if (!FORCE || !a || !b) return;
+    var p = byId[FORCE], t = placeToday(p.tz), cur = t.y + '-' + t.m;
+    if (a.getAttribute('data-ym') === cur) return;
+    var nx = addDays({ y: t.y, m: t.m, d: 1 }, daysIn(t.y, t.m));
+    [[a, t.y, t.m], [b, nx.y, nx.m]].forEach(function (x) {
+      x[0].innerHTML = staticMonth(p, x[1], x[2]); x[0].setAttribute('data-ym', x[1] + '-' + x[2]);
+      var title = $(x[0].id + '-title'); if (title) title.textContent = p.name + ' prayer times, ' + new Date(Date.UTC(x[1], x[2] - 1, 1, 12)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    });
+  }
+
   /* ---------- search combobox ---------- */
   var input = $('pt-input'), list = $('pt-list'), active = -1, shown = [];
   function norm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -282,10 +314,13 @@
 
   /* ---------- actions ---------- */
   function setCity(id) {
-    if (!byId[id]) return; state.place = byId[id]; state.dayShift = 0; $('pt-msg').textContent = ''; $('pt-msg').className = 'pt-msg';
+    if (!byId[id]) return;
+    if (FORCE && id !== FORCE && PAGES[id]) { location.href = PAGES[id]; return; }
+    state.place = byId[id]; state.dayShift = 0; $('pt-msg').textContent = ''; $('pt-msg').className = 'pt-msg';
     save(); setUrl(); render(); startTimer();
   }
   function setUrl() {
+    if (FORCE) return;
     try { var u = new URL(location.href); if (state.place && state.place.id) u.searchParams.set('city', state.place.id); else u.searchParams.delete('city'); history.replaceState(null, '', u); } catch (e) {}
   }
   $('pt-locate').addEventListener('click', function () {
@@ -321,10 +356,12 @@
   load();
   var qs = ''; try { qs = new URL(location.href).searchParams.get('city'); } catch (e) {}
   if (qs && byId[qs]) state.place = byId[qs];
+  if (FORCE) state.place = byId[FORCE];
   if (!state.place) {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
     state.place = byId[TZ_DEFAULT[tz] || 'new-york-ny'];
   }
+  refreshStatic();
   root.classList.add('ready'); var ns = $('pt-noscript'); if (ns) ns.hidden = true;
   render(); startTimer();
 })();

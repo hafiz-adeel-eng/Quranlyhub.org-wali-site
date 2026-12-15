@@ -201,3 +201,15 @@
 .pt-country-name a:hover { color: var(--pt-indigo-dark); text-decoration: underline; }
 .pt-country .btn { margin-top: auto; }
 .pt-hero > .container > .pt-hint { margin-top: 14px; }
+
+/* ---------- city pages ---------- */
+.pt-stats { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .pt-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pt-stat { background: #fff; border: 1px solid var(--pt-line); border-radius: 14px; padding: 14px 16px; }
+.pt-stat b { display: block; font-size: 1.3rem; line-height: 1.2; color: var(--pt-night); font-variant-numeric: tabular-nums; }
+.pt-stat span { font-size: .85rem; color: var(--pt-muted); }
+.pt-st-title { margin: 22px 0 10px; font-size: 1.15rem; color: var(--pt-night); }
+.pt-citylinks { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.pt-citylinks a { display: inline-block; padding: 9px 16px; border: 1px solid var(--pt-line); border-radius: 999px; background: #fff; color: var(--pt-night); font-weight: 600; text-decoration: none; }
+.pt-citylinks a:hover, .pt-citylinks a:focus-visible { border-color: var(--pt-indigo); color: var(--pt-indigo-dark); }
+.pt-citylinks .is-here { background: var(--pt-night); color: #fff; border-color: var(--pt-night); }
