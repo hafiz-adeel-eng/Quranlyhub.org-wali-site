@@ -34,7 +34,7 @@
 
   var state = {
     place: null,            // {id?, name, lat, lon, tz, near?}
-    method: CFG.method || 'isna', asr: 'standard', hl: 'angle', h12: true,
+    method: CFG.method || 'isna', asr: 'standard', hl: CFG.hl || 'angle', h12: true,
     adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, asrh: 0, maghrib: 0, isha: 0 },
     dayShift: 0             // days from today at the place
   };
@@ -296,8 +296,8 @@
   function staticMonth(p, y, m) {
     var n = daysIn(y, m), h = '<table class="pt-mtable"><thead><tr><th scope="col">Day</th>' + PRAYERS.map(function (x) { return '<th scope="col">' + x[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
     for (var d = 1; d <= n; d++) {
-      var tz = offsetHours(p.tz, y, m, d), r = E.compute(y, m, d, p.lat, p.lon, tz, { method: CFG.method || 'isna', asr: 'standard' });
-      if (CFG.dualAsr) r.asrh = E.compute(y, m, d, p.lat, p.lon, tz, { method: CFG.method || 'isna', asr: 'hanafi' }).asr;
+      var tz = offsetHours(p.tz, y, m, d), r = E.compute(y, m, d, p.lat, p.lon, tz, { method: CFG.method || 'isna', asr: 'standard', hl: CFG.hl });
+      if (CFG.dualAsr) r.asrh = E.compute(y, m, d, p.lat, p.lon, tz, { method: CFG.method || 'isna', asr: 'hanafi', hl: CFG.hl }).asr;
       var wd = new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay();
       h += '<tr' + (wd === 5 ? ' class="is-fri"' : '') + '><th scope="row">' + d + ' ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][wd] + '</th>' + PRAYERS.map(function (x) {
         var min = Math.round(r[x[0]] * 60); min = ((min % 1440) + 1440) % 1440; var hh = Math.floor(min / 60), mi = min % 60;
@@ -410,7 +410,7 @@
       var v = parseInt(e.target.value, 10); state.adj[x[0]] = isFinite(v) ? Math.max(-30, Math.min(30, v)) : 0; save(); render();
     });
   });
-  $('pt-reset').addEventListener('click', function () { for (var k in state.adj) state.adj[k] = 0; state.method = CFG.method || 'isna'; state.asr = 'standard'; state.hl = 'angle'; save(); render(); });
+  $('pt-reset').addEventListener('click', function () { for (var k in state.adj) state.adj[k] = 0; state.method = CFG.method || 'isna'; state.asr = 'standard'; state.hl = CFG.hl || 'angle'; save(); render(); });
   $('pt-month').addEventListener('toggle', function () { if ($('pt-month').open) renderMonth(); });
   $('pt-print-btn').addEventListener('click', printMonth);
 

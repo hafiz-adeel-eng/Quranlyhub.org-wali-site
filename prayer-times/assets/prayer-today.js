@@ -15,10 +15,10 @@
   function dur(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + (m % 60 < 10 ? '0' : '') + (m % 60) + ' min'; }
   var label = null;
   rows.forEach(function (tr) {
-    var lat = +tr.dataset.lat, lon = +tr.dataset.lon, tz = tr.dataset.tz, method = tr.dataset.method;
+    var lat = +tr.dataset.lat, lon = +tr.dataset.lon, tz = tr.dataset.tz, method = tr.dataset.method, hl = tr.dataset.hl || 'angle';
     var p = parts(tz, Date.now()), tzo = offset(tz, p.year, p.month, p.day);
-    var r = E.compute(p.year, p.month, p.day, lat, lon, tzo, { method: method, asr: 'standard' });
-    r.asrh = E.compute(p.year, p.month, p.day, lat, lon, tzo, { method: method, asr: 'hanafi' }).asr;
+    var r = E.compute(p.year, p.month, p.day, lat, lon, tzo, { method: method, asr: 'standard', hl: hl });
+    r.asrh = E.compute(p.year, p.month, p.day, lat, lon, tzo, { method: method, asr: 'hanafi', hl: hl }).asr;
     r.gap = (r.isha - r.maghrib + 24) % 24; r['isha-fajr'] = (r.fajr - r.isha + 24) % 24;
     tr.querySelectorAll('td[data-k]').forEach(function (td) { var k = td.dataset.k; td.textContent = (k === 'gap' || k === 'isha-fajr') ? dur(r[k]) : fmt(r[k]); });
     if (!label) label = new Date(Date.UTC(p.year, p.month - 1, p.day, 12)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
