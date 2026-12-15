@@ -176,6 +176,10 @@ if CITY_PAGES:
                     '<p>Each of these pages has its own timetable for the month, the Qibla direction and local notes for Ramadan 2027. Every other US city in the list is available in the calculator above.</p>'
                     '<ul class="pt-citylinks">' + ''.join(f'<li><a href="/prayer-times/usa/{a}/">{esc(b)}</a></li>' for a, b in CITY_PAGES) + '</ul></div></section>')
 
+NEAR = ('<section class="section" aria-labelledby="h-near"><div class="container narrow"><h2 id="h-near">Prayer times near me in the USA</h2>'
+        '<p>To see prayer times near you, press Use my location in the tool above. The page finds the nearest of the 91 cities, calculates the five prayers for your exact coordinates and keeps them on your device. If you would rather not share a location, type your city or tap one of the popular cities. Looking for Friday prayer near you? Jumu&#8217;ah is prayed in the Dhuhr window, so the Dhuhr time here shows when it opens, and your masjid sets the khutbah time.</p>'
+        + """<h3 class="pt-st-title">Today's times, prayer by prayer</h3><ul class="pt-citylinks"><li><a href="/prayer-times/fajr-time/">Fajr time</a></li><li><a href="/prayer-times/dhuhr-time/">Dhuhr time</a></li><li><a href="/prayer-times/asr-time/">Asr time</a></li><li><a href="/prayer-times/maghrib-time/">Maghrib time</a></li><li><a href="/prayer-times/isha-time/">Isha time</a></li><li><a href="/prayer-times/ramadan-2027/">Ramadan 2027 timetable</a></li></ul>""" + '</div></section>')
+
 BODY = f'''
 <main id="main" class="pt-page">
   <section class="pt-hero" aria-labelledby="pt-h1">
@@ -269,6 +273,7 @@ BODY = f'''
   </section>
 
   {city_section}
+  {NEAR}
   <section class="section" aria-labelledby="h-what">
     <div class="container narrow">
       <h2 id="h-what">What are the times for Islamic prayers?</h2>

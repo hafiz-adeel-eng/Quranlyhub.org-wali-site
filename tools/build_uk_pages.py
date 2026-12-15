@@ -509,6 +509,14 @@ def build_hub():
     </div>
   </section>
 
+  <section class="section" aria-labelledby="h-near">
+    <div class="container narrow">
+      <h2 id="h-near">Prayer times near me in the UK</h2>
+      <p>Press Use my location in the tool above to see prayer times near you. The page finds the nearest UK city, calculates Fajr, Dhuhr, Asr (Standard and Hanafi), Maghrib and Isha for your coordinates, and keeps the location on your device. You can also type your town or pick a city. For Friday prayer near you, Jumu&#8217;ah is prayed in the Dhuhr window, so the Dhuhr time shows when it opens and your mosque sets the khutbah time.</p>
+      <h3 class="pt-st-title">Today's times, prayer by prayer</h3><ul class="pt-citylinks"><li><a href="/prayer-times/fajr-time/">Fajr time</a></li><li><a href="/prayer-times/dhuhr-time/">Dhuhr time</a></li><li><a href="/prayer-times/asr-time/">Asr time</a></li><li><a href="/prayer-times/maghrib-time/">Maghrib time</a></li><li><a href="/prayer-times/isha-time/">Isha time</a></li><li><a href="/prayer-times/ramadan-2027/">Ramadan 2027 timetable</a></li></ul>
+    </div>
+  </section>
+
   <section class="section section-tint" aria-labelledby="h-why">
     <div class="container narrow">
       <h2 id="h-why">Why UK prayer times are harder than most</h2>

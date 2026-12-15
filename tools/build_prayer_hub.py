@@ -120,6 +120,14 @@ BODY = f'''
     </div>
   </section>
 
+  <section class="section" aria-labelledby="h-byprayer">
+    <div class="container narrow">
+      <h2 id="h-byprayer">Today's times, prayer by prayer</h2>
+      <p>Looking for one prayer? These pages show today's time for UK and US cities, refreshed daily, with how that prayer changes through the year.</p>
+      <ul class="pt-citylinks"><li><a href="/prayer-times/fajr-time/">Fajr time</a></li><li><a href="/prayer-times/dhuhr-time/">Dhuhr time</a></li><li><a href="/prayer-times/asr-time/">Asr time</a></li><li><a href="/prayer-times/maghrib-time/">Maghrib time</a></li><li><a href="/prayer-times/isha-time/">Isha time</a></li><li><a href="/prayer-times/ramadan-2027/">Ramadan 2027 timetable</a></li></ul>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="h-how">
     <div class="container narrow">
       <h2 id="h-how">How a prayer time calculator works</h2>
