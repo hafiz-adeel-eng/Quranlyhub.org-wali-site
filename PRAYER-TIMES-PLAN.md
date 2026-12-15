@@ -1,6 +1,6 @@
 # Prayer times section: structure, demand data, ranking chances
 
-Status (15 Dec 2026): hub `/prayer-times/` and USA page `/prayer-times/usa/` are built and committed on the dev branch. **Not published** to `main` yet.
+Status (15 Dec 2026): hub `/prayer-times/` and USA page `/prayer-times/usa/` are **live** on www (commit d308e47 on `main`).
 Skills used: `free-tools` (tool scope, MVP, lead path), `site-architecture` (hub and spoke, URL = breadcrumb), `programmatic-seo` (Locations playbook, thin-page rule), `schema`, `copywriting` + `ai-tells`, `ai-seo`, `cro`, `content-strategy` (keyword map).
 
 ## Structure
@@ -43,3 +43,11 @@ Observed weakness: the pages disagree. For Birmingham on 13 Dec the snippets sho
 ## Open items
 - USA page not yet checked for hreflang (not needed until another English-language country page exists).
 - No Search Console data yet for the new URLs; fill the impressions column in `KEYWORD-MAP.md` after 4 to 8 weeks.
+
+## Deployed (15 Dec 2026)
+- `main` had moved on since the November bundle (Australia pages, global home, AUD pricing, 24 Dutch city pages under `/nl/gebedstijden/`, a Prayer Times header dropdown). The dev-branch `site/` folder is therefore **stale**; do not sync it over `main`.
+- What was done instead: started from `origin/main`, copied `prayer-times/assets/`, rebuilt both pages from main's current shell (`tools/build_prayer_page.py`, `tools/build_prayer_hub.py`), ran `tools/add_prayer_links.py` (adds "All countries" and "United States" to the header dropdown, a footer link, a free-resources card, a salah-guide link, sitemap and llms.txt lines). The diff was additive only (280 insertions, 2 `lastmod` edits).
+- Flow: push to branch `prayer-preview` (preview deployment, 8 of 8 URLs 200), then the same commit to `main`.
+- Live checks: both pages and assets 200, USA tool renders and switches city in a mobile browser, hub has no horizontal overflow, all 88 sitemap URLs return 200.
+- The hub lists the USA and the Netherlands (Dutch section built separately). The UK is not built.
+- Rollback: Cloudflare Pages > quranlyhub-org > Deployments > previous production deployment > Rollback (previous commit `c9529db`).

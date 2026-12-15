@@ -14,6 +14,16 @@ for f in glob.glob(f'{SITE}/**/index.html', recursive=True) + [f'{SITE}/404.html
         open(f, 'w', encoding='utf8').write(s[:i] + s[i:].replace(FOOT_OLD, FOOT_NEW, 1)); n += 1
 print('footers updated:', n)
 
+# header "Prayer Times" dropdown (added to every page by the Dutch work): put the hub and USA first
+HEAD_OLD = '          <a href="/nl/gebedstijden/" hreflang="nl">Gebedstijden Nederland</a>'
+HEAD_NEW = '          <a href="/prayer-times/">All countries</a>\n          <a href="/prayer-times/usa/">United States</a>\n' + HEAD_OLD
+h = 0
+for f in glob.glob(f'{SITE}/**/*.html', recursive=True):
+    s = open(f, encoding='utf8').read()
+    if HEAD_OLD in s and '<a href="/prayer-times/usa/">United States</a>' not in s:
+        open(f, 'w', encoding='utf8').write(s.replace(HEAD_OLD, HEAD_NEW, 1)); h += 1
+print('header dropdowns updated:', h)
+
 ARROW = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>'
 CARD = f'''        <article class="card">
           <h3 class="card-title">Prayer Times by Country</h3>
@@ -45,3 +55,9 @@ for loc, pr in (('https://www.quranlyhub.org/prayer-times/', '0.8'), ('https://w
 for loc in ('https://www.quranlyhub.org/free-resources/', 'https://www.quranlyhub.org/free-resources/how-to-pray-salah/'):
     s = re.sub(r'(<loc>' + re.escape(loc) + r'</loc>\s*<lastmod>)[^<]*', r'\g<1>2026-12-15', s)
 open(f, 'w', encoding='utf8').write(s); print('sitemap urls:', s.count('<loc>'))
+f = f'{SITE}/llms.txt'
+if os.path.exists(f):
+    t = open(f, encoding='utf8').read()
+    line = '- [Prayer times by country](https://www.quranlyhub.org/prayer-times/): free prayer times calculators, starting with the USA (91 cities) and the Netherlands (Dutch)\n'
+    if '/prayer-times/' not in t and '- [Free resources]' in t:
+        t = t.replace('- [Free resources]', line + '- [Free resources]', 1); open(f, 'w', encoding='utf8').write(t); print('llms.txt line added')

@@ -79,7 +79,8 @@ assert (SEA_J['maghrib'] - SEA_D['maghrib']) > (HOU_J['maghrib'] - HOU_D['maghri
 
 # ---------- shell from a built page ----------
 src = open(os.path.join(SITE, 'online-quran-classes-toronto', 'index.html'), encoding='utf8').read()
-head_fonts = src[src.index('<link rel="icon"'):src.index('<link rel="stylesheet" href="/styles-v3.css?v=49">') + len('<link rel="stylesheet" href="/styles-v3.css?v=49">')]
+_css = re.search(r'<link rel="stylesheet" href="/styles-v3\.css\?v=\d+">', src)
+head_fonts = src[src.index('<link rel="icon"'):_css.end()]
 header = src[src.index('<a class="skip-link"'):src.index('<div class="nav-backdrop" id="nav-backdrop" hidden></div>') + len('<div class="nav-backdrop" id="nav-backdrop" hidden></div>')]
 footer = src[src.index('<footer class="site-footer">'):]
 WA_OLD = 'I%20want%20to%20book%20a%20free%20Quran%20trial%20class%20in%20Canada.'

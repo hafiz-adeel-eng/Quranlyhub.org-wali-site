@@ -1,7 +1,7 @@
 """Build the prayer times hub: /prayer-times/index.html (country directory + shared explainers).
 Usage: python3 -I build_prayer_hub.py <site_dir>
 Numbers in the text come from the same engine the calculators use (site/prayer-times/assets/prayer-times.js)."""
-import sys, os, json, html, subprocess, datetime
+import sys, os, re, json, html, subprocess, datetime
 from zoneinfo import ZoneInfo
 
 SITE = sys.argv[1]
@@ -18,6 +18,11 @@ attr = lambda t: html.escape(t, quote=True)
 js = open(os.path.join(ASSETS, 'us-cities.js'), encoding='utf8').read()
 CITIES = {c[0]: c for c in json.loads(js[js.index('window.PT_CITIES = ') + len('window.PT_CITIES = '):].rstrip().rstrip(';'))}
 N_US = len(CITIES)
+NL_DIR = os.path.join(SITE, 'nl', 'gebedstijden')
+N_NL = len([d for d in os.listdir(NL_DIR) if os.path.isdir(os.path.join(NL_DIR, d))]) if os.path.isdir(NL_DIR) else 0
+assert N_NL > 0, 'Dutch section not found in site dir; build the hub against the current main tree'
+NL_CITIES = ['amsterdam', 'rotterdam', 'den-haag', 'utrecht']
+assert all(os.path.exists(os.path.join(NL_DIR, c, 'index.html')) for c in NL_CITIES)
 
 NODE = r'''
 const E=require(require('path').resolve(process.argv[1]));const rows=JSON.parse(require('fs').readFileSync(0,'utf8'));
@@ -46,7 +51,8 @@ rows = ''.join(f'<tr><th scope="row">{esc(n)}</th><td>{a}</td><td>{hm(fajr[k])}<
 
 # shell
 src = open(os.path.join(SITE, 'online-quran-classes-toronto', 'index.html'), encoding='utf8').read()
-head_fonts = src[src.index('<link rel="icon"'):src.index('<link rel="stylesheet" href="/styles-v3.css?v=49">') + len('<link rel="stylesheet" href="/styles-v3.css?v=49">')]
+_css = re.search(r'<link rel="stylesheet" href="/styles-v3\.css\?v=\d+">', src)
+head_fonts = src[src.index('<link rel="icon"'):_css.end()]
 header = src[src.index('<a class="skip-link"'):src.index('<div class="nav-backdrop" id="nav-backdrop" hidden></div>') + len('<div class="nav-backdrop" id="nav-backdrop" hidden></div>')]
 footer = src[src.index('<footer class="site-footer">'):]
 WA_OLD = 'I%20want%20to%20book%20a%20free%20Quran%20trial%20class%20in%20Canada.'; WA_NEW = 'I%20want%20to%20ask%20about%20a%20free%20Quran%20trial%20class.'
@@ -56,7 +62,7 @@ WA = 'https://wa.me/923439486140?text=Assalamu%20alaikum%2C%20' + WA_NEW
 
 FAQ = [
  ("Which countries have prayer times on this site?",
-  f"The United States has a full calculator with {N_US} cities. Other countries are not available yet."),
+  f"The United States has a calculator with {N_US} cities, in English. The Netherlands has {N_NL} city pages in Dutch, under Gebedstijden Nederland. Other countries are not available yet."),
  ("Why do two apps show different prayer times for the same city?",
   f"They use different settings. The calculation method sets the Fajr and Isha angles, and Asr has two readings of the shadow rule. Some apps also add safety minutes. In Dallas on 21 December, Fajr runs from {hm(fajr['isna'])} to {hm(fajr['mwl'])} to {hm(fajr['egypt'])} across just three methods."),
  ("Is a calculator as reliable as my masjid's timetable?",
@@ -90,15 +96,20 @@ BODY = f'''
     <div class="container">
       <p class="eyebrow">Free prayer times calculator</p>
       <h1 id="pt-h1">Prayer Times by Country</h1>
-      <p class="lead">Pick a country to see today's Fajr, Dhuhr, Asr, Maghrib and Isha for its cities. Each calculator shows the next prayer, handles daylight saving time and prints a monthly timetable.</p>
+      <p class="lead">Pick a country to see today's Fajr, Dhuhr, Asr, Maghrib and Isha for its cities. Each page uses your city's own clock, so daylight saving time is already counted.</p>
       <ul class="pt-countries">
         <li class="pt-country">
           <h2 class="pt-country-name"><a href="/prayer-times/usa/">United States</a></h2>
           <p>{N_US} cities in six time zones. Starts with the ISNA method, follows each city's clock through daylight saving time, and lets you match your masjid with minute adjustments.</p>
           <a class="btn btn-primary" href="/prayer-times/usa/">Open USA prayer times</a>
         </li>
+        <li class="pt-country">
+          <h2 class="pt-country-name"><a href="/nl/gebedstijden/" hreflang="nl">Netherlands</a></h2>
+          <p>{N_NL} city pages in Dutch, from Amsterdam and Rotterdam to Den Haag and Utrecht, with a Qibla compass and a choice of 18°, 15° or 12° methods.</p>
+          <a class="btn btn-primary" href="/nl/gebedstijden/" hreflang="nl" lang="nl">Gebedstijden Nederland</a>
+        </li>
       </ul>
-      <p class="pt-hint">Other countries are not on this site yet.</p>
+      <p class="pt-hint">The United Kingdom and other countries are not on this site yet.</p>
     </div>
   </section>
 
@@ -113,7 +124,7 @@ BODY = f'''
   <section class="section section-tint" aria-labelledby="h-method">
     <div class="container narrow">
       <h2 id="h-method">Why the method changes the answer</h2>
-      <p>The method is the part people forget. It sets the Fajr and Isha angles, and a bigger angle means an earlier Fajr and a later Isha. Here is the same morning, 21 December in Dallas, under each of the five methods the calculators offer.</p>
+      <p>The method is the part people forget. It sets the Fajr and Isha angles, and a bigger angle means an earlier Fajr and a later Isha. Here is the same morning, 21 December in Dallas, under each of the five methods the USA calculator offers.</p>
       <div class="table-wrap"><table>
         <caption class="pt-sr">Fajr in Dallas on 21 December 2026 under five calculation methods</caption>
         <thead><tr><th scope="col">Method</th><th scope="col">Fajr angle</th><th scope="col">Fajr in Dallas</th></tr></thead>
