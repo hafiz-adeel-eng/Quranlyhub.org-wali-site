@@ -7,8 +7,9 @@ import sys, os, re, json, html, subprocess, datetime
 from zoneinfo import ZoneInfo
 
 SITE = sys.argv[1]
-DIR = os.path.join(SITE, 'free-resources', 'times-for-islamic-prayers-usa')
-URL = 'https://www.quranlyhub.org/free-resources/times-for-islamic-prayers-usa/'
+DIR = os.path.join(SITE, 'prayer-times', 'assets')          # shared tool files
+OUT = os.path.join(SITE, 'prayer-times', 'usa')
+URL = 'https://www.quranlyhub.org/prayer-times/usa/'
 TITLE = 'Times for Islamic Prayers Today in the USA | QuranlyHub'
 DESC = "Free Islamic prayer times for any US city. See today's Fajr, Dhuhr, Asr, Maghrib and Isha, the next prayer countdown and a printable monthly timetable."
 UPDATED = '15 December 2026'
@@ -158,8 +159,8 @@ ld = {"@context": "https://schema.org", "@graph": [
      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "QuranlyHub", "url": "https://www.quranlyhub.org/"}},
     {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.quranlyhub.org/"},
-        {"@type": "ListItem", "position": 2, "name": "Free Resources", "item": "https://www.quranlyhub.org/free-resources/"},
-        {"@type": "ListItem", "position": 3, "name": "Times for Islamic Prayers in the USA", "item": URL}]},
+        {"@type": "ListItem", "position": 2, "name": "Prayer Times", "item": "https://www.quranlyhub.org/prayer-times/"},
+        {"@type": "ListItem", "position": 3, "name": "USA", "item": URL}]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
 ]}
 
@@ -324,9 +325,9 @@ BODY = f'''
     </div>
   </section>
 </main>
-<script src="prayer-times.js"></script>
-<script src="us-cities.js"></script>
-<script src="prayer-tool.js"></script>
+<script src="/prayer-times/assets/prayer-times.js"></script>
+<script src="/prayer-times/assets/us-cities.js"></script>
+<script src="/prayer-times/assets/prayer-tool.js"></script>
 '''
 
 page = f'''<!DOCTYPE html>
@@ -345,7 +346,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:image" content="https://www.quranlyhub.org/images/hero-com-v2.webp">
 <meta name="theme-color" content="#0F1B3D">
 {head_fonts}
-<link rel="stylesheet" href="prayer-tool.css?v=1">
+<link rel="stylesheet" href="/prayer-times/assets/prayer-tool.css?v=1">
 <script type="application/ld+json">
 {json.dumps(ld, indent=2, ensure_ascii=False)}
 </script>
@@ -354,13 +355,13 @@ page = f'''<!DOCTYPE html>
 {header}
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <div class="container">
-    <a href="/">Home</a><span aria-hidden="true">/</span><a href="/free-resources/">Free Resources</a><span aria-hidden="true">/</span><span aria-current="page">Times for Islamic Prayers</span>
+    <a href="/">Home</a><span aria-hidden="true">/</span><a href="/prayer-times/">Prayer Times</a><span aria-hidden="true">/</span><span aria-current="page">USA</span>
   </div>
 </nav>
 {BODY}
 {footer}'''
 
 # the shell footer ends with the shared script block; our tool scripts sit before it so they run first
-os.makedirs(DIR, exist_ok=True)
-open(os.path.join(DIR, 'index.html'), 'w', encoding='utf8').write(page)
+os.makedirs(OUT, exist_ok=True)
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(page)
 print('built', len(page), 'bytes; clamp(Jun):', clamp_jun, 'gap_fajr', gap_fajr, 'gap_asr', gap_asr)

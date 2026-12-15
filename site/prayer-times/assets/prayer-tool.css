@@ -191,3 +191,13 @@
   #pt-print th:first-child, #pt-print td:first-child { text-align: left; }
   #pt-print thead th { border-bottom: 2px solid #000; }
 }
+
+/* ---------- hub: country cards ---------- */
+.pt-countries { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.pt-country { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 20px; background: #fff; border: 1px solid var(--pt-line); border-radius: 18px; box-shadow: 0 1px 2px rgba(20, 33, 61, .05), 0 10px 28px rgba(20, 33, 61, .07); }
+.pt-country p { margin: 0; color: var(--pt-text); }
+.pt-country-name { margin: 0; font-size: 1.3rem; }
+.pt-country-name a { color: var(--pt-night); text-decoration: none; }
+.pt-country-name a:hover { color: var(--pt-indigo-dark); text-decoration: underline; }
+.pt-country .btn { margin-top: auto; }
+.pt-hero > .container > .pt-hint { margin-top: 14px; }

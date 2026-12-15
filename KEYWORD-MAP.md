@@ -30,5 +30,9 @@ Built with the `content-strategy` and `programmatic-seo` skills. No search-volum
 | Adults | `/quran-classes-for-adults-in-canada/` | quran classes for adults in canada | commercial | consideration | Home | Medium | |
 | New Muslims | `/quran-classes-for-new-muslims/` | quran classes for new muslims | commercial | awareness | Home | Medium | |
 | Female teacher | `/female-quran-teacher-canada/` | female quran teacher canada | commercial | consideration | Home | Medium | |
+| Prayer times hub | `/prayer-times/` | prayer times | informational | awareness | Home | High | |
+| Prayer times USA | `/prayer-times/usa/` | times for islamic prayers | informational | awareness | Prayer times hub | High | |
 
 Cannibalization rule: a city page owns "online quran classes <city>"; a hub owns the province phrase; the home page owns "quran classes near me in canada". The kids, adults, new-Muslim and female-teacher pages are audience pages and do not target any city phrase. If Search Console shows a hub and a city page trading places on one query, add a link from the weaker page to the stronger one and trim the overlap.
+
+Prayer times: the hub owns the generic "prayer times" and method explainer, the USA page owns "times for islamic prayers" and US city intent. City pages (phase 2) own "prayer times <city>". See PRAYER-TIMES-PLAN.md.
