@@ -27,11 +27,12 @@ SHORT = {k: ALL[k][1] for k in ALL}; SHORT['new-york-ny'] = 'New York'
 
 NODE = r'''
 const E=require(require('path').resolve(process.argv[1]));const rows=JSON.parse(require('fs').readFileSync(0,'utf8'));
-console.log(JSON.stringify(rows.map(r=>{const [y,m,d,lat,lon,tz,method,asr]=r;return E.compute(y,m,d,lat,lon,tz,{method,asr});})));
+console.log(JSON.stringify(rows.map(r=>{const [y,m,d,lat,lon,tz,method,asr,hl]=r;return E.compute(y,m,d,lat,lon,tz,{method,asr,hl});})));
 '''
 def off(cid, y, m, d): return datetime.datetime(y, m, d, 12, tzinfo=ZoneInfo(ALL[cid][5])).utcoffset().total_seconds() / 3600
-def run(reqs):
-    rows = [[y, m, d, ALL[c][3], ALL[c][4], off(c, y, m, d), meth, asr] for c, (y, m, d), meth, asr in reqs]
+def HL(c, hl): return hl or ('seventh' if ALL[c][5] == 'Europe/London' else 'angle')
+def run(reqs, hl=None):
+    rows = [[y, m, d, ALL[c][3], ALL[c][4], off(c, y, m, d), meth, asr, HL(c, hl)] for c, (y, m, d), meth, asr in reqs]
     return json.loads(subprocess.run(['node', '-e', NODE, os.path.join(ASSETS, 'prayer-times.js')], input=json.dumps(rows), capture_output=True, text=True, check=True).stdout)
 _cache = {}
 def T(c, d, meth=None, asr='standard'):
@@ -47,16 +48,19 @@ def durs(h): m = round(h * 60); return f"{m // 60} h {m % 60:02d} min"
 def mins(h): return round(h * 60)
 DEC, JUN, TODAY, R1, R30 = (2026, 12, 21), (2027, 6, 21), (2026, 12, 15), (2027, 2, 8), (2027, 3, 8)
 
-def windows(cid):
+def HLATTR(c): return ' data-hl="seventh"' if ALL[c][5] == 'Europe/London' else ''
+def windows(cid, hl='angle'):
     days = [datetime.date(2027, 1, 1) + datetime.timedelta(i) for i in range(365)]
-    res = run([(cid, (d.year, d.month, d.day), 'mwl', 'standard') for d in days]); fa, ia = [], []
+    res = run([(cid, (d.year, d.month, d.day), 'mwl', 'standard') for d in days], hl); fa, ia = [], []
     for d, r in zip(days, res):
         night = (r['sunrise'] - r['sunset']) % 24
-        if abs((r['sunrise'] - r['fajr']) % 24 - 18 / 60 * night) < 0.02: fa.append(d)
-        if abs((r['isha'] - r['sunset']) % 24 - 17 / 60 * night) < 0.02: ia.append(d)
+        fq, iq = (1 / 7, 1 / 7) if hl == 'seventh' else (18 / 60, 17 / 60)
+        if abs((r['sunrise'] - r['fajr']) % 24 - fq * night) < 0.02: fa.append(d)
+        if abs((r['isha'] - r['sunset']) % 24 - iq * night) < 0.02: ia.append(d)
     assert fa and ia and all((b - a).days == 1 for a, b in zip(fa, fa[1:])) and all((b - a).days == 1 for a, b in zip(ia, ia[1:]))
     return fa, ia
 WIN = {c: windows(c) for c in ('london', 'glasgow', 'birmingham')}
+WIN7 = {c: windows(c, 'seventh') for c in ('london', 'glasgow', 'birmingham')}
 dstr = lambda d: f"{d.day} {d.strftime('%B')}"
 blk = lambda l: f"{dstr(l[0])} to {dstr(l[-1])}"
 
@@ -97,7 +101,7 @@ def live_table(prayer, ids, label, link_map, methname):
     body = ''
     for c in ids:
         r, rh = T(c, TODAY), T(c, TODAY, asr='hanafi')
-        body += (f'<tr data-lat="{ALL[c][3]}" data-lon="{ALL[c][4]}" data-tz="{ALL[c][5]}" data-method="{METHOD[c]}"><th scope="row"><a href="{link_map[c]}">{esc(SHORT[c])}</a></th>'
+        body += (f'<tr data-lat="{ALL[c][3]}" data-lon="{ALL[c][4]}" data-tz="{ALL[c][5]}" data-method="{METHOD[c]}"{HLATTR(c)}><th scope="row"><a href="{link_map[c]}">{esc(SHORT[c])}</a></th>'
                  + ''.join(f'<td data-k="{k}">{val(r, rh, k)}</td>' for k, _ in cols) + '</tr>')
     return (f'<h3 class="pt-st-title">{label}</h3><div class="table-wrap"><table class="pt-today"><caption class="pt-sr">{label}</caption><thead>{head}</thead><tbody>{body}</tbody></table></div>'
             f'<p class="table-note">{methname}. Times are for the city centre and rounded to the minute.</p>')
@@ -132,7 +136,7 @@ def shell(title, desc, canon, ld, crumb, body):
   </div>
 </nav>
 {body}
-<script src="/prayer-times/assets/prayer-times.js?v=2"></script>
+<script src="/prayer-times/assets/prayer-times.js?v=3"></script>
 <script src="/prayer-times/assets/prayer-today.js"></script>
 {footer}'''
 
@@ -173,7 +177,7 @@ P('fajr-time', name='Fajr', title='Fajr Time Today: UK and USA Cities | QuranlyH
    ('How Fajr time changes through the year', [
      f"Fajr moves a long way between December and June, and further the further north you are. London goes from {hm(T(L, DEC)['fajr'])} on 21 December to {hm(T(L, JUN)['fajr'])} on 21 June, on a clock that has gone forward one hour. Glasgow goes from {hm(T(G, DEC)['fajr'])} to {hm(T(G, JUN)['fajr'])}. Houston, much further south, goes from {hm(T(H, DEC)['fajr'])} to {hm(T(H, JUN)['fajr'])}, and New York from {hm(T(NY, DEC)['fajr'])} to {hm(T(NY, JUN)['fajr'])}."]),
    ('Fajr time in the UK summer', [
-     f"In the UK the sun does not sink 18° below the horizon in the middle of summer, so a Fajr found by angle does not exist. In London this lasts {len(WIN['london'][0])} days, from {blk(WIN['london'][0])}, and in Glasgow {len(WIN['glasgow'][0])} days, from {blk(WIN['glasgow'][0])}. During those days our calculator takes a share of the night equal to the angle divided by 60, the common angle-based rule. Many UK mosques publish a fixed or agreed Fajr for the same weeks, so use your mosque's timetable if it has one."]),
+     f"In the UK the sun does not sink 18° below the horizon in the middle of summer, so a Fajr found by angle does not exist. In London this lasts {len(WIN['london'][0])} days, from {blk(WIN['london'][0])}, and in Glasgow {len(WIN['glasgow'][0])} days, from {blk(WIN['glasgow'][0])}. On the UK pages our calculator then uses the one-seventh-of-the-night rule, which applies to Fajr in London from {blk(WIN7['london'][0])} and in Glasgow from {blk(WIN7['glasgow'][0])}: the night is divided by seven and Fajr is placed one part before sunrise. You can switch to the angle-based rule in the tool's Settings. Many UK mosques publish a fixed or agreed Fajr for the same weeks, so use your mosque's timetable if it has one."]),
    ('Fajr time in Ramadan 2027', [
      f"Suhoor ends when Fajr starts. On 8 February 2027, the expected first day of Ramadan, Fajr is at {hm(T(L, R1)['fajr'])} in London, {hm(T(B, R1)['fajr'])} in Birmingham, {hm(T(NY, R1)['fajr'])} in New York and {hm(T(H, R1)['fajr'])} in Houston. The full list is on the <a href=\"/prayer-times/ramadan-2027/\">Ramadan 2027 timetable</a>."]),
   ],
@@ -261,7 +265,7 @@ P('isha-time', name='Isha', title='Isha Time Today: UK and USA Cities | QuranlyH
      "Scholars differ on when Isha ends, with views including midnight or the half of the night. Ask your imam, because a calculator can only give when it starts."]),
    ('How late is Isha in summer?', [
      f"Isha is late in northern cities in June. London's is {hm(T(L, JUN)['isha'])} on 21 June, Glasgow's {hm(T(G, JUN)['isha'])}, Chicago's {hm(T(CH, JUN)['isha'])} and New York's {hm(T(NY, JUN)['isha'])}. In Houston it is {hm(T(H, JUN)['isha'])}. In December it is {hm(T(L, DEC)['isha'])} in London, {hm(T(G, DEC)['isha'])} in Glasgow and {hm(T(H, DEC)['isha'])} in Houston.",
-     f"In the UK summer the 17° angle is not reached. In London, Isha comes from the night-fraction rule for {len(WIN['london'][1])} days, from {blk(WIN['london'][1])}, and in Glasgow for {len(WIN['glasgow'][1])} days, from {blk(WIN['glasgow'][1])}. Many UK mosques use a fixed or agreed Isha in those weeks."]),
+     f"In the UK summer the 17° angle is not reached. The UK pages use the one-seventh-of-the-night rule for Isha: in London for {len(WIN7['london'][1])} days, from {blk(WIN7['london'][1])}, and in Glasgow for {len(WIN7['glasgow'][1])} days, from {blk(WIN7['glasgow'][1])}. Isha is placed one-seventh of the night after sunset, and you can switch to the angle-based rule in Settings. Many UK mosques use a fixed or agreed Isha in those weeks."]),
    ('Isha time and Ramadan', [
      f"Taraweeh is prayed after Isha. On 8 February 2027, the expected first day of Ramadan, Isha is {hm(T(L, R1)['isha'])} in London, {hm(T(B, R1)['isha'])} in Birmingham, {hm(T(NY, R1)['isha'])} in New York and {hm(T(H, R1)['isha'])} in Houston. See the <a href=\"/prayer-times/ramadan-2027/\">Ramadan 2027 timetable</a>."]),
   ],

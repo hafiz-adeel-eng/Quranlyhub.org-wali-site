@@ -26,7 +26,7 @@ const E=require(require('path').resolve(process.argv[1]));const rows=JSON.parse(
 console.log(JSON.stringify(rows.map(r=>{const [y,m,d,lat,lon,tz,method,asr,hl]=r;return E.compute(y,m,d,lat,lon,tz,{method,asr,hl});})));
 '''
 def off(y, m, d): return datetime.datetime(y, m, d, 12, tzinfo=TZ).utcoffset().total_seconds() / 3600
-def run(reqs, hl=None):
+def run(reqs, hl='seventh'):
     rows = [[y, m, d, CITIES[c][3], CITIES[c][4], off(y, m, d), meth, asr, hl] for c, (y, m, d), meth, asr in reqs]
     out = subprocess.run(['node', '-e', NODE, os.path.join(ASSETS, 'prayer-times.js')], input=json.dumps(rows), capture_output=True, text=True, check=True).stdout
     return json.loads(out)
@@ -56,25 +56,27 @@ for cid in FIRST:
     D[cid]['kar_d13'] = run([(cid, DATES['d13'], 'karachi', 'standard')])[0]
     D[cid]['han_d13'] = run([(cid, DATES['d13'], 'mwl', 'hanafi')])[0]
 
-# ---- high-latitude windows: days in 2027 on which Fajr / Isha come from the night-fraction rule instead of the angle ----
-def windows(cid):
+# ---- high-latitude windows: days in 2027 on which Fajr / Isha come from the one-seventh-of-the-night rule instead of the angle ----
+def windows(cid, hl='angle'):
     start = datetime.date(2027, 1, 1); days = [start + datetime.timedelta(i) for i in range(365)]
-    res = run([(cid, (d.year, d.month, d.day), 'mwl', 'standard') for d in days])
+    res = run([(cid, (d.year, d.month, d.day), 'mwl', 'standard') for d in days], hl)
     fa, ia = [], []
     for d, r in zip(days, res):
         night = (r['sunrise'] - r['sunset']) % 24
-        if abs((r['sunrise'] - r['fajr']) % 24 - 18 / 60 * night) < 0.02: fa.append(d)
-        if abs((r['isha'] - r['sunset']) % 24 - 17 / 60 * night) < 0.02: ia.append(d)
+        fq, iq = (1 / 7, 1 / 7) if hl == 'seventh' else (18 / 60, 17 / 60)
+        if abs((r['sunrise'] - r['fajr']) % 24 - fq * night) < 0.02: fa.append(d)
+        if abs((r['isha'] - r['sunset']) % 24 - iq * night) < 0.02: ia.append(d)
     return fa, ia
-W = {}
+W = {}; WANG = {}
 for cid in FIRST:
-    fa, ia = windows(cid)
+    WANG[cid] = windows(cid, 'angle')
+    fa, ia = windows(cid, 'seventh')
     for lst in (fa, ia):   # one continuous summer block expected
         assert lst and all((b - a).days == 1 for a, b in zip(lst, lst[1:])), (cid, 'not one block')
     W[cid] = (fa, ia)
-LS = run([('london', DATES['jun'], 'mwl', 'standard')], 'seventh')[0]
-LA = D['london']['jun']
-assert LS['fajr'] > LA['fajr'] + 0.5 and LS['isha'] < LA['isha'] - 0.5   # 1/7 rule is later Fajr, earlier Isha than the default
+LS = D['london']['jun']
+LA = run([('london', DATES['jun'], 'mwl', 'standard')], 'angle')[0]
+assert LS['fajr'] > LA['fajr'] + 0.5 and LS['isha'] < LA['isha'] - 0.5   # 1/7 rule: later Fajr, earlier Isha than the angle rule
 def blk(l): return f"{dstr(l[0])} to {dstr(l[-1])}"
 
 # ---- Qibla ----
@@ -131,7 +133,7 @@ tool_html = usa[usa.index('<div class="pt-tool" id="pt-tool">'):usa.index('<deta
 month_html = usa[usa.index('<details class="pt-card pt-month" id="pt-month">'):]
 month_html = month_html[:month_html.index('</details>') + len('</details>')]
 assert 'Type a city, such as Dallas' in tool_html
-CFG_JS = json.dumps({"method": "mwl", "dualAsr": True, "defaultCity": "birmingham", "key": "pt.uk.v1", "tz": "Europe/London", "chips": CHIPS})
+CFG_JS = json.dumps({"method": "mwl", "dualAsr": True, "defaultCity": "birmingham", "key": "pt.uk.v1", "hl": "seventh", "tz": "Europe/London", "chips": CHIPS})
 
 def faq_html(faqs):
     out = []
@@ -173,7 +175,7 @@ P['birmingham'] = dict(county='West Midlands', title='Birmingham Prayer Times To
    ('Birmingham prayer times through the year', [
      f"Birmingham sits at 52.5°N. On 21 December the day is {dur(day(bi['dec']))} long, with Fajr at {hm(bi['dec']['fajr'])} and Maghrib at {hm(bi['dec']['maghrib'])}. By 21 June the day is {dur(day(bi['jun']))}, and the clocks, which go forward on 28 March 2027, show sunrise at {hm(bi['jun']['sunrise'])} and Maghrib at {hm(bi['jun']['maghrib'])}.",
      f"The two Asr times are far apart in winter. On 21 December, Standard Asr is {hm(bi['dec']['asr'])} and Hanafi Asr is {hm(D['birmingham']['han_dec']['asr'])}, a gap of {round((D['birmingham']['han_dec']['asr'] - bi['dec']['asr']) * 60)} minutes. Most Birmingham timetables show one or the other, so look at which your mosque follows before relying on a time.",
-     f"From {blk(W['birmingham'][0])} Fajr cannot be found by the 18° angle at this latitude, and from {blk(W['birmingham'][1])} the same is true for Isha at 17°. During those weeks the calculator uses the night-fraction rule, described on the UK page, and many Birmingham mosques follow a fixed or local decision instead."]),
+     f"From {blk(WANG['birmingham'][0])} Fajr cannot be found by the 18° angle at this latitude, and from {blk(WANG['birmingham'][1])} the same is true for Isha at 17°. The calculator uses the one-seventh-of-the-night rule for Fajr from {blk(W['birmingham'][0])} and for Isha from {blk(W['birmingham'][1])}, described on the UK page, and many Birmingham mosques follow a fixed or local decision instead."]),
    ('How these Birmingham times were checked', [
      f"On 13 December 2026 a published Tawkit timetable for Birmingham lists Fajr at 06:03, sunrise at 08:10, Dhuhr at 12:02, Asr at 13:38, Maghrib at 15:54 and Isha at 17:54. The Muslim World League setting used here gives {hm24(bi['d13']['fajr'])}, {hm24(bi['d13']['sunrise'])}, {hm24(bi['d13']['dhuhr'])}, {hm24(bi['d13']['asr'])}, {hm24(bi['d13']['maghrib'])} and {hm24(bi['d13']['isha'])}, so it agrees to within a minute on every prayer. Another published Birmingham timetable lists Fajr at 06:28 for that day, so published times do differ, and the method setting matters."]),
    ('Qibla from Birmingham', [
@@ -197,7 +199,7 @@ P['london'] = dict(county='Greater London', title='London Prayer Times Today (Fa
    ('London prayer times through the year', [
      f"London is the southernmost of the first eight UK cities here, at 51.5°N, and has the smallest seasonal swing of them. Its day grows from {dur(day(lo['dec']))} on 21 December to {dur(day(lo['jun']))} on 21 June, a gain of {round((day(lo['jun']) - day(lo['dec'])) * 60)} minutes, against {round((day(g['jun']) - day(g['dec'])) * 60)} minutes in Glasgow.",
      f"Maghrib is {hm(lo['dec']['maghrib'])} on 21 December and {hm(lo['jun']['maghrib'])} on 21 June. Fajr is {hm(lo['dec']['fajr'])} in December. The central London calculation covers the whole city to within about two minutes, since London spans only about half a degree of longitude, and a mosque in Barking sees the sun a minute or two earlier than one in Ealing.",
-     f"From {blk(W['london'][0])} the 18° dawn angle is not reached in London and Fajr comes from the night-fraction rule, and from {blk(W['london'][1])} the same applies to Isha at 17°."]),
+     f"From {blk(WANG['london'][0])} the 18° dawn angle is not reached in London, and from {blk(WANG['london'][1])} the same applies to Isha at 17°. The one-seventh-of-the-night rule sets Fajr from {blk(W['london'][0])} and Isha from {blk(W['london'][1])}."]),
    ('Qibla from London', [
      f"The Qibla from London is {Q['london'][0]:.1f}° clockwise from true north, {art(compass(Q['london'][0]))} {compass(Q['london'][0])} direction. The Kaaba is {miles('london')} miles ({round(Q['london'][1]):,} km) away. That is the figure normally quoted for London, about 119°, and it points well south of east, not the straight line east that a map suggests."]),
    ('Ramadan 2027 in London', [
@@ -219,7 +221,7 @@ P['bradford'] = dict(county='West Yorkshire', title='Bradford Prayer Times Today
    ('Bradford prayer times through the year', [
      f"Bradford is at 53.8°N, so its winter days are short and its summer nights are light. On 21 December the day is {dur(day(br['dec']))}, with Maghrib at {hm(br['dec']['maghrib'])}. On 21 June it is {dur(day(br['jun']))}, and Maghrib is {hm(br['jun']['maghrib'])}.",
      f"Dhuhr in Bradford comes about {abs(dh('bradford', 'manchester'))} minutes after Manchester's on the same day, because Bradford lies roughly half a degree further east. If you move between Yorkshire and the north-west, the difference is small but real.",
-     f"The summer gap is wide. Fajr comes from the night-fraction rule from {blk(W['bradford'][0])}, and Isha from {blk(W['bradford'][1])}. Mosques in this area often publish their own fixed times for those weeks."]),
+     f"The summer gap is wide. Fajr comes from the one-seventh-of-the-night rule from {blk(W['bradford'][0])}, and Isha from {blk(W['bradford'][1])}. Mosques in this area often publish their own fixed times for those weeks."]),
    ('Qibla from Bradford', [
      f"From Bradford the Qibla is {Q['bradford'][0]:.1f}° clockwise from true north, {compass(Q['bradford'][0])}, and the Kaaba is {miles('bradford')} miles ({round(Q['bradford'][1]):,} km) away."]),
    ('Ramadan 2027 in Bradford', [
@@ -231,7 +233,7 @@ P['bradford'] = dict(county='West Yorkshire', title='Bradford Prayer Times Today
    ("What time is Fajr in Bradford?", f"On 21 December Fajr in Bradford is {hm(br['dec']['fajr'])} with the Muslim World League setting, and sunrise is {hm(br['dec']['sunrise'])}."),
    ("What is the Asr time in Bradford for Hanafi?", f"On 21 December, Hanafi Asr is {hm(D['bradford']['han_dec']['asr'])} and Standard Asr is {hm(br['dec']['asr'])}. Both appear in the table on this page."),
    ("How long is the fast in Bradford in Ramadan 2027?", f"If Ramadan starts on 8 February, the first fast is about {dur(fast(br['r1']))}, and by 8 March about {dur(fast(br['r30']))}."),
-   ("Why do Bradford mosques sometimes disagree on Isha?", "Mosques choose their Isha angle, and in the summer many switch to a fixed time. This page shows both the angle-based time and the weeks where the night-fraction rule applies."),
+   ("Why do Bradford mosques sometimes disagree on Isha?", "Mosques choose their Isha angle, and in the summer many switch to a fixed time. This page shows the weeks where the one-seventh-of-the-night rule applies."),
   ])
 
 P['manchester'] = dict(county='Greater Manchester', title='Manchester Prayer Times Today (Fajr to Isha) | QuranlyHub',
@@ -239,7 +241,7 @@ P['manchester'] = dict(county='Greater Manchester', title='Manchester Prayer Tim
   lead="Today's Fajr, Dhuhr, Asr, Maghrib and Isha for Manchester, with Standard and Hanafi Asr, checked against a published Manchester mosque timetable.",
   sections=[
    ('Manchester prayer times through the year', [
-     f"Manchester is at 53.5°N. On 21 December the day is {dur(day(mn['dec']))}; Fajr is {hm(mn['dec']['fajr'])} and Maghrib {hm(mn['dec']['maghrib'])}. On 21 June it is {dur(day(mn['jun']))} and Maghrib is {hm(mn['jun']['maghrib'])}. In the weeks around the summer solstice the night is so short that Fajr and Isha are close: Fajr comes from the night-fraction rule from {blk(W['manchester'][0])}, and Isha from {blk(W['manchester'][1])}."]),
+     f"Manchester is at 53.5°N. On 21 December the day is {dur(day(mn['dec']))}; Fajr is {hm(mn['dec']['fajr'])} and Maghrib {hm(mn['dec']['maghrib'])}. On 21 June it is {dur(day(mn['jun']))} and Maghrib is {hm(mn['jun']['maghrib'])}. In the weeks around the summer solstice the night is so short that Fajr and Isha are close: Fajr comes from the one-seventh-of-the-night rule from {blk(W['manchester'][0])}, and Isha from {blk(W['manchester'][1])}."]),
    ('How these Manchester times were checked', [
      f"On 13 December 2026 the Manchester Central Mosque timetable, as shown in the Pillars app, lists Fajr at 06:06, sunrise at 08:17, Dhuhr at 12:03, Standard Asr at 13:34, Hanafi Asr at 14:03, Maghrib at 15:49 and Isha at 18:00. With the Muslim World League setting this page gives {hm24(mn['d13']['fajr'])}, {hm24(mn['d13']['sunrise'])}, {hm24(mn['d13']['dhuhr'])}, {hm24(mn['d13']['asr'])}, {hm24(D['manchester']['han_d13']['asr'])} and {hm24(mn['d13']['maghrib'])}, which match to within a minute. Isha is {hm24(mn['d13']['isha'])} under the Muslim World League and {hm24(D['manchester']['kar_d13']['isha'])} under the Karachi method, which uses 18° for Isha, so that mosque's Isha follows the Karachi angle. Switch the method under Settings to see it."]),
    ('Qibla from Manchester', [
@@ -262,7 +264,7 @@ P['luton'] = dict(county='Bedfordshire', title='Luton Prayer Times Today (Fajr t
   sections=[
    ('Luton prayer times through the year', [
      f"Luton lies about 30 miles north-west of central London, at 51.9°N, so its times follow London's closely. On 21 December Dhuhr is {hm(lu['dec']['dhuhr'])} in Luton and {hm(lo['dec']['dhuhr'])} in London, a difference of {abs(dh('luton', 'london'))} minutes, and Fajr is {hm(lu['dec']['fajr'])} against {hm(lo['dec']['fajr'])}. People who commute to London can use either page for planning, but the Luton page uses Luton's own coordinates.",
-     f"The day grows from {dur(day(lu['dec']))} on 21 December to {dur(day(lu['jun']))} on 21 June. Maghrib is {hm(lu['dec']['maghrib'])} in December and {hm(lu['jun']['maghrib'])} in June. Fajr comes from the night-fraction rule from {blk(W['luton'][0])}, and Isha from {blk(W['luton'][1])}."]),
+     f"The day grows from {dur(day(lu['dec']))} on 21 December to {dur(day(lu['jun']))} on 21 June. Maghrib is {hm(lu['dec']['maghrib'])} in December and {hm(lu['jun']['maghrib'])} in June. Fajr comes from the one-seventh-of-the-night rule from {blk(W['luton'][0])}, and Isha from {blk(W['luton'][1])}."]),
    ('Qibla from Luton', [
      f"The Qibla from Luton is {Q['luton'][0]:.1f}° clockwise from true north, {art(compass(Q['luton'][0]))} {compass(Q['luton'][0])} direction. The Kaaba is {miles('luton')} miles ({round(Q['luton'][1]):,} km) away."]),
    ('Ramadan 2027 in Luton', [
@@ -271,7 +273,7 @@ P['luton'] = dict(county='Bedfordshire', title='Luton Prayer Times Today (Fajr t
      "According to Luton Council's summary of the 2021 census, the borough had 74,191 Muslim residents, 32.9% of the population, up from 49,991 in 2011, an increase of 48.4%. For comparison, the council notes that Muslims were 6.5% of the population of England and Wales. With so many Luton families choosing different mosques and Asr rules, the table above shows both Asr times for every day."]),
   ],
   faqs=[
-   ("What time is Isha in Luton?", f"On 21 December Isha in Luton is {hm(lu['dec']['isha'])} with the Muslim World League setting, and on 21 June it is {hm(lu['jun']['isha'])}, or set by the night-fraction rule in the weeks above."),
+   ("What time is Isha in Luton?", f"On 21 December Isha in Luton is {hm(lu['dec']['isha'])} with the Muslim World League setting, and on 21 June it is {hm(lu['jun']['isha'])}, or set by the one-seventh-of-the-night rule in the weeks above."),
    ("Are Luton prayer times the same as London?", f"Almost. Dhuhr differs by about {abs(dh('luton', 'london'))} minutes in winter, and the other prayers by a minute or two. Use the Luton page for Luton's own numbers."),
    ("How long is the Ramadan fast in Luton in 2027?", f"About {dur(fast(lu['r1']))} at the start, if it begins on 8 February, and about {dur(fast(lu['r30']))} by 8 March."),
    ("Which Asr should I pray in Luton?", f"Follow your mosque. Standard Asr is {hm(lu['dec']['asr'])} on 21 December and Hanafi Asr is {hm(D['luton']['han_dec']['asr'])}."),
@@ -284,7 +286,7 @@ P['glasgow'] = dict(county='Scotland', title='Glasgow Prayer Times Today (Fajr t
    ('Glasgow prayer times through the year', [
      f"Glasgow is at 55.9°N, the furthest north of the first eight UK cities here, and the seasons show it. On 21 December the day is {dur(day(g['dec']))}, with sunrise at {hm(g['dec']['sunrise'])} and Maghrib at {hm(g['dec']['maghrib'])}. On 21 June it is {dur(day(g['jun']))}, a gain of {round((day(g['jun']) - day(g['dec'])) * 60)} minutes, against {round((day(lo['jun']) - day(lo['dec'])) * 60)} minutes in London.",
      f"Glasgow is also about 4° of longitude west of London, so the sun reaches it later. On 21 December Dhuhr is {hm(g['dec']['dhuhr'])} in Glasgow and {hm(lo['dec']['dhuhr'])} in London, {abs(dh('glasgow', 'london'))} minutes apart. A London timetable would be wrong for Glasgow by that much.",
-     f"The summer is the main challenge. Fajr comes from the night-fraction rule for {len(W['glasgow'][0])} days, {blk(W['glasgow'][0])}, and Isha for {len(W['glasgow'][1])} days, {blk(W['glasgow'][1])}. That is longer than in any of the English cities in this first group, and Scottish mosques often publish their own agreed times for those weeks."]),
+     f"The summer is the main challenge. Fajr comes from the one-seventh-of-the-night rule for {len(W['glasgow'][0])} days, {blk(W['glasgow'][0])}, and Isha for {len(W['glasgow'][1])} days, {blk(W['glasgow'][1])}. That is longer than in any of the English cities in this first group, and Scottish mosques often publish their own agreed times for those weeks."]),
    ('Qibla from Glasgow', [
      f"The Qibla from Glasgow is {Q['glasgow'][0]:.1f}° clockwise from true north, {art(compass(Q['glasgow'][0]))} {compass(Q['glasgow'][0])} direction, and the Kaaba is {miles('glasgow')} miles ({round(Q['glasgow'][1]):,} km) away."]),
    ('Ramadan 2027 in Glasgow', [
@@ -295,7 +297,7 @@ P['glasgow'] = dict(county='Scotland', title='Glasgow Prayer Times Today (Fajr t
   faqs=[
    ("What time is Fajr in Glasgow?", f"On 21 December Fajr in Glasgow is {hm(g['dec']['fajr'])} with the Muslim World League setting, and sunrise is {hm(g['dec']['sunrise'])}."),
    ("When is Maghrib in Glasgow in winter?", f"On 21 December Maghrib is {hm(g['dec']['maghrib'])}, the earliest of the first eight UK cities here, and Isha is {hm(g['dec']['isha'])}."),
-   ("What do Glasgow mosques do about Fajr and Isha in summer?", f"They vary. This page uses the night-fraction rule for {blk(W['glasgow'][0])} for Fajr and {blk(W['glasgow'][1])} for Isha, but many mosques follow a fixed or agreed time, so check yours."),
+   ("What do Glasgow mosques do about Fajr and Isha in summer?", f"They vary. This page uses the one-seventh-of-the-night rule for {blk(W['glasgow'][0])} for Fajr and {blk(W['glasgow'][1])} for Isha, but many mosques follow a fixed or agreed time, so check yours."),
    ("Why are Glasgow times later than London's on the clock?", f"Glasgow is about 4° of longitude further west, which delays the sun by about 16 minutes. Dhuhr on 21 December is {abs(dh('glasgow', 'london'))} minutes later."),
   ])
 
@@ -305,7 +307,7 @@ P['leicester'] = dict(county='Leicestershire', title='Leicester Prayer Times Tod
   sections=[
    ('Leicester prayer times through the year', [
      f"Leicester is in the East Midlands, at 52.6°N. On 21 December the day is {dur(day(le['dec']))}; Fajr is {hm(le['dec']['fajr'])}, Dhuhr {hm(le['dec']['dhuhr'])} and Maghrib {hm(le['dec']['maghrib'])}. On 21 June it is {dur(day(le['jun']))} and Maghrib is {hm(le['jun']['maghrib'])}.",
-     f"Compared with Birmingham, Leicester's Dhuhr is {abs(dh('leicester', 'birmingham'))} minutes earlier on 21 December, because it lies about 0.7° further east. Fajr comes from the night-fraction rule from {blk(W['leicester'][0])}, and Isha from {blk(W['leicester'][1])}."]),
+     f"Compared with Birmingham, Leicester's Dhuhr is {abs(dh('leicester', 'birmingham'))} minutes earlier on 21 December, because it lies about 0.7° further east. Fajr comes from the one-seventh-of-the-night rule from {blk(W['leicester'][0])}, and Isha from {blk(W['leicester'][1])}."]),
    ('Qibla from Leicester', [
      f"The Qibla from Leicester is {Q['leicester'][0]:.1f}° clockwise from true north, {art(compass(Q['leicester'][0]))} {compass(Q['leicester'][0])} direction. The Kaaba is {miles('leicester')} miles ({round(Q['leicester'][1]):,} km) away."]),
    ('Ramadan 2027 in Leicester', [
@@ -326,7 +328,7 @@ P['sheffield'] = dict(county='South Yorkshire', title='Sheffield Prayer Times To
   sections=[
    ('Sheffield prayer times through the year', [
      f"Sheffield is at 53.4°N. On 21 December the day is {dur(day(sh['dec']))}; sunrise is {hm(sh['dec']['sunrise'])} and Maghrib {hm(sh['dec']['maghrib'])}. On 21 June it is {dur(day(sh['jun']))}, with Maghrib at {hm(sh['jun']['maghrib'])}.",
-     f"Sheffield lies east of Manchester, across the Pennines, by about 0.8° of longitude, so Dhuhr is {abs(dh('sheffield', 'manchester'))} minutes earlier than Manchester's on 21 December ({hm(sh['dec']['dhuhr'])} against {hm(mn['dec']['dhuhr'])}). Fajr is {hm(sh['dec']['fajr'])} in Sheffield on that day. From {blk(W['sheffield'][0])} the calculator uses the night-fraction rule for Fajr, and from {blk(W['sheffield'][1])} for Isha."]),
+     f"Sheffield lies east of Manchester, across the Pennines, by about 0.8° of longitude, so Dhuhr is {abs(dh('sheffield', 'manchester'))} minutes earlier than Manchester's on 21 December ({hm(sh['dec']['dhuhr'])} against {hm(mn['dec']['dhuhr'])}). Fajr is {hm(sh['dec']['fajr'])} in Sheffield on that day. From {blk(W['sheffield'][0])} the calculator uses the one-seventh-of-the-night rule for Fajr, and from {blk(W['sheffield'][1])} for Isha."]),
    ('Qibla from Sheffield', [
      f"The Qibla from Sheffield is {Q['sheffield'][0]:.1f}° clockwise from true north, {art(compass(Q['sheffield'][0]))} {compass(Q['sheffield'][0])} direction, and the Kaaba is {miles('sheffield')} miles ({round(Q['sheffield'][1]):,} km) away."]),
    ('Ramadan 2027 in Sheffield', [
@@ -384,9 +386,9 @@ def page_shell(title, desc, canon, ld, crumbs, body, force=None):
 </nav>
 {body}
 <script>{cfg}</script>
-<script src="/prayer-times/assets/prayer-times.js?v=2"></script>
+<script src="/prayer-times/assets/prayer-times.js?v=3"></script>
 <script src="/prayer-times/assets/uk-cities.js"></script>
-<script src="/prayer-times/assets/prayer-tool.js?v=2"></script>
+<script src="/prayer-times/assets/prayer-tool.js?v=3"></script>
 {footer}'''
 
 HOME, PT, UKC = '<a href="/">Home</a>', '<a href="/prayer-times/">Prayer Times</a>', '<a href="/prayer-times/uk/">United Kingdom</a>'
@@ -481,7 +483,7 @@ def build_hub():
     faqs = [
      ("Which calculation method should I use in the UK?", f"This page starts with the Muslim World League angles (18° for Fajr, 17° for Isha). On 13 December 2026 they matched a published Birmingham timetable to the minute, and Manchester Central Mosque's Fajr, sunrise, Dhuhr, Asr and Maghrib as well. That mosque's Isha follows the Karachi method (18°), which you can pick under Settings. Your own mosque's timetable is the final guide."),
      ("Why does this page show two Asr times?", f"UK mosques split between the Standard reading (shadow equal to the object's height, the Shafi'i, Maliki and Hanbali view) and the Hanafi reading (twice the height). In Birmingham on 21 December they are {hm(D['birmingham']['dec']['asr'])} and {hm(bi_h['asr'])}, so both are shown for every day."),
-     ("What happens to Fajr and Isha in the UK summer?", f"In late spring and summer the sun does not sink far enough below the horizon for the 18° and 17° angles. In London this affects Fajr for {lo_f} days ({blk(W['london'][0])}), and in Glasgow for {gl_f} days ({blk(W['glasgow'][0])}). The calculator then takes a share of the night, the angle divided by 60, which is the common angle-based rule. Many UK mosques use a fixed or agreed time in those weeks."),
+     ("What happens to Fajr and Isha in the UK summer?", f"In late spring and summer the sun does not sink far enough below the horizon for the 18° and 17° angles. In London this affects Fajr for {lo_f} days ({blk(W['london'][0])}), and in Glasgow for {gl_f} days ({blk(W['glasgow'][0])}). The UK pages then use the one-seventh-of-the-night rule: the night is divided by seven and Fajr and Isha sit that far from sunrise and sunset. You can switch to the angle-based rule in Settings. Many UK mosques use a fixed or agreed time in those weeks."),
      ("When do the clocks change and how does that affect prayer times?", "In 2027 the UK clocks go forward on 28 March and back on 31 October. Prayer times follow the sun, so each prayer is shown one hour later on the clock in summer. The calculator uses the UK clock for each date, so the times are right either side of the change."),
      ("When does Ramadan 2027 start in the UK?", "Ramadan is expected to begin on Monday 8 February 2027, with Eid al-Fitr on 9 or 10 March. UK mosques differ: some follow a local moon sighting and may start on 9 February, and others follow calculation or an overseas announcement. Check your mosque's announcement in early February."),
      ("Does this page store my location?", "No. Everything is calculated in your browser. If you press Use my location, the coordinates stay on your device, and your city and settings are saved only in that browser."),
@@ -532,7 +534,7 @@ def build_hub():
       </table></div>
       <p class="table-note">Birmingham, 15 December 2026, Standard Asr. Maghrib is {hm(MS['mwl']['maghrib'])} under every method.</p>
       <p>Second, Asr. Many UK mosques follow the Hanafi reading, where Asr starts later. In Birmingham on 21 December Standard Asr is {hm(D['birmingham']['dec']['asr'])} and Hanafi Asr is {hm(bi_h['asr'])}. The tool shows both for every day, so you do not have to switch.</p>
-      <p>Third, summer. When the sun does not reach 18° below the horizon, Fajr cannot be measured by angle. In London that happens for Fajr from {blk(W['london'][0])}, and in Glasgow from {blk(W['glasgow'][0])}. This page uses the angle-based night-fraction rule for those days. The tool's Settings also offer the one-seventh-of-the-night rule, which many UK mosques use: the night from sunset to sunrise is divided by seven, and Fajr and Isha are placed that far from sunrise and sunset. On 21 June in London the default gives Fajr {hm(LA['fajr'])} and Isha {hm(LA['isha'])}, while one-seventh gives Fajr {hm(LS['fajr'])} and Isha {hm(LS['isha'])}. Mosques often publish a fixed time instead, so treat the summer weeks on any calculator as a guide.</p>
+      <p>Third, summer. When the sun does not reach 18° below the horizon, Fajr cannot be measured by angle. In London that happens for Fajr from {blk(WANG['london'][0])}, and in Glasgow from {blk(WANG['glasgow'][0])}. The UK pages use the one-seventh-of-the-night rule, which many UK mosques follow: the night from sunset to sunrise is divided by seven, and Fajr and Isha are placed that far from sunrise and sunset. In London it applies to Fajr from {blk(W['london'][0])} and to Isha from {blk(W['london'][1])}. The tool's Settings let you switch to the angle-based rule. On 21 June in London one-seventh gives Fajr {hm(LS['fajr'])} and Isha {hm(LS['isha'])}, while the angle-based rule gives Fajr {hm(LA['fajr'])} and Isha {hm(LA['isha'])}. Mosques often publish a fixed time instead, so treat the summer weeks on any calculator as a guide.</p>
     </div>
   </section>
 
@@ -540,7 +542,7 @@ def build_hub():
     <div class="container narrow">
       <h2 id="h-check">How the UK times were checked</h2>
       <p>On 13 December 2026, a published Tawkit timetable for Birmingham lists Fajr 06:03, Dhuhr 12:02, Asr 13:38, Maghrib 15:54 and Isha 17:54. The Muslim World League setting on this page gives {hm24(bm['fajr'])}, {hm24(bm['dhuhr'])}, {hm24(bm['asr'])}, {hm24(bm['maghrib'])} and {hm24(bm['isha'])}. Manchester Central Mosque's timetable, as shown in the Pillars app, lists Fajr 06:06, Dhuhr 12:03, Asr 13:34 and 14:03 (Hanafi), Maghrib 15:49 and Isha 18:00. This page gives {hm24(mc['fajr'])}, {hm24(mc['dhuhr'])}, {hm24(mc['asr'])} and {hm24(D['manchester']['han_d13']['asr'])}, {hm24(mc['maghrib'])}, and {hm24(D['manchester']['kar_d13']['isha'])} for Isha under the Karachi method.</p>
-      <p>We also compared sunrise and sunset for all {len(CITIES)} cities on six dates against an independent astronomy library. They agreed within half a minute. Where the angle can be reached, Fajr and Isha agreed within a fraction of a minute, and the summer weeks above follow the night-fraction rule by design.</p>
+      <p>We also compared sunrise and sunset for all {len(CITIES)} cities on six dates against an independent astronomy library. They agreed within half a minute. Where the angle can be reached, Fajr and Isha agreed within a fraction of a minute, and the summer weeks above follow the one-seventh-of-the-night rule by design.</p>
     </div>
   </section>
 

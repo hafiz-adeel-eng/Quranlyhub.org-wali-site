@@ -355,9 +355,9 @@ BODY = f'''
     </div>
   </section>
 </main>
-<script src="/prayer-times/assets/prayer-times.js?v=2"></script>
+<script src="/prayer-times/assets/prayer-times.js?v=3"></script>
 <script src="/prayer-times/assets/us-cities.js"></script>
-<script src="/prayer-times/assets/prayer-tool.js?v=2"></script>
+<script src="/prayer-times/assets/prayer-tool.js?v=3"></script>
 '''
 
 page = f'''<!DOCTYPE html>
