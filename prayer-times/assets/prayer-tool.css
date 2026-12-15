@@ -26,7 +26,7 @@
 
 .pt-tool {
   display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "find" "next" "times" "date" "settings";
+  grid-template-areas: "find" "next" "times" "qibla" "date" "settings";
   color: var(--pt-text);
 }
 .pt-card { background: var(--pt-card); border: 1px solid var(--pt-line); border-radius: 18px; box-shadow: 0 1px 2px rgba(20, 33, 61, .05), 0 10px 28px rgba(20, 33, 61, .07); }
@@ -35,6 +35,7 @@
 .pt-times { grid-area: times; padding: 6px 0; }
 .pt-date { grid-area: date; padding: 12px 14px; }
 .pt-settings { grid-area: settings; }
+.pt-qibla { grid-area: qibla; }
 
 .pt-col { display: contents; }
 @media (min-width: 980px) {
@@ -213,3 +214,26 @@
 .pt-citylinks a { display: inline-block; padding: 9px 16px; border: 1px solid var(--pt-line); border-radius: 999px; background: #fff; color: var(--pt-night); font-weight: 600; text-decoration: none; }
 .pt-citylinks a:hover, .pt-citylinks a:focus-visible { border-color: var(--pt-indigo); color: var(--pt-indigo-dark); }
 .pt-citylinks .is-here { background: var(--pt-night); color: #fff; border-color: var(--pt-night); }
+
+/* ---------- qibla ---------- */
+.pt-qibla { padding: 18px; }
+.pt-q-title { margin: 0 0 12px; font-size: 1.05rem; color: var(--pt-night); }
+.pt-q-body { display: grid; gap: 16px; grid-template-columns: 148px minmax(0, 1fr); align-items: center; }
+@media (max-width: 380px) { .pt-q-body { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } }
+.pt-compass { width: 148px; height: 148px; position: relative; }
+.pt-dial { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--pt-line); background: radial-gradient(circle at 50% 50%, #fff 0 58%, var(--pt-indigo-50) 100%); transition: transform .15s linear; }
+.pt-dial i { position: absolute; font-style: normal; font-size: .72rem; font-weight: 700; color: var(--pt-muted); }
+.pt-dial .n { top: 5px; left: 50%; transform: translateX(-50%); color: var(--pt-night); }
+.pt-dial .e { right: 8px; top: 50%; transform: translateY(-50%); }
+.pt-dial .s { bottom: 5px; left: 50%; transform: translateX(-50%); }
+.pt-dial .w { left: 8px; top: 50%; transform: translateY(-50%); }
+.pt-needle { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.pt-needle::before { content: ""; position: absolute; left: -3px; top: -56px; width: 6px; height: 56px; border-radius: 3px; background: linear-gradient(180deg, var(--pt-amber), var(--pt-indigo)); transform-origin: 50% 100%; }
+.pt-needle::after { content: ""; position: absolute; left: -9px; top: -70px; width: 18px; height: 18px; border-radius: 50%; background: var(--pt-amber); border: 3px solid var(--pt-night); }
+.pt-compass::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--pt-night); }
+.pt-compass.is-aligned .pt-dial { border-color: var(--pt-green); box-shadow: 0 0 0 4px rgba(14, 124, 90, .18); }
+.pt-q-deg { margin: 0; font-size: 1.6rem; font-weight: 800; color: var(--pt-night); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.pt-q-sub { margin: 4px 0 0; color: var(--pt-text); }
+.pt-q-live { margin-top: 10px; min-height: 44px; }
+.pt-q-note { margin: 8px 0 0; font-size: .8rem; color: var(--pt-muted); }
+.pt-q-aligned { color: var(--pt-green); font-weight: 700; }
