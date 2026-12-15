@@ -34,7 +34,7 @@
   }
 
   /* y, m (1-12), d: the calendar date at the place. tz: UTC offset in hours on that date (DST included).
-     opts: { method, asr: 'standard'|'hanafi' } . Returns hours after local midnight, or NaN. */
+     opts: { method, asr: 'standard'|'hanafi', hl: 'angle'|'seventh' } . Returns hours after local midnight, or NaN. */
   function compute(y, m, d, lat, lon, tz, opts) {
     var meth = METHODS[opts.method] || METHODS.isna;
     var jd = julian(y, m, d) - lon / (15 * 24);
@@ -64,15 +64,16 @@
     var out = {};
     for (var k in t) out[k] = t[k] + shift;
     /* High latitudes: if twilight never reaches the angle, or Fajr/Isha fall outside the night
-       fraction (angle/60 of the night), use the angle-based night portion. */
+       fraction, use a share of the night: angle/60 (angle-based, default) or 1/7 of the night. */
     var night = fix(out.sunrise - out.sunset, 24);
+    var share = function (angle) { return opts.hl === 'seventh' ? 1 / 7 : angle / 60; };
     if (meth.ishaMinutes) {
       out.isha = out.sunset + meth.ishaMinutes / 60;
     } else {
-      var ip = (meth.isha / 60) * night;
+      var ip = share(meth.isha) * night;
       if (isNaN(out.isha) || fix(out.isha - out.sunset, 24) > ip) out.isha = out.sunset + ip;
     }
-    var fp = (meth.fajr / 60) * night;
+    var fp = share(meth.fajr) * night;
     if (isNaN(out.fajr) || fix(out.sunrise - out.fajr, 24) > fp) out.fajr = out.sunrise - fp;
     out.maghrib = out.sunset;
     return out;

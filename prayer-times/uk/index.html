@@ -252,6 +252,9 @@
             <div class="pt-field"><label for="pt-method">Calculation method</label><select class="pt-select" id="pt-method"></select></div>
             <div class="pt-field"><label for="pt-asr">Asr calculation</label>
               <select class="pt-select" id="pt-asr"><option value="standard">Standard (Shafi'i, Maliki, Hanbali)</option><option value="hanafi">Hanafi</option></select></div>
+            <div class="pt-field"><label for="pt-hl">Far-north rule (long summer twilight)</label>
+              <select class="pt-select" id="pt-hl"><option value="angle">Angle-based (default)</option><option value="seventh">One-seventh of the night</option></select>
+              <p class="pt-hint">Only changes Fajr and Isha where twilight lasts all night, such as UK summers. Many UK mosques use one-seventh of the night.</p></div>
             <fieldset class="pt-field"><legend>Clock</legend>
               <div class="pt-seg"><button type="button" id="pt-h12" aria-pressed="true">12-hour</button><button type="button" id="pt-h24" aria-pressed="false">24-hour</button></div></fieldset>
             <fieldset class="pt-field"><legend>Fine-tune in minutes</legend>
@@ -332,7 +335,7 @@
       </table></div>
       <p class="table-note">Birmingham, 15 December 2026, Standard Asr. Maghrib is 3:53 pm under every method.</p>
       <p>Second, Asr. Many UK mosques follow the Hanafi reading, where Asr starts later. In Birmingham on 21 December Standard Asr is 1:40 pm and Hanafi Asr is 2:09 pm. The tool shows both for every day, so you do not have to switch.</p>
-      <p>Third, summer. When the sun does not reach 18° below the horizon, Fajr cannot be measured by angle. In London that happens for Fajr from 7 May to 6 August, and in Glasgow from 23 April to 21 August. This page uses the angle-based night-fraction rule for those days. Mosques often publish a fixed time instead, so treat the summer weeks on any calculator as a guide.</p>
+      <p>Third, summer. When the sun does not reach 18° below the horizon, Fajr cannot be measured by angle. In London that happens for Fajr from 7 May to 6 August, and in Glasgow from 23 April to 21 August. This page uses the angle-based night-fraction rule for those days. The tool's Settings also offer the one-seventh-of-the-night rule, which many UK mosques use: the night from sunset to sunrise is divided by seven, and Fajr and Isha are placed that far from sunrise and sunset. On 21 June in London the default gives Fajr 2:31 am and Isha 11:27 pm, while one-seventh gives Fajr 3:40 am and Isha 10:25 pm. Mosques often publish a fixed time instead, so treat the summer weeks on any calculator as a guide.</p>
     </div>
   </section>
 
@@ -389,9 +392,9 @@
 </main>
 
 <script>window.PT_CONFIG={"method": "mwl", "dualAsr": true, "defaultCity": "birmingham", "key": "pt.uk.v1", "tz": "Europe/London", "chips": ["london", "birmingham", "manchester", "bradford", "luton", "leicester", "glasgow", "sheffield", "leeds"]};</script>
-<script src="/prayer-times/assets/prayer-times.js"></script>
+<script src="/prayer-times/assets/prayer-times.js?v=2"></script>
 <script src="/prayer-times/assets/uk-cities.js"></script>
-<script src="/prayer-times/assets/prayer-tool.js"></script>
+<script src="/prayer-times/assets/prayer-tool.js?v=2"></script>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">

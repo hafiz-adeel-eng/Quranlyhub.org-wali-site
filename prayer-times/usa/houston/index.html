@@ -242,6 +242,9 @@
             <div class="pt-field"><label for="pt-method">Calculation method</label><select class="pt-select" id="pt-method"></select></div>
             <div class="pt-field"><label for="pt-asr">Asr calculation</label>
               <select class="pt-select" id="pt-asr"><option value="standard">Standard (Shafi'i, Maliki, Hanbali)</option><option value="hanafi">Hanafi</option></select></div>
+            <div class="pt-field"><label for="pt-hl">Far-north rule (long summer twilight)</label>
+              <select class="pt-select" id="pt-hl"><option value="angle">Angle-based (default)</option><option value="seventh">One-seventh of the night</option></select>
+              <p class="pt-hint">Only changes Fajr and Isha where twilight lasts all night, such as UK summers. Many UK mosques use one-seventh of the night.</p></div>
             <fieldset class="pt-field"><legend>Clock</legend>
               <div class="pt-seg"><button type="button" id="pt-h12" aria-pressed="true">12-hour</button><button type="button" id="pt-h24" aria-pressed="false">24-hour</button></div></fieldset>
             <fieldset class="pt-field"><legend>Fine-tune in minutes</legend>
@@ -356,9 +359,9 @@
   </section>
 </main>
 <script>window.PT_FORCE_CITY="houston-tx";window.PT_CITY_PAGES={"houston-tx":"/prayer-times/usa/houston/","chicago-il":"/prayer-times/usa/chicago/","philadelphia-pa":"/prayer-times/usa/philadelphia/","new-york-ny":"/prayer-times/usa/new-york/","los-angeles-ca":"/prayer-times/usa/los-angeles/","dallas-tx":"/prayer-times/usa/dallas/"};</script>
-<script src="/prayer-times/assets/prayer-times.js"></script>
+<script src="/prayer-times/assets/prayer-times.js?v=2"></script>
 <script src="/prayer-times/assets/us-cities.js"></script>
-<script src="/prayer-times/assets/prayer-tool.js"></script>
+<script src="/prayer-times/assets/prayer-tool.js?v=2"></script>
 
 <footer class="site-footer">
   <div class="container footer-grid">
