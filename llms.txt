@@ -14,6 +14,7 @@
 - [Home](https://www.quranlyhub.org/): overview of courses, pricing, time zones
 - [Online Quran classes in Australia](https://www.quranlyhub.org/online-quran-classes-australia/): AUD pricing, Australian time zones against Pakistan time, school terms
 - [Sydney](https://www.quranlyhub.org/online-quran-classes-sydney/), [Melbourne](https://www.quranlyhub.org/online-quran-classes-melbourne/), [Brisbane](https://www.quranlyhub.org/online-quran-classes-brisbane/): city pages with local census figures, school terms and lesson times
+- [Online Quran classes by country](https://www.quranlyhub.org/online-quran-classes/): [Singapore](https://www.quranlyhub.org/online-quran-classes-singapore/), [The Netherlands](https://www.quranlyhub.org/online-quran-classes-netherlands/), [Ireland](https://www.quranlyhub.org/online-quran-classes-ireland/), [Germany](https://www.quranlyhub.org/online-quran-classes-germany/), [France](https://www.quranlyhub.org/online-quran-classes-france/), [Italy](https://www.quranlyhub.org/online-quran-classes-italy/), [Norway](https://www.quranlyhub.org/online-quran-classes-norway/), [Belgium](https://www.quranlyhub.org/online-quran-classes-belgium/). Time zones against Pakistan, local notes, English or Urdu lessons
 - [Online Quran classes in Canada](https://www.quranlyhub.org/online-quran-classes-canada/): provinces, cities, time zones
 - [Pricing](https://www.quranlyhub.org/pricing/)
 - [Our teachers](https://www.quranlyhub.org/our-teachers/)
