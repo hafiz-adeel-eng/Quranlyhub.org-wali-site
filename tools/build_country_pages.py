@@ -86,6 +86,13 @@ def table(label, head, rows, first_th=True):
         b += f"<tr>{cells}</tr>"
     return f'<div class="table-wrap"><table aria-label="{esc(label)}">\n        <thead><tr>{h}</tr></thead>\n        <tbody>{b}</tbody>\n      </table></div>'
 
+RATES = {"SGD": 0.885, "EUR": 0.582, "NOK": 6.72}   # AUD -> local, approximate mid-market (OFX cross rates, read 20 Dec 2026)
+STEP = {"SGD": 5, "EUR": 1, "NOK": 5}
+SYM = {"SGD": "SGD ", "EUR": "\u20ac", "NOK": "NOK "}
+RATE_DATE = "20 December 2026"
+def conv(aud, cur):
+    v = aud * RATES[cur]; st = STEP[cur]
+    return SYM[cur] + f"{int(round(v / st) * st):,}"
 PRICE_ROWS = [("Noorani Qaida, Tajweed, Islamic Studies", "AUD 50", "16 a month (four a week)"), ("Hifz (memorisation)", "AUD 60", "16 a month"),
               ("Tafseer", "AUD 80", "12 a month (three a week)"), ("Quranic Arabic", "AUD 90", "16 a month")]
 
@@ -138,11 +145,22 @@ def build(c):
 '''
     why = "\n      ".join(f"<p>{p}</p>" for p in c["why"])
     local = "\n      ".join(f"<p>{p}</p>" for p in c["local"])
-    glance = table(f"Online Quran classes in {name} at a glance", ("Question", "Answer"), [(q, a) for q, a in c["glance"]])
     compare = table(f"Quran class options in {name}", c["compare_head"], c["compare_rows"])
     PL = {'singapore':'Reference fee: AUD 50 a month for 16 half-hour lessons in Noorani Qaida or Tajweed; a Singapore dollar quote comes on WhatsApp first.','netherlands':'Lessons start from AUD 50 a month (16 half-hour classes); we confirm the euro amount for the Netherlands before you pay anything.','ireland':'Fees start at AUD 50 a month for 16 half-hour lessons; for Ireland we quote in euro, and the first class costs nothing.','germany':'The published starting fee is AUD 50 a month for 16 half-hour lessons; German families receive a euro quote before committing.','france':'Our published list starts at AUD 50 a month for 16 half-hour lessons; for France the euro price is confirmed on WhatsApp, and the trial lesson is free.','italy':'Published fees begin at AUD 50 a month for 16 half-hour lessons; Italian families get a euro quote first, then decide after the free trial.','norway':'Fees start at AUD 50 a month for 16 half-hour lessons; for Norway we quote in kroner, after the free trial class.','belgium':'The published starting fee is AUD 50 a month for 16 half-hour lessons; Belgian families receive a euro quote before any payment.'}
-    c = dict(c, price_lead=PL[key])
+    cur = c["cur"]
+    L50 = conv(50, cur)
+    glance_fix = [(q, f"About {L50} a month for 16 half-hour lessons (list price AUD 50, converted)" if q == "Fees" else a) for q, a in c["glance"]]
+    faq_fix = []
+    for q, a in c["faq"]:
+        if q.startswith("How much do online Quran classes cost"):
+            a = f"About {L50} a month for Noorani Qaida or Tajweed (16 half-hour lessons), converted from AUD 50. Hifz is about {conv(60, cur)}. The first lesson is free."
+        faq_fix.append((q, a))
+    rows_loc = [(a, b, c_, conv(int(c_.split()[1]), cur)) for a, c_, b in PRICE_ROWS]
+    price_tbl = table(f"Indicative fees in {cur}", ("Course", "Lessons", "List price (AUD)", f"About ({cur})"), [(a, b, c_, d) for a, b, c_, d in rows_loc])
+    c = dict(c, glance=glance_fix, faq=faq_fix, price_lead=f"About {L50} a month for 16 half-hour lessons in Noorani Qaida, Tajweed or basic Islamic Studies. The first lesson is free.",
+             price_extra=f"Indicative {cur} amounts, converted from our AUD list at roughly mid-market rates on {RATE_DATE}. Rates move, so the exact figure is confirmed on WhatsApp before you pay.")
     links = " &middot; ".join(f'<a href="{h}">{t}</a>' for h, t in c["course_links"])
+    glance = table(f"Online Quran classes in {name} at a glance", ("Question", "Answer"), [(q, a) for q, a in c["glance"]])
     faq_items = ""
     for i, (q, a) in enumerate(c["faq"], 1):
         openc = " open" if i == 1 else ""
@@ -234,6 +252,7 @@ def build(c):
       <h2 id="h-price">{price_h2}</h2>
       <p><strong>{c["price_lead"]}</strong></p>
       <p>{c["price_extra"]}</p>
+      {price_tbl}
       <p>The full published list, with Hifz, Tafseer and Quranic Arabic, is on the <a href="/pricing/">pricing page</a>. A second child gets 10% off.</p>
     </div>
   </section>
@@ -373,7 +392,7 @@ def build_hub(info):
   <section class="section" id="pricing">
     <div class="container narrow">
       <h2 id="h-fees">Fees</h2>
-      <p>Published fees start at AUD 50 a month for 16 half-hour lessons; each country page explains how we quote in your local currency. See the <a href="/pricing/">pricing page</a> for the full list.</p>
+      <p>Fees start at AUD 50 a month for 16 half-hour lessons; each country page shows the approximate amount in your local currency (Singapore dollars, euro or Norwegian kroner). See the <a href="/pricing/">pricing page</a> for the full list.</p>
     </div>
   </section>
 
