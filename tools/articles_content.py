@@ -97,7 +97,7 @@ ARTICLES.append(dict(
         <li><strong>The lips (ash-shafatan).</strong> Faa, baa, meem and waaw.</li>
         <li><strong>The nasal passage (al-khayshum).</strong> The sound of ghunnah.</li>
       </ul>
-      <p>The best way to learn a makhraj is to hear a teacher say the letter and then say it back. A book can show the place; it cannot tell you whether your sound is right.</p>''', label='Rule 1'),
+      <p>The best way to learn a makhraj is to hear a teacher say the letter and then say it back. A book can show the place; it cannot tell you whether your sound is right. The full chart of all 17 points is in <a href="/free-resources/makharij-al-huroof/">Makharij al Huroof</a>.</p>''', label='Rule 1'),
         S('sifat', '2. Sifat: The Qualities of a Letter', '''      <p>Two letters can come from the same place and still sound different, because of their qualities (sifat). The one a beginner meets first is <strong>heavy and light</strong>. Seven letters are always heavy (tafkheem): khaa, Saad, Daad, Taa, Zaa, ghayn and qaaf. Heavy letters are said with the back of the tongue lifted, so the mouth fills with the sound. The rest are light (tarqeeq). The pairs {s} are the classic test: if your light and heavy versions sound the same, that is the first thing to practise.</p>'''.replace('{s}', 'seen/Saad, taa/Taa and dhaal/Zaa')),
         S('noon', '3. Noon Sakinah and Tanween', '''      <p>A noon with a sukoon, or the “un / an / in” ending called tanween, is read in one of four ways depending on the letter that comes after it: <em>izhar</em> (clear), <em>idgham</em> (merging), <em>iqlab</em> (changing) or <em>ikhfa</em> (hiding). This is the rule that appears most often in the Quran, so it is worth learning well. The full rules, letters and examples are in <a href="/free-resources/noon-sakinah-and-tanween-rules/">Noon Sakinah and Tanween Rules</a>.</p>''', tint=True, label='Rule 3'),
         S('meem', '4. Meem Sakinah', f'''      <p>A meem with a sukoon has three rules, depending on the next letter.</p>
@@ -290,7 +290,7 @@ ARTICLES.append(dict(
         <li><strong>Tanween</strong> ({AR('بً بٍ بٌ')}): a doubled mark that adds an “n” sound at the end of a word.</li>
       </ul>
       <p>With the letters and these marks you can read any vocalised Arabic word, including every word of the Quran. The long vowels come from alif, waaw and yaa after the matching short vowel.</p>''', label='Reading'),
-        S('makharij', 'Where the Letters Come From', '''      <p>Many beginners find that some Arabic letters have no English match. They come from five areas: the open space of the mouth, the throat, the tongue, the lips and the nose. Six letters are made in the throat: hamza, haa, &lsquo;ayn, Haa, ghayn and khaa. Four are made with the lips: faa, baa, meem and waaw. The other eighteen are made with the tongue. This is a map to start with; the exact points are in <a href="/free-resources/tajweed-rules/">Tajweed Rules for Beginners</a>.</p>''', tint=True),
+        S('makharij', 'Where the Letters Come From', '''      <p>Many beginners find that some Arabic letters have no English match. They come from five areas: the open space of the mouth, the throat, the tongue, the lips and the nose. Six letters are made in the throat: hamza, haa, &lsquo;ayn, Haa, ghayn and khaa. Four are made with the lips: faa, baa, meem and waaw. The other eighteen are made with the tongue. This is a map to start with; the 17 exact points are in <a href="/free-resources/makharij-al-huroof/">Makharij al Huroof</a>.</p>''', tint=True),
         S('similar', 'Letters That Look or Sound Alike', f'''      <p>These pairs cause most mistakes for beginners.</p>
       <ul>
         <li><strong>Look alike:</strong> baa, taa and thaa differ only in the dots. Jeem, Haa and khaa share one shape. Daal and dhaal, and raa and zaay, also differ only by a dot.</li>
@@ -440,4 +440,82 @@ ARTICLES.append(dict(
         ('Which rules does Surah Al-Fatihah have for meem sakinah?', 'Only izhar shafawi, twice, in the last verse: before ghayn and before waaw.'),
     ],
     related=['noon-sakinah-and-tanween-rules', 'tajweed-rules', 'qalqalah-and-madd-rules'],
+))
+
+
+# ================================================================= 7. MAKHARIJ
+ARTICLES.append(dict(
+    slug='makharij-al-huroof',
+    date='2026-12-22',
+    title='Makharij al Huroof: Arabic Letter Exit Points',
+    desc='Makharij al huroof explained: the 5 areas and 17 exit points of the Arabic letters in tajweed, with a chart, examples, and fixes for common mix-ups.',
+    h1='Makharij al Huroof: The 17 Exit Points of the Arabic Letters',
+    eyebrow='Free guide &middot; Tajweed',
+    lead='Makharij al huroof means the places where Arabic letters come from. There are five general areas and seventeen exact points. This guide shows each point with its letters, the standard way to test a letter, and the mix-ups that Urdu and English speakers make most.',
+    perks=['5 areas, 17 points', 'Letter chart', 'Common mix-ups'],
+    sections=lambda: [
+        S('what', 'What Does Makharij Mean?', f'''      <p><strong>Makhraj</strong> (plural <strong>makharij</strong>) is the exit point of a sound: the exact place in the throat, tongue, lips or nose where a letter is formed. <em>Al-huroof</em> means the letters. Getting the makhraj right is the first thing a reciter learns, because two letters said from the wrong place can sound like different letters, and the meaning of a word can change.</p>
+      <p>The scholars of tajweed group the points into five general areas. The most widely taught count is <strong>17 exact points</strong>. A few teachers count differently (for example 14 or 16), but the letters and the places are the same; they only group them differently. This guide uses 17, the count most teachers use.</p>
+      <div class="table-wrap"><table><caption class="pt-sr">The five areas and the number of exit points in each</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col">Arabic name</th><th scope="col">Points</th><th scope="col">Letters</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Open space of mouth and throat</th><td>al-jawf</td><td>1</td><td>The three long vowels (madd letters)</td></tr>
+      <tr><th scope="row">Throat</th><td>al-halq</td><td>3</td><td lang="ar" dir="rtl" class="ar-cell">ء ه ع ح غ خ</td></tr>
+      <tr><th scope="row">Tongue</th><td>al-lisan</td><td>10</td><td>18 letters</td></tr>
+      <tr><th scope="row">Lips</th><td>ash-shafatan</td><td>2</td><td lang="ar" dir="rtl" class="ar-cell">ف ب م و</td></tr>
+      <tr><th scope="row">Nasal passage</th><td>al-khayshum</td><td>1</td><td>Ghunnah</td></tr>
+      </tbody></table></div>
+      <p class="table-note">1 + 3 + 10 + 2 + 1 = 17 exit points.</p>''', label='The basics'),
+        S('jawf', '1. Al-Jawf: The Open Space of the Mouth', f'''      <p>These are not made at a fixed point. The sound travels through the open space of the mouth and throat. They are the three long vowels: <strong>alif</strong> after a fatha, <strong>waaw</strong> after a damma, and <strong>yaa</strong> after a kasra, as in {AR('قَالَ')}, {AR('يَقُولُ')} and {AR('قِيلَ')}. Waaw and yaa are also ordinary consonants with their own makhraj; here they act as stretching letters.</p>''', tint=True, label='Area 1'),
+        S('halq', '2. Al-Halq: The Throat (3 Points)', f'''      <p>Six letters, in three pairs from the deepest part of the throat upward.</p>
+      <div class="table-wrap"><table><caption class="pt-sr">The three throat exit points</caption>
+      <thead><tr><th scope="col">Point</th><th scope="col">Letters</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Deepest throat</th><td lang="ar" dir="rtl" class="ar-cell">ء ه</td><td>Hamza and haa: the bottom of the throat, closest to the chest</td></tr>
+      <tr><th scope="row">Middle throat</th><td lang="ar" dir="rtl" class="ar-cell">ع ح</td><td>&lsquo;ayn and Haa: the middle of the throat</td></tr>
+      <tr><th scope="row">Nearest throat</th><td lang="ar" dir="rtl" class="ar-cell">غ خ</td><td>Ghayn and khaa: the top of the throat, nearest the mouth</td></tr>
+      </tbody></table></div>
+      <p>Most beginners meet their first real difficulty here, because English has no letter like &lsquo;ayn, Haa, ghayn or khaa.</p>''', label='Area 2'),
+        S('lisan', '3. Al-Lisan: The Tongue (10 Points)', f'''      <p>The tongue makes eighteen letters, the most of any area. The ten points run from the back of the tongue to its tip.</p>
+      <div class="table-wrap"><table><caption class="pt-sr">The ten tongue exit points</caption>
+      <thead><tr><th scope="col">#</th><th scope="col">Letters</th><th scope="col">Where on the tongue</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">1</th><td lang="ar" dir="rtl" class="ar-cell">ق</td><td>The very back of the tongue against the soft palate</td></tr>
+      <tr><th scope="row">2</th><td lang="ar" dir="rtl" class="ar-cell">ك</td><td>Slightly forward of qaaf, against the roof of the mouth</td></tr>
+      <tr><th scope="row">3</th><td lang="ar" dir="rtl" class="ar-cell">ج ش ي</td><td>The middle of the tongue against the middle of the palate</td></tr>
+      <tr><th scope="row">4</th><td lang="ar" dir="rtl" class="ar-cell">ض</td><td>The side edge of the tongue against the upper molars</td></tr>
+      <tr><th scope="row">5</th><td lang="ar" dir="rtl" class="ar-cell">ل</td><td>The front edges of the tongue to the tip, against the gum above</td></tr>
+      <tr><th scope="row">6</th><td lang="ar" dir="rtl" class="ar-cell">ن</td><td>The tip of the tongue against the gum above the front teeth</td></tr>
+      <tr><th scope="row">7</th><td lang="ar" dir="rtl" class="ar-cell">ر</td><td>The tip of the tongue, a little further back than noon</td></tr>
+      <tr><th scope="row">8</th><td lang="ar" dir="rtl" class="ar-cell">ط د ت</td><td>The tip of the tongue against the base of the upper front teeth</td></tr>
+      <tr><th scope="row">9</th><td lang="ar" dir="rtl" class="ar-cell">ص س ز</td><td>The tip of the tongue near the lower front teeth, with a narrow passage of air</td></tr>
+      <tr><th scope="row">10</th><td lang="ar" dir="rtl" class="ar-cell">ظ ذ ث</td><td>The tip of the tongue against the edges of the upper front teeth</td></tr>
+      </tbody></table></div>
+      <p class="table-note">Descriptions are simplified. The exact contact point is learned by hearing a teacher and copying.</p>''', tint=True, label='Area 3'),
+        S('shafatan', '4. Ash-Shafatan: The Lips (2 Points)', f'''      <ul>
+        <li><strong>Faa</strong> {AR('ف')}: the inside of the lower lip against the edges of the upper front teeth.</li>
+        <li><strong>Baa, meem and waaw</strong> {AR('ب م و')}: both lips. For <em>baa</em> the lips close with the wet parts of the lips; for <em>meem</em> they close more lightly, with the sound going through the nose; for <em>waaw</em> the lips are rounded and left open.</li>
+      </ul>''', label='Area 4'),
+        S('khayshum', '5. Al-Khayshum: The Nasal Passage (1 Point)', '''      <p>This is the origin of <strong>ghunnah</strong>, the nasal sound of noon and meem, especially when they carry a shaddah or are hidden or merged. It is not a letter of its own. You can feel it by pinching the nose lightly while holding the sound: it should change or stop. See <a href="/free-resources/noon-sakinah-and-tanween-rules/">Noon Sakinah and Tanween Rules</a> and <a href="/free-resources/meem-sakinah-rules/">Meem Sakinah Rules</a>.</p>''', tint=True, label='Area 5'),
+        S('test', 'How to Test a Makhraj', f'''      <p>Teachers use a simple method. Say the letter with a sukoon after a hamza with a fatha, for example {AR('أَبْ')}, {AR('أَتْ')}, {AR('أَثْ')}. The sukoon makes the letter stop, so you can feel exactly where it is made. Repeat it slowly, then with each of the three vowels. Do this with a teacher listening, because you cannot reliably judge your own pronunciation.</p>''', label='Practice'),
+        S('mixups', 'Common Mix-Ups for Urdu and English Speakers', f'''      <ul>
+        <li><strong>Seen, Saad and thaa.</strong> Urdu speakers often say all three as an ordinary &ldquo;s&rdquo;. Saad is heavy; thaa is made with the tongue between the teeth.</li>
+        <li><strong>Zaay, dhaal, Daad and Zaa.</strong> In everyday Urdu these four collapse into one &ldquo;z&rdquo;. In the Quran each has its own makhraj.</li>
+        <li><strong>&lsquo;ayn and hamza.</strong> &lsquo;ayn is a squeezed sound in the middle of the throat; hamza is a short stop at the very bottom. They are not interchangeable.</li>
+        <li><strong>Haa and haa.</strong> The deep Haa ({AR('ح')}) and the light haa ({AR('ه')}) come from different throat points.</li>
+        <li><strong>Qaaf and kaaf.</strong> Qaaf is far back and heavy; kaaf is forward and light.</li>
+        <li><strong>Taa and Taa.</strong> The light {AR('ت')} and the heavy {AR('ط')} share a point but differ in weight.</li>
+      </ul>
+      <p>English speakers also find &lsquo;ayn, ghayn, khaa and qaaf hardest because English has no matching sound. The heavy and light qualities are covered in <a href="/free-resources/tajweed-rules/">Tajweed Rules for Beginners</a>.</p>''', tint=True),
+        S('next', 'What to Learn Next', '''      <p>Start by learning the shapes and names of the letters in the <a href="/free-resources/arabic-alphabet-for-quran-readers/">Arabic alphabet chart</a>. Then learn the rules that depend on makharij: <a href="/free-resources/noon-sakinah-and-tanween-rules/">noon sakinah</a>, <a href="/free-resources/meem-sakinah-rules/">meem sakinah</a> and <a href="/free-resources/qalqalah-and-madd-rules/">qalqalah and madd</a>. A teacher who can hear the exact place you make each letter is the fastest way to fix a wrong sound; see the <a href="/courses/quran-reading-tajweed/">Quran reading with Tajweed course</a>.</p>'''),
+    ],
+    faq=[
+        ('What does makharij al huroof mean?', 'It means the exit points of the letters: the places in the throat, tongue, lips or nose where each Arabic letter is formed.'),
+        ('How many makharij are there?', 'Most teachers count 17 exact points in five general areas: 1 in the open space (jawf), 3 in the throat, 10 on the tongue, 2 on the lips and 1 in the nasal passage. Some count 14 or 16, grouping the same places differently.'),
+        ('Which letters come from the throat?', 'Six: hamza and haa from the deepest part, ‘ayn and Haa from the middle, and ghayn and khaa from the part nearest the mouth.'),
+        ('How many letters come from the lips?', 'Four: faa, baa, meem and waaw. Faa uses the lower lip and upper teeth; the other three use the two lips.'),
+        ('Why do Urdu speakers find some letters hard?', 'Urdu merges several Arabic sounds. For example seen, Saad and thaa are often said as one “s”, and zaay, dhaal, Daad and Zaa as one “z”. In the Quran each has its own exit point.'),
+        ('Can I learn makharij without a teacher?', 'You can learn the places from a book, but you cannot reliably judge your own sound. A teacher listens, corrects the exact point and has you repeat it.'),
+    ],
+    related=['tajweed-rules', 'arabic-alphabet-for-quran-readers', 'noon-sakinah-and-tanween-rules'],
 ))
