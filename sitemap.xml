@@ -488,4 +488,10 @@
   <url><loc>https://www.quranlyhub.org/online-quran-classes-italy/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.quranlyhub.org/online-quran-classes-norway/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.quranlyhub.org/online-quran-classes-belgium/</loc><lastmod>2026-12-19</lastmod></url>
+  <url>
+    <loc>https://www.quranlyhub.org/free-resources/meem-sakinah-rules/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
