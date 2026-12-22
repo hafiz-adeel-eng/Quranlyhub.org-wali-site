@@ -4,7 +4,7 @@ Usage: build_articles.py SITE_ROOT   (additive: also adds cards to /free-resourc
 import sys, os, re, json, html
 sys.path.insert(0, os.path.dirname(__file__))
 import articles_content as AC
-SITE = sys.argv[1]; DATE = '2026-12-17'; BASE = 'https://www.quranlyhub.org'
+SITE = sys.argv[1]; DATE0 = '2026-12-17'; BASE = 'https://www.quranlyhub.org'
 tpl = open(os.path.join(SITE, 'free-resources/how-to-make-wudu/index.html'), encoding='utf-8').read()
 WA = 'https://wa.me/923439486140?text=Assalamu%20alaikum%2C%20I%20want%20to%20book%20a%20free%20Quran%20trial%20class.'
 BY = {a['slug']: a for a in AC.ARTICLES}
@@ -17,6 +17,7 @@ def cut(s, a, b):  # replace region from marker a up to (not incl.) marker b
     i = s.index(a); j = s.index(b, i); return s[:i], s[j:]
 
 def page(a):
+    DATE = a.get('date', DATE0)
     url = f"{BASE}/free-resources/{a['slug']}/"; full = a['title'] + ' | QuranlyHub'
     assert len(full) <= 60 and 100 <= len(a['desc']) <= 160, (a['slug'], len(full), len(a['desc']))
     s = tpl
@@ -92,10 +93,23 @@ sm = os.path.join(SITE, 'sitemap.xml'); x = open(sm, encoding='utf-8').read()
 for a in AC.ARTICLES:
     loc = f'{BASE}/free-resources/{a["slug"]}/'
     if loc not in x:
-        x = x.replace('</urlset>', f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{DATE}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>')
+        x = x.replace('</urlset>', f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{a.get('date', DATE0)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>')
 open(sm, 'w', encoding='utf-8').write(x)
 lt = os.path.join(SITE, 'llms.txt'); t = open(lt, encoding='utf-8').read()
 if 'tajweed-rules' not in t:
     t = t.rstrip('\n') + '\n' + ''.join(f'- [{a["title"]}]({BASE}/free-resources/{a["slug"]}/): free guide\n' for a in AC.ARTICLES)
     open(lt, 'w', encoding='utf-8').write(t)
+h = open(hub, encoding='utf-8').read(); changed = False
+for a in AC.ARTICLES:
+    if f'/free-resources/{a["slug"]}/' not in h:
+        card = f'''        <article class="card">
+          <h3 class="card-title">{html.escape(a["title"])}</h3>
+          <p class="card-text">{html.escape(a["desc"])}</p>
+          <p class="card-meta">Free guide</p>
+          <a class="card-link" href="/free-resources/{a["slug"]}/">Read the guide {ARROW}</a>
+        </article>
+'''
+        i = h.index('id="tajweed-guides"'); j = h.index('</article>', h.rindex('<article', i, h.index('</section>', i))) + len('</article>\n')
+        h = h[:j] + card + h[j:]; changed = True
+if changed: open(hub, 'w', encoding='utf-8').write(h)
 print('done')

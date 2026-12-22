@@ -67,6 +67,7 @@ ARTICLES = []
 # ================================================================= 1. TAJWEED RULES
 ARTICLES.append(dict(
     slug='tajweed-rules',
+    date='2026-12-22',
     title='Tajweed Rules for Beginners: What Is Tajweed?',
     desc='What tajweed means and the main tajweed rules for beginners: makharij, noon sakinah, meem sakinah, ghunnah, madd, qalqalah and stopping. Free guide.',
     h1='Tajweed Rules for Beginners: What Is Tajweed?',
@@ -104,7 +105,8 @@ ARTICLES.append(dict(
         <li><strong>Idgham shafawi.</strong> Followed by another meem: the two merge into one meem with ghunnah, as in {AR('لَهُم مَّا')}.</li>
         <li><strong>Ikhfa shafawi.</strong> Followed by baa: the meem is held lightly on the lips with ghunnah, as in {AR('تَرْمِيهِم بِحِجَارَةٍ')}.</li>
         <li><strong>Izhar shafawi.</strong> Followed by any other letter: the meem is said clearly, with the lips closing fully. Take extra care before waaw and faa, so the meem is not hidden.</li>
-      </ul>''', label='Rule 4'),
+      </ul>
+      <p>Letters, examples and common mistakes are in the full guide: <a href="/free-resources/meem-sakinah-rules/">Meem Sakinah Rules</a>.</p>''', label='Rule 4'),
         S('ghunnah', '5. Ghunnah', f'''      <p>Ghunnah is the nasal sound that comes through the nose. It belongs to noon and meem, and it is strongest when either one carries a shaddah, as in {AR('إِنَّ')} and {AR('ثُمَّ')}. Hold it for about two counts. A count is the time it takes to fold one finger at an even pace.</p>''', tint=True, label='Rule 5'),
         S('madd', '6. Madd and Qalqalah', '''      <p>Madd is stretching a long vowel, and qalqalah is a light echo on five letters. Both are common in short surahs, so beginners meet them early. See <a href="/free-resources/qalqalah-and-madd-rules/">Qalqalah and Madd Rules</a> for the letters, the counts and examples.</p>''', label='Rule 6'),
         S('waqf', '7. Waqf: Where to Stop', '''      <p>When you stop at the end of a verse or a word, the last vowel is dropped and the word ends on a sukoon, so a word that ends in a damma or kasra is stopped on the bare letter. A word ending in fathatan is stopped with a long “aa” instead. A word ending with the round taa, {t}, becomes a haa when you stop. Teachers also mark places where you should stop or not stop, because stopping in the wrong place can break the sense of a verse. The marks in the Madinah mushaf and in most printed copies show where to stop.</p>'''.replace('{t}', AR('ة'))),
@@ -131,6 +133,7 @@ ARTICLES.append(dict(
 # ================================================================= 2. NOON SAKINAH
 ARTICLES.append(dict(
     slug='noon-sakinah-and-tanween-rules',
+    date='2026-12-22',
     title='Noon Sakinah and Tanween Rules: Idgham, Ikhfa',
     desc='The four noon sakinah and tanween rules in tajweed: izhar, idgham, iqlab and ikhfa, with the letters, simple memory aids and Quran examples. Free guide.',
     h1='Noon Sakinah and Tanween Rules: Izhar, Idgham, Iqlab and Ikhfa',
@@ -190,7 +193,7 @@ ARTICLES.append(dict(
         <li>Throat letter? <strong>Izhar</strong>. Baa? <strong>Iqlab</strong>. One of <em>yanmu</em>? <strong>Idgham with ghunnah</strong>. Laam or raa? <strong>Idgham without ghunnah</strong>. Anything else? <strong>Ikhfa</strong>.</li>
       </ol>
       <p>Practise this on one page of Juz Amma every day, then say each example aloud. Rules that you read with your eyes only are forgotten in a week; rules that you say aloud with a teacher listening stay.</p>''', tint=True),
-        S('next', 'What to Learn Next', '''      <p>After noon sakinah and tanween, learn the rules of meem sakinah and ghunnah, then <a href="/free-resources/qalqalah-and-madd-rules/">qalqalah and madd</a>. The full list of rules in the order to learn them is in <a href="/free-resources/tajweed-rules/">Tajweed Rules for Beginners</a>. If you want a teacher to listen to you and correct you, <a href="/courses/quran-reading-tajweed/">Quran reading with Tajweed</a> is taught one to one.</p>'''),
+        S('next', 'What to Learn Next', '''      <p>After noon sakinah and tanween, learn the <a href="/free-resources/meem-sakinah-rules/">rules of meem sakinah and ghunnah</a>, then <a href="/free-resources/qalqalah-and-madd-rules/">qalqalah and madd</a>. The full list of rules in the order to learn them is in <a href="/free-resources/tajweed-rules/">Tajweed Rules for Beginners</a>. If you want a teacher to listen to you and correct you, <a href="/courses/quran-reading-tajweed/">Quran reading with Tajweed</a> is taught one to one.</p>'''),
     ],
     faq=[
         ('What are the four rules of noon sakinah and tanween?', 'Izhar (clear), idgham (merging), iqlab (changing to a meem sound) and ikhfa (hiding). Which one applies depends on the letter that comes after the noon or the tanween.'),
@@ -377,4 +380,64 @@ ARTICLES.append(dict(
         ('Is there a free way to start?', 'Yes. You can start with the free Arabic alphabet chart and the free Noorani Qaida reader on this site, and book a free trial class when you are ready for a teacher.'),
     ],
     related=['arabic-alphabet-for-quran-readers', 'tajweed-rules', 'noon-sakinah-and-tanween-rules'],
+))
+
+
+# ================================================================= 6. MEEM SAKINAH
+ARTICLES.append(dict(
+    slug='meem-sakinah-rules',
+    date='2026-12-22',
+    title='Meem Sakinah Rules: Ikhfa, Idgham, Izhar',
+    desc='The three meem sakinah rules in tajweed: ikhfa shafawi, idgham shafawi and izhar shafawi, with the letters, Quran examples, ghunnah and common mistakes.',
+    h1='Meem Sakinah Rules: Ikhfa Shafawi, Idgham Shafawi and Izhar Shafawi',
+    eyebrow='Free guide &middot; Tajweed',
+    lead='A meem with a sukoon has only three rules, and they depend on the one letter that follows it. This guide gives the three rules, the letters, examples from the Quran, how long to hold ghunnah and the mistakes teachers hear most.',
+    perks=['3 rules, simple letters', 'Quran examples', 'Ghunnah explained'],
+    sections=lambda: [
+        S('what', 'What Is Meem Sakinah?', f'''      <p><strong>Meem sakinah</strong> is a meem with a sukoon (no vowel), as in {AR('هُمْ')} and {AR('لَكُمْ')}. It is called <em>shafawi</em> (of the lips) because the meem is made with the lips. The rule depends on the letter that comes right after it, even if that letter starts the next word.</p>
+      <div class="table-wrap"><table><caption class="pt-sr">The three meem sakinah rules</caption>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Next letter</th><th scope="col">What you do</th><th scope="col">Ghunnah</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Ikhfa shafawi</th><td lang="ar" dir="rtl" class="ar-cell">ب</td><td>Hide the meem; the lips only touch lightly</td><td>Yes, about 2 counts</td></tr>
+      <tr><th scope="row">Idgham shafawi</th><td lang="ar" dir="rtl" class="ar-cell">م</td><td>Merge the two meems into one with a shaddah</td><td>Yes, about 2 counts</td></tr>
+      <tr><th scope="row">Izhar shafawi</th><td>the other 26 letters</td><td>Say the meem clearly, lips closing fully</td><td>No extra</td></tr>
+      </tbody></table></div>
+      <p class="table-note">The names are Arabic: <em>ikhfa</em> means hiding, <em>idgham</em> means merging and <em>izhar</em> means making clear.</p>''', label='The basics'),
+        S('ikhfa', '1. Ikhfa Shafawi: Meem Followed by Baa', f'''      <p>When a meem sakinah is followed by baa, the meem is not pressed hard and not dropped. The lips touch gently, the sound rings through the nose for about two counts, and then the baa is said. Both letters use the lips, so it is easy to press too hard on one of them.</p>
+      <ul>
+        {ex('تَرْمِيهِم بِحِجَارَةٍ', 'tarmeehim bihijaaratin', 'meem sakinah, then baa (Surah Al-Fil, 105:4)')}
+        {ex('وَهُم بِالْآخِرَةِ', 'wa hum bil-aakhirati', 'meem sakinah, then baa (Surah An-Naml, 27:3)')}
+      </ul>
+      <p>Teachers describe the touch of the lips in slightly different ways, so follow what your own teacher shows you. What all agree on is the ghunnah and that the meem is not said with a full, hard closure.</p>''', tint=True, label='Rule 1'),
+        S('idgham', '2. Idgham Shafawi: Meem Followed by Meem', f'''      <p>When a meem sakinah is followed by another meem, the first is merged into the second. You say one meem with a shaddah and hold the ghunnah for about two counts. This rule is also called <em>idgham mithlayn saghir</em>, because the two letters are the same and the first is silent.</p>
+      <ul>
+        {ex('لَهُم مَّا', 'lahum maa', 'the first meem merges into the second')}
+        {ex('أَمْ مَّنْ', 'am man', 'merged, with ghunnah on the doubled meem')}
+      </ul>''', label='Rule 2'),
+        S('izhar', '3. Izhar Shafawi: Meem Followed by Any Other Letter', f'''      <p>For every other letter, say the meem clearly: lips close, the sound is produced, and you move on. There is no merging and no hiding. Be careful before <strong>waaw</strong> and <strong>faa</strong>, because these letters are also made with the lips and beginners often hide the meem by mistake.</p>
+      <ul>
+        {ex('لَكُمْ دِينُكُمْ', 'lakum deenukum', 'meem, then daal (Surah Al-Kafirun, 109:6)')}
+        {ex('هُمْ فِيهَا', 'hum feehaa', 'meem, then faa: say the meem clearly')}
+        {ex('عَلَيْهِمْ وَلَا', 'alayhim walaa', 'meem, then waaw (Surah Al-Fatihah, 1:7)')}
+      </ul>''', tint=True, label='Rule 3'),
+        S('fatihah', 'Meem Sakinah in Surah Al-Fatihah', f'''      <p>Surah Al-Fatihah has two meem sakinah, both in the last verse, and both are izhar shafawi: {AR('عَلَيْهِمْ غَيْرِ')} (meem, then ghayn) and {AR('عَلَيْهِمْ وَلَا')} (meem, then waaw). It has no ikhfa shafawi and no idgham shafawi. That makes it a good first surah for practising a clear, relaxed meem.</p>''', label='A practical example'),
+        S('ghunnah', 'How Long Is Ghunnah?', f'''      <p>Ghunnah is the nasal sound of noon and meem. For meem sakinah it appears in ikhfa shafawi and idgham shafawi. It is also found on a noon or meem with a shaddah, as in {AR('ثُمَّ')} and {AR('إِنَّ')}. The usual measure is about two counts, where one count is the time of folding a finger at an even pace. If your ghunnah is shorter than that, the rule is not complete; if it is much longer, the recitation drags.</p>''', tint=True),
+        S('mistakes', 'Common Mistakes with Meem Sakinah', '''      <ul>
+        <li>Pressing the lips hard before baa, so the meem becomes a full closure instead of ikhfa.</li>
+        <li>Skipping the ghunnah in idgham, so the doubled meem sounds like a single plain meem.</li>
+        <li>Hiding the meem before waaw or faa, which turns izhar into ikhfa.</li>
+        <li>Mixing the noon and meem rules. Noon sakinah has four rules and meem sakinah has three; they do not use the same letters.</li>
+      </ul>
+      <p>The fastest fix is to record yourself reading five verses and listen for each meem. A teacher listening live will catch these faster than reading a rule on a page.</p>'''),
+        S('next', 'What to Learn Next', '''      <p>If you have not yet learned noon sakinah, read <a href="/free-resources/noon-sakinah-and-tanween-rules/">Noon Sakinah and Tanween Rules</a> next. Then continue with <a href="/free-resources/qalqalah-and-madd-rules/">qalqalah and madd</a>. The full list, in the order to learn it, is in <a href="/free-resources/tajweed-rules/">Tajweed Rules for Beginners</a>. For correction by a teacher, see the <a href="/courses/quran-reading-tajweed/">Quran reading with Tajweed course</a>.</p>''', tint=True),
+    ],
+    faq=[
+        ('What are the three rules of meem sakinah?', 'Ikhfa shafawi (meem followed by baa), idgham shafawi (meem followed by meem) and izhar shafawi (meem followed by any other letter).'),
+        ('Why is it called shafawi?', 'Shafawi means of the lips. The meem, and the baa that follows it in ikhfa, are made with the lips.'),
+        ('Is there ghunnah in izhar shafawi?', 'No extra ghunnah is added. The meem is said clearly and briefly, with the lips closing fully, then you move to the next letter.'),
+        ('How many counts is ghunnah?', 'About two counts in ikhfa shafawi and idgham shafawi, where a count is the time of folding a finger at an even pace.'),
+        ('What is the difference between meem sakinah and noon sakinah rules?', 'Noon sakinah and tanween have four rules (izhar, idgham, iqlab, ikhfa) and depend on 28 letters in four groups. Meem sakinah has three rules and mainly depends on whether the next letter is baa, meem or something else.'),
+        ('Which rules does Surah Al-Fatihah have for meem sakinah?', 'Only izhar shafawi, twice, in the last verse: before ghayn and before waaw.'),
+    ],
+    related=['noon-sakinah-and-tanween-rules', 'tajweed-rules', 'qalqalah-and-madd-rules'],
 ))
